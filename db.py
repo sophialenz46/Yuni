@@ -75,6 +75,18 @@ class User(db.Model):
 #  checklistenpunkte = db.relationship(Checklistenpunkt, backref='guide')
 #  text = db.Column(db.String, nullable=False)
 
+#Tabelle Favoriten - User und Gruppenlinks
+#user_gruppen_link = db.Table(
+#    'user_gruppen_link',
+#    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+#    db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
+#)
+
+
+
+
+
+
 #Tabellen erstellen     (muss immer ganz unten als letztes stehen!)
 #with app.app_context():
 #    db.create_all()
