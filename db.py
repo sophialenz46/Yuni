@@ -65,8 +65,7 @@ class Angebot(db.Model):
     titel = db.Column(db.String(200), nullable=False)
     beschreibung = db.Column(db.String(500), nullable=False)
     lernformat = db.Column(db.String(10), nullable=False)
-    preis = db.Column(db.Integer(3), nullable=False)
-    titel = db.Column(db.String(300), nullable=False)
+    preis = db.Column(db.Float, nullable=False)
     aktiv = db.Column(db.Boolean(), nullable=False)
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
     # Nullable=True, da nicht jeder Nachhilfeanbieter ein Modul angeben muss.
