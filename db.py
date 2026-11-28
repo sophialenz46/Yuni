@@ -55,7 +55,26 @@ class User(db.Model):
     passwort_hash = db.Column(db.String(200), nullable=False) 
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
-    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)                  
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)   
+
+
+#Tabelle Angebot   
+class Angebot(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    titel = db.Column(db.String(200), nullable=False)
+    beschreibung = db.Column(db.String(500), nullable=False)
+    lernformat = db.Column(db.String(10), nullable=False)
+    preis = db.Column(db.Integer(3), nullable=False)
+    titel = db.Column(db.String(300), nullable=False)
+    aktiv = db.Column(db.Boolean(), nullable=False)
+    modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
+    # Nullable=True, da nicht jeder Nachhilfeanbieter ein Modul angeben muss.
+    # Defaultwert Studiengang_id aus User holen
+    studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    #Kategorie-ID aus der Kategorie-Tabelle holen, um die Nachhilfeangebote in Kategorien einteilen zu können
+               
 
  
 
