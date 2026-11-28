@@ -89,16 +89,12 @@ class User(db.Model):
 #    db.Column('#', db.Integer, db.ForeignKey('#'), primary_key=True)
 #)
 
-#Tabelle Favoriten - User und Beiträge (wird nach Seynabous Tabelle vervollständigt, aktuell # als Platzhalter!)
-#user_# = db.Table(
-#    'user_#',
+#Tabelle Favoriten - User und Beiträge
+#user_beitrag = db.Table(
+#    'user_beitrag',
 #    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
-#    db.Column('#', db.Integer, db.ForeignKey('#'), primary_key=True)
+#    db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
 #)
-
-
-
-
 
 #Tabellen erstellen     (muss immer ganz unten als letztes stehen!)
 #with app.app_context():
