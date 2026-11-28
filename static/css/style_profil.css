@@ -1,0 +1,21 @@
+.favoriten-box {
+
+    background-color: whitesmoke;
+    margin: 4;
+    padding: 2.5rem;
+    border-radius: 1.6rem;
+   
+}
+
+.herzsymbol {
+
+ color: var(--color-accent1);
+
+}
+
+.leerzustand {
+
+ color: var(--color-text-secondary); 
+ font-style: italic;
+
+}
