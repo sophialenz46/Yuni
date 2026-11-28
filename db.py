@@ -102,11 +102,11 @@ class Angebot(db.Model):
 #    db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
 #)
 
-#Tabelle Favoriten - User und Nachhilfeangebote (wird nach Seynabous Tabelle vervollständigt, aktuell # als Platzhalter!)
-#user_# = db.Table(
-#    'user_#',
+#Tabelle Favoriten - User und Nachhilfeangebote 
+#user_angebot = db.Table(
+#    'user_angebot',
 #    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
-#    db.Column('#', db.Integer, db.ForeignKey('#'), primary_key=True)
+#    db.Column('angebot_id', db.Integer, db.ForeignKey('angebot.id'), primary_key=True)
 #)
 
 #Tabelle Favoriten - User und Beiträge
