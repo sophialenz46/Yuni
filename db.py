@@ -66,13 +66,15 @@ class Angebot(db.Model):
     beschreibung = db.Column(db.String(500), nullable=False)
     lernformat = db.Column(db.String(10), nullable=False)
     preis = db.Column(db.Float, nullable=False)
-    aktiv = db.Column(db.Boolean(), nullable=False)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    
+    # Nullable=True, da Angaben freiwillig:
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
-    # Nullable=True, da nicht jeder Nachhilfeanbieter ein Modul angeben muss.
     # Defaultwert Studiengang_id aus User holen
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
+    kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
+
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
-    #Kategorie-ID aus der Kategorie-Tabelle holen, um die Nachhilfeangebote in Kategorien einteilen zu können
                
 
  
