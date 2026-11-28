@@ -11,7 +11,7 @@
 --color-text-secondary: rgb(92,92,92);
 
 /*Linien, Rahmen von Karten.*/
---color-border: rgb(207, 200, 200);
+--color-border: rgb(168, 77, 77);
 
 /*Unser Lachsrosa - Buttons, Anmeldekasten, Hervorhebungen, Schrift der Etiketten.*/
 --color-accent1: rgb(227,148,132);
@@ -20,5 +20,8 @@
 --color-accent2: rgb(23,153,153);
 
 /*Unser Rosa, aber in etwas heller, z.B. für den Hintergrund der Angebotskarten bei "Nachhilfe suchen" und Etiketten (z.B. bei Studienguides).*/
---color-accent1-light: rgb(235,202,202)
+--color-accent1-light: rgb(235,202,202);
+
+--color-accent1-extralight: rgb(255,241,247);
+
 }
