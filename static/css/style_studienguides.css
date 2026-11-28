@@ -1,17 +1,32 @@
 .guide-box {
-
+    margin: 0rem 4rem;
+    display: flex;
+    padding: 2.5rem;
+    gap: 2rem;
+    border-radius: 1.6rem;
+    background: var(--color-accent2);
 }
 
 .guide-karte {
 
+    padding: 2rem;
+    border-radius: 1.2rem;
+    flex: auto;
+    background: var(--color-background);
 
 }
 
 .etikett {
-
-
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    background: var(--color-accent1-light);
+    color: var(--color-accent1);
 }
 
 .link-bereich {
     
+    display: flex;
+    color: var(--color-accent1);
+    text-decoration: none;
 }
