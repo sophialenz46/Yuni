@@ -89,6 +89,14 @@ class User(db.Model):
 #    db.Column('#', db.Integer, db.ForeignKey('#'), primary_key=True)
 #)
 
+#Tabelle Favoriten - User und Beiträge (wird nach Seynabous Tabelle vervollständigt, aktuell # als Platzhalter!)
+#user_# = db.Table(
+#    'user_#',
+#    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+#    db.Column('#', db.Integer, db.ForeignKey('#'), primary_key=True)
+#)
+
+
 
 
 
