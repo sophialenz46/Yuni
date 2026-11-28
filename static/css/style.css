@@ -35,6 +35,12 @@ nav h1 {
     flex: auto; 
 }
 
+.content {
+
+    padding: 2rem 2rem 0rem 2rem ;
+
+}
+
 footer {
     margin-top: 3rem;
     padding: 15px 0px;
