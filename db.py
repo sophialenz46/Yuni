@@ -82,7 +82,12 @@ class User(db.Model):
 #    db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
 #)
 
-
+#Tabelle Favoriten - User und Nachhilfeangebote (wird nach Seynabous Tabelle vervollständigt, aktuell # als Platzhalter!)
+#user_# = db.Table(
+#    'user_#',
+#    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+#    db.Column('#', db.Integer, db.ForeignKey('#'), primary_key=True)
+#)
 
 
 
