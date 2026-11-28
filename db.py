@@ -55,7 +55,27 @@ class User(db.Model):
     passwort_hash = db.Column(db.String(200), nullable=False) 
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
-    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)                  
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)   
+
+
+#Tabelle Angebot   
+class Angebot(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    titel = db.Column(db.String(200), nullable=False)
+    beschreibung = db.Column(db.String(500), nullable=False)
+    lernformat = db.Column(db.String(10), nullable=False)
+    preis = db.Column(db.Float, nullable=False)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    
+    # Nullable=True, da Angaben freiwillig:
+    modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
+    # Defaultwert Studiengang_id aus User holen
+    studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
+    kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
+
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
+               
 
  
 
