@@ -1,7 +1,7 @@
 /*Gemeinsame Farben von Yuni*/ 
 :root {
 
-/*Hintergrund von Seite und Navigation.*/
+/*Weiße Farbe - Hintergrund von Seite, Navigation, Guide Karten.*/
 --color-background: rgb(255,255,255);
 
 /*Haupttext, Überschriften, Logo.*/
@@ -13,12 +13,12 @@
 /*Linien, Rahmen von Karten.*/
 --color-border: rgb(207, 200, 200);
 
-/*Unser Lachsrosa - Buttons, Anmeldekasten, Hervorhebungen.*/
+/*Unser Lachsrosa - Buttons, Anmeldekasten, Hervorhebungen, Schrift der Etiketten.*/
 --color-accent1: rgb(227,148,132);
 
-/*Unser Türkis/Teal - Box auf der Guides-Seite, Etiketten, generell alle grünen Akzente.*/
+/*Unser Türkis/Teal - Box auf der Guides-Seite, generell alle grünen Akzente.*/
 --color-accent2: rgb(23,153,153);
 
-/*Unser Rosa, aber in etwas heller, z.B. für den Hintergrund der Angebotskarten bei "Nachhilfe suchen".*/
+/*Unser Rosa, aber in etwas heller, z.B. für den Hintergrund der Angebotskarten bei "Nachhilfe suchen" und Etiketten (z.B. bei Studienguides).*/
 --color-accent1-light: rgb(235,202,202)
 }
