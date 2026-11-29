@@ -22,6 +22,11 @@ def willkommen():
     return render_template('Willkommensseite.html')
 
 
+@app.route('/registrieren')
+def registrieren():
+    return render_template('Registrieren.html')
+
+
 @app.route('/guides')
 def guides():
     return render_template('Studienguides.html')
