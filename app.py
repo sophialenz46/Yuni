@@ -17,6 +17,11 @@ def index():
     return render_template('Startseite.html')
 
 
+@app.route('/willkommen')
+def willkommen():
+    return render_template('Willkommensseite.html')
+
+
 @app.route('/guides')
 def guides():
     return render_template('Studienguides.html')
