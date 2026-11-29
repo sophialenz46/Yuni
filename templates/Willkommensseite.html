@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+<!-- Title im Browser-Tab -->
+{% block TITLE %}Willkommen{% endblock %}
+
+<!--Stylesheet der Willkommensseite-->
+{% block CSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_willkommen.css') }}">{% endblock %}
+
+<!--Begrüßung-->
+{% block HEADER %}
+<h2>Willkommen, username</h2>
+<p>Was möchtest du heute machen?</p>
+<hr>
+{% endblock %}
+
+<!--Drei Karten-->
+{% block CONTENT %}
+<section class="funktionen">
+
+    <div class="karte">
+        <h3>👥 Nachhilfe finden und suchen</h3>
+        <p>Suche nach Hochschule, Studiengang, Modul und Lernformat.</p>
+        <a href="{{ url_for('nachhilfe_suchen') }}">Nachhilfe →</a>
+    </div>
+
+    <div class="karte">
+        <h3>💡 Studien-Guides</h3>
+        <p>Hilfreiche Infos vom ersten Semester bis zur Bachelorarbeit.</p>
+        <a href="{{ url_for('guides') }}">Studien-Guides →</a>
+    </div>
+
+    <div class="karte">
+        <h3>💬 Community</h3>
+        <p>Stelle Fragen, teile Erfahrungen und finde Lerngruppen.</p>
+        <a href="{{ url_for('community_forum') }}">Community →</a>
+    </div>
+
+</section>
+{% endblock %}
