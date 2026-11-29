@@ -39,12 +39,12 @@ def community_links():
 
 @app.route('/nachhilfe/anbieten')
 def nachhilfe_anbieten():
-    return render_template('nachhilfe_anbieten.html')
+    return render_template('Nachhilfe_anbieten.html')
 
 
 @app.route('/nachhilfe/suchen')
 def nachhilfe_suchen():
-    return render_template('nachhilfe_suchen.html')
+    return render_template('Nachhilfe_suchen.html')
 
 
 if __name__ == '__main__':
