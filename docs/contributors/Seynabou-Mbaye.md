@@ -43,7 +43,8 @@ My responsibilities included implementing the creation of tutoring offers, the s
 | Implement the form to create a tutoring offer (GET, POST) with validation and flash messages | | Flask Documentation |
 | Implement tutoring search page showing only active offers | | Flask Documentation |
 | Implement filter logic (e.g., degree program, module) as one shared function for search page and API | | Python Documentation |
-| Implement offer detail view with contact via email | | Flask Documentation |
+| Implement offer detail view with contact via email | e9de115 - HTML Kontakt button hinzufügen
+  | Flask Documentation |
 | Hide the contact button on a user's own offers | | Jinja2 Documentation |
 | Implement empty states and confirmation feedback for the tutoring pages | | Jinja2 Documentation |
 | Create database table angebot with relationships to user, studiengang, and modul | | SQLite Documentation |
