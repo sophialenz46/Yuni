@@ -37,5 +37,15 @@ def community_links():
     return render_template('Community_links.html')
 
 
+@app.route('/nachhilfe/anbieten')
+def nachhilfe_anbieten():
+    return render_template('nachhilfeAnbieten.html')
+
+
+@app.route('/nachhilfe/suchen')
+def nachhilfe_suchen():
+    return render_template('nachhilfeSuchen.html')
+
+
 if __name__ == '__main__':
     app.run(debug=True)
