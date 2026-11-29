@@ -20,9 +20,20 @@
                     <input type="text" id="titel" name="titel" placeholder="e.g. Programming Tutoring" required>
                 </div>
 
+                #Studiengang
                 <div class="g-col-12 g-col-md-6">
-                    <label for="studiengang">Degree Program:</label>
-                    <select id="studiengang" name="studiengang" required> ... </select>
+                     <label for="studiengang">Degree Program:</label>
+
+                     <input type="text"
+                        id="studiengang"
+                        value="{{ current_user.studiengang.name }}"
+                        readonly>
+
+                    <label>
+                        <input type="checkbox"
+                            name="studiengang_ausblenden"
+                            value="1">
+                        Studiengang ausblenden</label>
                 </div>
 
                 <div class="g-col-12 g-col-md-6">

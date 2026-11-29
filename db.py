@@ -44,7 +44,6 @@ class Studiengang(db.Model):
 class Modul(db.Model): 
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String(200), nullable=False)
-    studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False)
 
 
 #Tabelle User    
@@ -70,7 +69,6 @@ class Angebot(db.Model):
     
     # Nullable=True, da Angaben freiwillig:
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
-    # Defaultwert Studiengang_id aus User holen
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
 
