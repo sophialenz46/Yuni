@@ -44,21 +44,14 @@ My responsibilities included the `user` table, registration restricted to HWR st
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
-| Set up shared Flask app (`app.py`) and `requirements.txt` | [d18ee3f](https://github.com/sophialenz46/Yuni/commit/d18ee3f) | [Lecture notebook: Full-stack web development](https://hwrberlin.github.io/fswd/fswd-intro.html) |
-| Implement start page (`GET /`) with header, navigation, registration/login box and feature cards | [bf04ae1](https://github.com/sophialenz46/Yuni/commit/bf04ae1) | [Lecture notebook: HTML + CSS](https://hwrberlin.github.io/fswd/html-css.html) |
-| Create database tables `studiengang` and `modul` with example data | | [Flask-SQLAlchemy Documentation](https://flask-sqlalchemy.readthedocs.io/) |
-| Create database table `user` with unique username and email | | [Flask-SQLAlchemy Documentation](https://flask-sqlalchemy.readthedocs.io/) |
-| Implement registration (`GET`, `POST /registrieren`) restricted to `@stud.hwr-berlin.de` addresses | | [Flask Documentation](https://flask.palletsprojects.com/), [WTForms Documentation](https://wtforms.readthedocs.io/) |
-| Implement password hashing and checking | | [Werkzeug Documentation](https://werkzeug.palletsprojects.com/) |
-| Implement login (`GET`, `POST /anmelden`) and logout (`POST /abmelden`) with sessions | | [Flask Documentation](https://flask.palletsprojects.com/) |
-| Implement access control (`@login_required`) with redirect for pages and 401 for API routes | | [Flask Documentation](https://flask.palletsprojects.com/) |
-| Provide `current_user` for all templates | | [Flask Documentation](https://flask.palletsprojects.com/) |
-| Implement welcome page (`GET /willkommen`) | | [Flask Documentation](https://flask.palletsprojects.com/) |
-| Implement profile header component (used on the profile page) | | [Jinja Documentation](https://jinja.palletsprojects.com/) |
-| Implement settings: change name (`GET`, `POST /einstellungen`) | | [Flask Documentation](https://flask.palletsprojects.com/) |
-| Implement settings: change password (`POST /einstellungen/passwort`) | | [Werkzeug Documentation](https://werkzeug.palletsprojects.com/) |
-| Implement account deletion (`POST /konto/loeschen`) including all related data | | [Flask-SQLAlchemy Documentation](https://flask-sqlalchemy.readthedocs.io/) |
-| Implement Profile API (`GET /api/profil`) with JSON response and authentication | | [Flask Documentation](https://flask.palletsprojects.com/) |
+| Set up shared Flask app (app.py) and requirements.txt | [d18ee3f](https://github.com/sophialenz46/Yuni/commit/d18ee3f) | Lecture notebook: Full-stack web development |
+| Create start page skeleton (`templates/Startseite.html`) with header and navigation | [bf04ae1](https://github.com/sophialenz46/Yuni/commit/bf04ae1) | Lecture notebook: HTML + CSS |
+| Implement start page (GET /) with registration/login box and feature cards, based on the shared base.html | [c984b63](https://github.com/sophialenz46/Yuni/commit/c984b63), [0d9e16b](https://github.com/sophialenz46/Yuni/commit/0d9e16b), [0982d62](https://github.com/sophialenz46/Yuni/commit/0982d62), [5a64cfe](https://github.com/sophialenz46/Yuni/commit/5a64cfe) | Lecture notebook: HTML + CSS, Lecture notebook: User Interfaces, W3Schools: CSS Flexbox |
+| Align start page with team conventions and link the registration button | [3cf60fc](https://github.com/sophialenz46/Yuni/commit/3cf60fc), [0e02cf0](https://github.com/sophialenz46/Yuni/commit/0e02cf0) | Lecture notebook: HTML + CSS |
+| Create database tables studiengang and modul | [3be5bac](https://github.com/sophialenz46/Yuni/commit/3be5bac), [39e6fef](https://github.com/sophialenz46/Yuni/commit/39e6fef) | Lecture notebook: SQLAlchemy |
+| Create database table user with unique username and email and a foreign key to studiengang | [3288376](https://github.com/sophialenz46/Yuni/commit/3288376), [c5f6c95](https://github.com/sophialenz46/Yuni/commit/c5f6c95), [3c21ae7](https://github.com/sophialenz46/Yuni/commit/3c21ae7) | Lecture notebook: SQLAlchemy |
+| Implement welcome page (GET /willkommen) with greeting and links to the three main features | [e652602](https://github.com/sophialenz46/Yuni/commit/e652602), [1e45dc7](https://github.com/sophialenz46/Yuni/commit/1e45dc7), [f3f37af](https://github.com/sophialenz46/Yuni/commit/f3f37af) | Lecture notebook: User Interfaces, Lecture notebook: HTML + CSS |
+| Implement registration page (GET /registrieren) | [888f1c0](https://github.com/sophialenz46/Yuni/commit/888f1c0), [1c8887e](https://github.com/sophialenz46/Yuni/commit/1c8887e), [8a2c1e4](https://github.com/sophialenz46/Yuni/commit/8a2c1e4), [febaa67](https://github.com/sophialenz46/Yuni/commit/febaa67), [dc3665f](https://github.com/sophialenz46/Yuni/commit/dc3665f) | W3Schools: HTML Forms, W3Schools: CSS Box Sizing, W3Schools: CSS Flexbox |
 
 ---
 
@@ -70,12 +63,12 @@ I owned Portfolio **D** in our **4-person** team.
 | :-- | :-- | :-- |
 | **Product Rules** | | |
 | Identify shared product rules | Make important rules explicit: registration only with HWR student email, guests only see the start, login and registration pages, the university is fixed to HWR Berlin, only the creator may hide or delete an offer, only active offers are visible, no contact button on one's own offer, each favorite exists only once, deleting an account removes all of the person's data. | |
-| Integrate domain behavior | Ensure that vertical features do not implement contradictory or duplicated rules: login checks only via `@login_required`, filter logic as one shared function for search page and API, favorite logic in one place only. | |
-| Align HTML and API behavior | Ensure that human-facing pages and API endpoints enforce the same rules: `/api/angebote` returns the same (only active) offers as the search page with the same filters; guests receive 401 from the API instead of a redirect. | |
+| Integrate domain behavior | Ensure that vertical features do not implement contradictory or duplicated rules: login checks only via @login_required, favorite logic in one place only. | 28.11.: Found that a change by another team member to the user table broke the app (duplicate nullable), fixed it (3c21ae7) and informed the team<br>29.11.: Found that the new tutoring routes referenced non-existing templates (TemplateNotFound) and reported it to Seynabou (6ffb1f1)<br>29.11.: Pointed out that the corrected template names differ in upper/lower case from the file names (f58fa2e)<br>29.11.: Noticed that the committed database still had the old modul schema after Seynabou changed the model and informed the team |
+| Align HTML and API behavior | Ensure that human-facing pages and API endpoints enforce the same rules: /api/angebote returns the same (only active) offers as the search page with the same filters; guests receive 401 from the API instead of a redirect. | |
 | **Documentation Quality** | | |
 | Maintain documentation structure | Ensure that all required Markdown pages are present, linked, and published via GitHub Pages. | |
-| Coordinate documentation quality | Check consistent terminology, readable Markdown, correct diagrams (ERM), and valid code references in the documentation. | |
-| Review design decisions | Ensure that every team member has at least two design decisions in the mandatory format with evidence of how the options were evaluated (e.g., branches). | |
+| Coordinate documentation quality | Check consistent terminology, readable Markdown, correct diagrams (ERM), and valid code references in the documentation. | 22.11.: Reported that contribution pages on branch html+css had lost their .md extension |
+| Review design decisions | Ensure that every team member has at least two design decisions in the mandatory format with evidence of how the options were evaluated. | 28.11.: Discussed the planned design decisions of all team members in a team call (not yet final) |
 | Verify contribution documentation | Ensure that all four contribution pages cover all mandatory sections and that every claim is backed by proof such as git commits. | |
 | **Repository Delivery** | | |
 | Coordinate release identification | Ensure that the submission commit contains the latest integrated work of all four features, including documentation. | |
