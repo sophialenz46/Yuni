@@ -1,0 +1,74 @@
+/*Kasten in der Mitte*/
+.konto-box {
+    width: 35rem;
+    margin: 1rem auto;
+    padding: 1.5rem 3rem 2.5rem 3rem;
+    background-color: var(--color-accent2);
+    border-radius: 1rem;
+}
+
+/*Überschrift im Kasten*/
+.konto-box h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--color-background);
+}
+
+/*ANMELDEN und REGISTRIEREN nebeneinander*/
+.umschalter {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/*die beiden Umschalt-Buttons*/
+.umschalter a {
+    width: 15rem;
+    padding: 1rem 0rem;
+    text-align: center;
+    color: var(--color-background);
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+}
+
+/*aktiver Knopf in Weiß (die Seite, auf der man ist)*/
+.umschalter .aktiv {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/*Beschriftung über jedem Feld, weiß und fett*/
+.konto-box label {
+    display: block;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-background);
+    font-weight: bold;
+}
+
+/*Eingabefelder und Auswahlliste, weiß und rund*/
+.konto-box input,
+.konto-box select {
+    display: block;
+    box-sizing: border-box;
+    width: 35rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background-color: var(--color-background);
+}
+
+
+/*Button zum Abschicken in Lachsrot*/
+.konto-box .button {
+    display: block;
+    margin: 2rem auto 0rem auto;
+    padding: 1rem 3.5rem;
+    background-color: var(--color-accent1);
+    color: var(--color-background);
+    border: none;
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    font-weight: bold;
+}
