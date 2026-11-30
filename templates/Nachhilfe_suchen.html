@@ -3,11 +3,11 @@
 {% block TITLE %}Nachhilfe suchen{% endblock %}
 
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeSuchen.css') }}">{% endblock %}  
-{% block HEADER %}<h2> Find Tutoring </h2>{% endblock %}
+{% block HEADER %}<h1> Find Tutoring </h1>{% endblock %}
 
 {% block CONTENT %} 
         <main>
-            <h1>Find the perfect tutor for your subjects</h1>
+            <h2>Find the perfect tutor for your subjects</h2>
 
             <form action="{{ url_for('nachhilfe_suchen') }}" method="get">
             <div class="Filterbox">
@@ -105,16 +105,6 @@
             </div>
 
             </form> 
-
-            <!-- <div class="Neue-Angebote">
-                <h3>Latest Offers:</h3>
-                <ul>
-                    <li>Tutor 1</li>
-                    <li>Tutor 2</li>
-                    <li>Tutor 3</li>
-                </ul>
-            </div> -->
-
         </main>
 
             
