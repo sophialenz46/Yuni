@@ -54,6 +54,8 @@ class Modul(db.Model):
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     username = db.Column(db.String(200), nullable=False, unique=True)
+    vorname = db.Column(db.String(200), nullable=False)
+    nachname = db.Column(db.String(200), nullable=False)
     email = db.Column(db.String(200), nullable=False, unique=True)
     passwort_hash = db.Column(db.String(200), nullable=False) 
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
