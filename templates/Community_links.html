@@ -5,6 +5,17 @@
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_community.css') }}">{% endblock %}  
 {% block HEADER %}<h2> WhatsApp Gruppen entdecken </h2>{% endblock %} 
 {% block CONTENT %}  
+
+<div class="community-nav">
+    <a href="{{ url_for('community_forum') }}">
+        Forum
+    </a>
+    <a href="{{ url_for('community_links') }}">
+        WhatsApp-Gruppen
+    </a>
+</div>
+
+
         <main>
 <search class="Suchbegriff">
     <form action="/suche" method="get">

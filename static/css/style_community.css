@@ -168,3 +168,30 @@
     font-size: 14px;
     line-height: 1.5;
 }
+
+/* Community-Navigation */
+.community-nav {
+    display: flex;
+    background: #f6eded;
+    border-radius: 30px;
+    padding: 5px;
+    margin-bottom: 30px;
+}
+
+.community-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    color: black;
+    border-radius: 25px;
+}
+
+.community-nav a:hover,
+.community-nav a.active {
+    background: #eac7c7;
+}
+
+.community-nav a.active {
+    font-weight: bold;
+}
