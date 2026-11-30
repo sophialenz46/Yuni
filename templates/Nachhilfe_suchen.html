@@ -9,9 +9,9 @@
         <main>
             <h1>Find the perfect tutor for your subjects</h1>
 
-            <div class="Suchfeld">
+            <!-- <div class="Suchfeld">
                 <input type="text" placeholder="Search for subjects...">
-            </div>
+            </div> -->
 
              <div class="Filterbox">
 
@@ -19,9 +19,8 @@
                   <label for="site-search">Search term:</label>
                   <input type="search" id="site-search"
                         name="q" placeholder="Search...">
-                  <button class="suchen" type="submit">Search</button>
-                </form>
-                
+                  
+                <!-- </form> -->                
                 
                 
                 <label for="Kategorie">Category:</label>
@@ -42,6 +41,14 @@
                     <option>Media Computer Science</option>
                 </select>
 
+                <label for="Modul">Module:</label>
+                <select name="Modul" id="Modul">
+                    <option>All Modules</option>
+                    <option>Mathematics I</option>
+                    <option>Programming Basics</option>
+                    <option>Marketing Fundamentals</option>
+                </select>
+
                 <label for="Lernformat">Learning Format:</label>
                 <select name="Lernformat" id="Lernformat">
                     <option>All Formats</option>
@@ -49,7 +56,7 @@
                     <option>In Person</option>
                 </select>
 
-                <label for="Preis">Price:</label>
+                <label for="Max. Preis">Price:</label>
                 <select name="Preis" id="Preis">
                     <option>All Prices</option>
                     <option>0-10€</option>
@@ -65,8 +72,11 @@
                 <button type="button">Reset Filters</button>
             </div>
 
+            <div class="Suchfeld">
+                <!-- <input type="text" placeholder="Search for subjects..."> -->
+                <button class="suchen" type="submit">Search</button>
+            </div>
 
-            
             <div class="Suchergebnisse">
                 <h3>Search Results:</h3>
                 <ul>
@@ -102,15 +112,16 @@
                 </ul>
             </div>
 
+            </form> 
 
-            <div class="Neue-Angebote">
+            <!-- <div class="Neue-Angebote">
                 <h3>Latest Offers:</h3>
                 <ul>
                     <li>Tutor 1</li>
                     <li>Tutor 2</li>
                     <li>Tutor 3</li>
                 </ul>
-            </div>
+            </div> -->
 
         </main>
 
