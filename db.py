@@ -88,7 +88,7 @@ class Guide(db.Model):
     beschreibung = db.Column(db.String, nullable=False)
     text = db.Column(db.String, nullable=False)
     pdf_datei = db.Column(db.String, nullable=False)
-    checklistenpunkte = db.relationship(Checklistenpunkt, backref='guide')   
+    checklistenpunkte = db.relationship(Checklistenpunkt, backref='guide')  
 
 
 #Tabelle Favoriten - User und Gruppenlinks
@@ -112,6 +112,3 @@ user_beitrag = db.Table(
     db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
 )
 
-#Tabellen erstellen     (muss immer ganz unten als letztes stehen!)
-#with app.app_context():
-#    db.create_all()
