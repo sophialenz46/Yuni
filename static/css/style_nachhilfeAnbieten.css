@@ -1,23 +1,58 @@
+/* Allgemeine Gestaltung des Body-Bereichs.
+   Dieser CSS-Abschnitt ist aktuell auskommentiert
+   und hat daher keinen Einfluss auf die Darstellung. */
+/*body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(248, 249, 250);
+    margin: 0;
+}*/
 
+/* Hauptbereich:
+   Begrenzt die maximale Breite des Inhalts und
+   zentriert den Bereich horizontal auf der Seite. */
 main {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 15px;
 }
 
+/* Grid-System:
+   Erstellt ein Raster mit zwölf gleich großen Spalten.
+   Die einzelnen Formularfelder können dadurch flexibel
+   innerhalb des Rasters angeordnet werden. */
 .grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 20px;
 }
 
+/* Grid-Element über die gesamte Breite:
+   Das Element erstreckt sich über alle zwölf Spalten. */
+.g-col-12 {
+    grid-column: span 12;
+}
 
+/* Responsive Gestaltung:
+   Ab einer Bildschirmbreite von 768px wird das Element
+   über sechs der zwölf Spalten angeordnet. */
+@media (min-width: 768px) {
+    .g-col-md-6 {
+        grid-column: span 6;
+    }
+}
+
+/* Formular:
+   Definiert Hintergrundfarbe, Innenabstand und
+   abgerundete Ecken des Nachhilfeformulars. */
 form {
     background-color: var(--color-accent2);
     padding: 25px;
     border-radius: 15px;
 }
 
+/* Beschriftungen:
+   Stellt die Labels als Blockelemente dar und hebt
+   die Feldbezeichnungen durch Fettschrift hervor. */
 label {
     display: block;
     font-weight: bold;
@@ -25,6 +60,9 @@ label {
     color: var(--color-background);
 }
 
+/* Eingabe- und Auswahlfelder:
+   Sorgt für eine einheitliche Breite, Innenabstände,
+   Rahmen und abgerundete Ecken. */
 input,
 select,
 textarea {
@@ -35,10 +73,16 @@ textarea {
     border-radius: 8px;
 }
 
+/* Schreibgeschützte Eingabefelder:
+   Kennzeichnet nicht bearbeitbare Eingabefelder
+   durch einen grauen Hintergrund. */
 input[readonly] {
     background-color: #eeeeee;
 }
 
+/* Buttons:
+   Definiert die grundlegende Gestaltung der Buttons,
+   einschließlich Größe, Hintergrund- und Schriftfarbe. */
 button {
     width: 100%;
     padding: 12px;
@@ -49,16 +93,44 @@ button {
     cursor: pointer;
 }
 
+/* Hover-Effekt:
+   Ändert die Hintergrundfarbe des Buttons,
+   wenn der Mauszeiger darüber bewegt wird. */
 button:hover {
     background-color: #0b5ed7;
 }
 
+/* Navigation:
+   Ordnet die Navigationselemente horizontal an
+   und definiert Abstände sowie Hintergrundfarbe. */
+.Navigation ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+    background-color: #212529;
+}
 
-/*halbe Breite*/ 
+/* Navigationslinks:
+   Definiert die Schriftfarbe und entfernt
+   die standardmäßige Textdekoration der Links. */
+.Navigation a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Formularfelder mit halber Breite:
+   Hochschule, Titel, Studiengang, Modul, Lernformat
+   und Preis belegen jeweils sechs von zwölf Spalten. */
+/*halbe Breite*/
 .hochschule, .titel, .studiengang, .modul, .lernformat, .preis {
     grid-column: span 6;
 }
 
+/* Formularfelder mit voller Breite:
+   Beschreibung und Button-Container erstrecken sich
+   vom Anfang bis zum Ende des Grid-Rasters. */
 /* von ganz links bis ganz rechts */
 .beschreibung, .button-container {
     grid-column: 1 / -1;
