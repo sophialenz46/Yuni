@@ -1,10 +1,16 @@
 /*Einheitliche Schriftart ohne Serifen, später vielleicht Google Fonts? -> besprechen.*/
 body {
     font-family: sans-serif;
-    margin: 0;  
+    margin: 0; 
+    color: var(--color-text-body); 
 }
 
-/* Navigationsleiste */
+/*Überschriften*/
+h2, h3 {
+    color: var(--color-text);
+}
+
+/*Navigationsleiste*/
 nav {
     margin: 0;
     padding: 0.5rem 2rem;
