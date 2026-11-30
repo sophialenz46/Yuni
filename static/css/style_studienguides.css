@@ -12,7 +12,6 @@
     border-radius: 1.2rem;
     flex: auto;
     background: var(--color-background);
-
 }
 
 .etikett {
@@ -22,18 +21,16 @@
     background: var(--color-accent1-light);
     color: var(--color-accent1);
     display: inline;
-
 }
 
-.link-bereich {
-    
-    display: flex;
-    
+.beschreibung {
+    color: var(--color-text-secondary);
+    margin: 0.75rem 0rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.05rem solid var(--color-text-secondary);
 }
 
 .link-bereich a {
-   
     color: var(--color-accent1);
     text-decoration: none;
-
 }
