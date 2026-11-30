@@ -4,10 +4,10 @@
 /*Weiße Farbe - für den Hintergrund und Karten*/
 --color-background: rgb(255, 255, 255);
 
-/*Korallrosa - Hauptfarbe für Buttons, Logo und Links*/
+/*Korallrosa - Hauptfarbe für Buttons und Links*/
 --color-accent1: rgb(250, 134, 134);
 
-/*Hellrosa - Login/Registrierung*/
+/*Hellrosa - Anmeldekasten Startseite, Logo*/
 --color-accent1-light: rgb(255, 210, 213);
 
 /*Pastellrosa - Guide-Kategorien*/
@@ -15,7 +15,6 @@
 
 /*Roseweiss - Favoriten + Angebote*/
 --color-accent1-extralight: rgb(254, 248, 252);
-
 
 /*Teal/Petrol - Hauptfarbe für viele Kästen*/
 --color-accent2: rgb(59, 122, 131);
@@ -28,11 +27,8 @@
 /*Dunkelgrau - für Fließtext*/
 --color-text-body: rgb(75, 85, 99);
 
-/*Mittelgrau - für Sekundärtexte*/
+/*Grau - für Sekundärtexte*/
 --color-text-secondary: rgb(92, 92, 92);
-
-/*Hellgrau - für Icons und Platzhalter*/
---color-text-light: rgb(156, 163, 175);
 
 /*Navigationstabs*/
 --color-highlight: rgb(243, 244, 246);
@@ -40,7 +36,7 @@
 /*Für Linien, Rahmen, Trennstriche*/
 --color-border: rgb(207, 200, 200);
 }
-255, 210, 213
+
 
 
 
