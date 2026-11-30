@@ -18,16 +18,16 @@
     padding: 0.25rem 0.75rem;
     border-radius: 1rem;
     font-size: 0.9rem;
-    background: var(--color-accent1-light);
+    background: var(--color-accent1-lighter);
     color: var(--color-accent1);
     display: inline;
 }
 
 .beschreibung {
-    color: var(--color-text-secondary);
+    color: var(--color-text-body);
     margin: 0.75rem 0rem;
     padding-bottom: 1rem;
-    border-bottom: 0.05rem solid var(--color-text-secondary);
+    border-bottom: 0.05rem solid var(--color-border);
 }
 
 .link-bereich a {
