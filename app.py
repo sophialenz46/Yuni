@@ -1,16 +1,8 @@
-
 from flask import Flask, render_template
-from db import db
 
 app = Flask(__name__)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni.sqlite'
-
-db.init_app(app)
-
-with app.app_context():
-    db.create_all()
-
+from db import db
 
 @app.route('/')
 def index():
@@ -60,7 +52,3 @@ def nachhilfe_anbieten():
 @app.route('/nachhilfe/suchen')
 def nachhilfe_suchen():
     return render_template('Nachhilfe_suchen.html')
-
-
-if __name__ == '__main__':
-    app.run(debug=True)
