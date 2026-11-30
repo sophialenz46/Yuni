@@ -1,40 +1,39 @@
-<!-- Verwendet base.html als übergeordnete Vorlage.
-     Gemeinsame Bestandteile der Webseite werden übernommen. -->
+{# Verwendet base.html als übergeordnete Vorlage.
+   Gemeinsame Bestandteile der Webseite werden übernommen. #}
 {% extends 'base.html' %}
 
-<!-- Legt den Seitentitel fest. -->
+{# Legt den Seitentitel fest. #}
 {% block TITLE %}Nachhilfe suchen{% endblock %}
 
-<!-- Bindet das CSS-Stylesheet für die Nachhilfesuche ein. -->
-{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeSuchen.css') }}">{% endblock %}
+{# Bindet das CSS-Stylesheet für die Nachhilfesuche ein. #}
+{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeSuchen.css') }}">{% endblock %}  
+{# Definiert die Überschrift im Header-Bereich. #}
+{% block HEADER %}<h1> Find Tutoring </h1>{% endblock %}
 
-<!-- Definiert die Überschrift im Header-Bereich. -->
-{% block HEADER %}<h2> Find Tutoring </h2>{% endblock %}
-
-<!-- Beginn des Inhaltsbereichs der Seite. -->
-{% block CONTENT %}
+{# Beginn des Inhaltsbereichs der Seite. #}
+{% block CONTENT %} 
         <main>
-            <!-- Hauptüberschrift der Suchseite. -->
-            <h1>Find the perfect tutor for your subjects</h1>
+            {# Hauptüberschrift der Suchseite. #}
+            <h2>Find the perfect tutor for your subjects</h2>
 
-            <!-- Suchformular:
-                 Übermittelt die Suchkriterien per GET an die
-                 Flask-Route nachhilfe_suchen.
-                 Die Suchparameter werden über die URL übertragen. -->
+            {# Suchformular:
+               Übermittelt die Suchkriterien per GET an die
+               Flask-Route nachhilfe_suchen.
+               Die Suchparameter werden über die URL übertragen. #}
             <form action="{{ url_for('nachhilfe_suchen') }}" method="get">
-
-            <!-- Filterbox:
-                 Enthält die Such- und Filtermöglichkeiten,
-                 mit denen die Nachhilfeangebote eingegrenzt werden können. -->
+            {# Filterbox:
+               Enthält die Such- und Filtermöglichkeiten,
+               mit denen die Nachhilfeangebote eingegrenzt werden können. #}
             <div class="Filterbox">
-            <!-- Suchbegriff:
-                 Ermöglicht die Eingabe eines Suchbegriffs. -->
+            {# Suchbegriff:
+               Ermöglicht die Eingabe eines Suchbegriffs. #}
             <label for="site-search">Search term:</label>
             <input type="search" id="site-search" name="q" placeholder="Search...">
 
-                <!-- Kategorie:
-                     Ermöglicht die Einschränkung der Suche
-                     auf einen bestimmten Themenbereich. -->
+              
+                {# Kategorie:
+                   Ermöglicht die Einschränkung der Suche
+                   auf einen bestimmten Themenbereich. #}
                 <label for="Kategorie">Category:</label>
                 <select name="Kategorie" id="Kategorie">
                     <option>All Categories</option>
@@ -45,9 +44,9 @@
                     <option>Social Sciences</option>
                 </select>
 
-                <!-- Studiengang:
-                     Ermöglicht die Filterung der Angebote
-                     nach dem ausgewählten Studiengang. -->
+                {# Studiengang:
+                   Ermöglicht die Filterung der Angebote
+                   nach dem ausgewählten Studiengang. #}
                 <label for="Studiengang">Degree Program:</label>
                 <select name="Studiengang" id="Studiengang">
                     <option>All Degree Programs</option>
@@ -56,9 +55,9 @@
                     <option>Media Computer Science</option>
                 </select>
 
-                <!-- Modul:
-                     Ermöglicht die Einschränkung der Suchergebnisse
-                     auf ein bestimmtes Modul. -->
+                {# Modul:
+                   Ermöglicht die Einschränkung der Suchergebnisse
+                   auf ein bestimmtes Modul. #}
                 <label for="Modul">Module:</label>
                 <select name="Modul" id="Modul">
                     <option>All Modules</option>
@@ -67,9 +66,9 @@
                     <option>Marketing Fundamentals</option>
                 </select>
 
-                <!-- Lernformat:
-                     Ermöglicht die Filterung nach dem gewünschten
-                     Lernformat. -->
+                {# Lernformat:
+                   Ermöglicht die Filterung nach dem gewünschten
+                   Lernformat. #}
                 <label for="Lernformat">Learning Format:</label>
                 <select name="Lernformat" id="Lernformat">
                     <option>All Formats</option>
@@ -77,9 +76,9 @@
                     <option>In Person</option>
                 </select>
 
-                <!-- Preis:
-                     Ermöglicht die Einschränkung der Suchergebnisse
-                     anhand verschiedener Preisbereiche. -->
+                {# Preis:
+                   Ermöglicht die Einschränkung der Suchergebnisse
+                   anhand verschiedener Preisbereiche. #}
                 <label for="Max. Preis">Price:</label>
                 <select name="Preis" id="Preis">
                     <option>All Prices</option>
@@ -91,31 +90,27 @@
                 </select>
             </div>
 
-            <!-- Filter zurücksetzen:
-                 Enthält die Schaltfläche zum Zurücksetzen
-                 der ausgewählten Filter. -->
+            {# Filter zurücksetzen:
+               Link auf die Suchseite ohne Filter. #}
             <div class="Filter-zurücksetzen">
-                <button type="button">Reset Filters</button>
+                <a href="{{ url_for('nachhilfe_suchen') }}" class="zurücksetzen">Reset Filters</a>
             </div>
 
-            <!-- Suchfeld:
-                 Enthält den Button zum Absenden der Suchanfrage. -->
+            {# Suchfeld:
+               Enthält den Button zum Absenden der Suchanfrage. #}
             <div class="Suchfeld">
-                <!-- Auskommentiertes alternatives Suchfeld. -->
-                <!-- <input type="text" placeholder="Search for subjects..."> -->
                 <button class="suchen" type="submit">Search</button>
             </div>
 
-            <!-- Suchergebnisse:
-                 Stellt die gefundenen Nachhilfeangebote dar.
-                 Die einzelnen Einträge enthalten einen aufklappbaren
-                 Kontaktbereich mit E-Mail-Adresse. -->
+            {# Suchergebnisse:
+               Vorerst Platzhalter mit aufklappbarem Kontaktbereich. #}
             <div class="Suchergebnisse">
                 <h3>Search Results:</h3>
                 <ul>
-                    <!-- Erstes beispielhaftes Nachhilfeangebot. -->
+                    {# Erstes beispielhaftes Nachhilfeangebot. #}
                     <li>
                         <h4>Tutor 1</h4>
+
                         <details>
                             <summary>Contact</summary>
                             <p>Email: tutor1@example.com</p>
@@ -123,9 +118,10 @@
                         </details>
                     </li>
 
-                    <!-- Zweites beispielhaftes Nachhilfeangebot. -->
+                    {# Zweites beispielhaftes Nachhilfeangebot. #}
                     <li>
                         <h4>Tutor 2</h4>
+
                         <details>
                             <summary>Contact</summary>
                             <p>Email: tutor2@example.com</p>
@@ -133,9 +129,10 @@
                         </details>
                     </li>
 
-                    <!-- Drittes beispielhaftes Nachhilfeangebot. -->
+                    {# Drittes beispielhaftes Nachhilfeangebot. #}
                     <li>
                         <h4>Tutor 3</h4>
+
                         <details>
                             <summary>Contact</summary>
                             <p>Email: tutor3@example.com</p>
@@ -145,21 +142,9 @@
                 </ul>
             </div>
 
-            </form>
-
-            <!-- Bereich für neueste Angebote:
-                 Dieser Abschnitt ist aktuell auskommentiert
-                 und wird deshalb nicht auf der Webseite angezeigt. -->
-            <!-- <div class="Neue-Angebote">
-                <h3>Latest Offers:</h3>
-                <ul>
-                    <li>Tutor 1</li>
-                    <li>Tutor 2</li>
-                    <li>Tutor 3</li>
-                </ul>
-            </div> -->
+            </form> 
 
         </main>
 
-
+            
 {% endblock %}

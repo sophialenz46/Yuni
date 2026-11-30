@@ -1,25 +1,10 @@
-/* Allgemeine Gestaltung des Body-Bereichs.
-   Dieser CSS-Abschnitt ist aktuell auskommentiert
-   und hat daher keinen Einfluss auf die Darstellung. */
-/*<body {
-    font-family: Arial, sans-serif;
-    background-color: rgb(248, 249, 250);
-    margin: 0;
-}*/
-
-/* Hauptbereich:
-   Begrenzt die maximale Breite des Inhalts und
-   zentriert die Suchseite horizontal. */
 main {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 15px;
 }
 
-/* Grid-System:
-   Erstellt ein zwölfspaltiges Raster für die
-   Anordnung der Such- und Filterelemente.
-   Der Abstand trennt die einzelnen Bereiche. */
+/* Grid-System (auf dieser Seite aktuell nicht verwendet). */
 .grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -27,22 +12,17 @@ main {
     margin-bottom: 25px;
 }
 
-/* Grid-Element über zwölf Spalten:
-   Nutzt die gesamte Breite des Rasters. */
+/* Spaltenklasse (aktuell nicht verwendet). */
 .g-col-12 {
     grid-column: span 12;
 }
 
-/* Grid-Element über sechs Spalten:
-   Nutzt die Hälfte des zwölfspaltigen Rasters. */
+/* Spaltenklasse (aktuell nicht verwendet). */
 .g-col-6 {
     grid-column: span 6;
 }
 
-/* Responsive Gestaltung:
-   Ab einer Bildschirmbreite von 768px werden
-   die Grid-Elemente entsprechend ihrer Klasse
-   über sechs beziehungsweise drei Spalten angeordnet. */
+/* Spaltenklassen für breite Bildschirme (aktuell nicht verwendet). */
 @media (min-width: 768px) {
     .g-col-md-6 {
         grid-column: span 6;
@@ -101,21 +81,27 @@ button {
    Ändert die Hintergrundfarbe der Buttons,
    sobald der Mauszeiger darüber bewegt wird. */
 button:hover {
-    background-color: #0b5ed7;
+    background-color: #4b5058;
 }
 
-/* Zurücksetzen-Button:
-   Definiert eine eigene Hintergrundfarbe
-   für die Schaltfläche zum Zurücksetzen. */
+/* Link zum Zurücksetzen der Filter:
+   Nur mit Rahmen, damit "Search" auffälliger bleibt. */
 .zurücksetzen {
-    background-color: var(--color-accent2);
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    text-align: center;
+    color: var(--color-accent2);
+    border: 1px solid var(--color-accent2);
+    border-radius: 8px;
+    text-decoration: none;
 }
 
-/* Hover-Effekt des Zurücksetzen-Buttons:
-   Verändert die Hintergrundfarbe beim Überfahren
-   mit dem Mauszeiger. */
+/* Hover-Effekt des Zurücksetzen-Links:
+   Füllt den Link farbig aus. */
 .zurücksetzen:hover {
-    background-color: #5c636a;
+    background-color: var(--color-accent2);
+    color: var(--color-background);
 }
 
 /* Ergebnisbereiche:
@@ -133,28 +119,3 @@ button:hover {
 .Suchergebnisse h3,.Neue-Angebote h3 {
     margin-top: 0;
 }
-
-/* Zurück-Button:
-   Verwendet eine automatische Breite und
-   angepasste Innenabstände. */
-.zurück {
-    width: auto;
-    padding: 10px 20px;
-}
-
-/* Navigation:
-   Dieser Abschnitt enthält das Styling der Navigation.
-   Er ist vollständig auskommentiert und aktuell inaktiv. */
-/*.Navigation ul {
-    display: flex;
-    gap: 15px;
-    list-style: none;
-    margin: 0;
-    padding: 15px;
-    background-color: #212529;
-}
-
-.Navigation a {
-    color: white;
-    text-decoration: none;
-}*/

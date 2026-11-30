@@ -1,46 +1,44 @@
-<!-- Verwendet base.html als übergeordnete Vorlage.
-     Gemeinsame Bestandteile der Webseite werden übernommen. -->
+{# Verwendet base.html als übergeordnete Vorlage.
+   Gemeinsame Bestandteile der Webseite werden übernommen. #}
 {% extends 'base.html' %}
 
-<!-- Legt den Seitentitel fest. -->
+{# Legt den Seitentitel fest. #}
 {% block TITLE %}Nachhilfe anbieten{% endblock %}
 
-<!-- Bindet das CSS-Stylesheet für die Seite zum Anbieten
-     von Nachhilfe ein. -->
-{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeAnbieten.css') }}">{% endblock %}
-
-<!-- Definiert die Überschrift im Header-Bereich. -->
+{# Bindet das CSS-Stylesheet für die Seite zum Anbieten
+   von Nachhilfe ein. #}
+{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeAnbieten.css') }}">{% endblock %}  
+{# Definiert die Überschrift im Header-Bereich. #}
 {% block HEADER %}<h2> Create Your Tutoring Offer </h2>{% endblock %}
-
-<!-- Beginn des Inhaltsbereichs der Seite. -->
+{# Beginn des Inhaltsbereichs der Seite. #}
 {% block CONTENT %}
         <main>
-
-            <!-- Formular zum Erstellen eines Nachhilfeangebots.
-                 Die eingegebenen Daten werden per POST an
-                 die Route /nachhilfe/anbieten übermittelt. -->
+          
+            {# Formular zum Erstellen eines Nachhilfeangebots.
+               Die eingegebenen Daten werden per POST an
+               die Route /nachhilfe/anbieten übermittelt. #}
             <form action="/nachhilfe/anbieten" method="POST" class="grid">
 
-                <!-- Hochschule:
-                     Zeigt die Hochschule HWR Berlin an.
-                     Das Eingabefeld ist schreibgeschützt. -->
+                {# Hochschule:
+                   Zeigt die Hochschule HWR Berlin an.
+                   Das Eingabefeld ist schreibgeschützt. #}
                 <div class="hochschule">
                     <label for="hochschule">University:</label>
                     <input type="text" id="hochschule" value="HWR Berlin" readonly>
                 </div>
 
-                <!-- Angebotstitel:
-                     Ermöglicht die Eingabe eines Titels
-                     für das Nachhilfeangebot. -->
+                {# Angebotstitel:
+                   Ermöglicht die Eingabe eines Titels
+                   für das Nachhilfeangebot. #}
                 <div class="titel">
                     <label for="titel">Offer Title:</label>
                     <input type="text" id="titel" name="titel" placeholder="e.g. Programming Tutoring" required>
                 </div>
 
-                <!-- Studiengang:
-                     Zeigt den Studiengang des angemeldeten Benutzers
-                     aus dessen Profil an. Das Feld ist schreibgeschützt.
-                     Über die Checkbox kann der Studiengang ausgeblendet werden. -->
+            
+                {# Studiengang:
+                   Schreibgeschützt; wird gefüllt, sobald es einen Login gibt.
+                   Die Checkbox soll den Studiengang ausblenden. #}
                 <div class="studiengang">
                      <label for="studiengang">Degree Program:</label>
 
@@ -48,6 +46,7 @@
                         id="studiengang"
                         value="{{ current_user.studiengang.name if current_user else '' }}"
                         readonly>
+
                     <label>
                         <input type="checkbox"
                             name="studiengang_ausblenden"
@@ -55,41 +54,42 @@
                         Studiengang ausblenden</label>
                 </div>
 
-                <!-- Modul:
-                     Ermöglicht die Auswahl des Moduls,
-                     für das Nachhilfe angeboten werden soll. -->
+                {# Modul:
+                   Auswahl des Moduls (Optionen fehlen noch - Stammdaten). #}
                 <div class="modul">
                     <label for="modul">Module:</label>
                     <select id="modul" name="modul" required> ... </select>
                 </div>
 
-                <!-- Lernformat:
-                     Ermöglicht die Auswahl des gewünschten
-                     Formats für die Nachhilfe. -->
+                {# Lernformat:
+                   Auswahl des Formats (Optionen fehlen noch). #}
                 <div class="lernformat">
                     <label for="lernformat">Learning Format:</label>
-                    <select id="lernformat" name="lernformat" required> ... </select>
+                    <select id="lernformat" name="lernformat" required> 
+                        <option>All Formats</option>
+                        <option>Online</option>
+                        <option>Present</option>
+                    </select>
                 </div>
 
-                <!-- Preis:
-                     Ermöglicht die Eingabe des Preises pro Stunde.
-                     Der Mindestwert beträgt 0. -->
+                {# Preis:
+                   Ermöglicht die Eingabe des Preises pro Stunde.
+                   Der Mindestwert beträgt 5. #}
                 <div class="preis">
                     <label for="preis">Price per Hour (€):</label>
-                    <input type="number" id="preis" name="preis" min="0" step="0.01" placeholder="e.g. 15" required>
+                    <input type="number" id="preis" name="preis" min="5" step="0.01" placeholder="e.g. 15" required>
                 </div>
 
-                <!-- Beschreibung:
-                     Bietet Platz für zusätzliche Informationen
-                     zum angebotenen Nachhilfeunterricht. -->
+                {# Beschreibung:
+                   Bietet Platz für zusätzliche Informationen
+                   zum angebotenen Nachhilfeunterricht. #}
                 <div class="beschreibung">
                     <label for="beschreibung">Description:</label>
                     <textarea id="beschreibung" name="beschreibung" rows="5" required></textarea>
                 </div>
 
-                <!-- Absenden:
-                     Erstellt das Nachhilfeangebot durch
-                     das Absenden des Formulars. -->
+                {# Absenden:
+                   Schickt das Formular ab (Speichern folgt später). #}
                 <div class="button-container">
                     <button type="submit">Create Offer</button>
                 </div>
