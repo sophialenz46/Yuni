@@ -70,9 +70,9 @@ I owned Portfolio A in our 4-person team.
 
 ## Design Decisions that I led
 
-- [02: Title](../design-decisions/dd-00.md)
-- [03: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
-- [04: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [02: How to contact tutors - email, internal chat, or both](../design-decisions/dd-02.md)
+- [03: Search and filtering of tutoring offers by degree program and module](../design-decisions/dd-03.md)
+- [04: Scope of the tutoring functionality - offers only or also requests](../design-decisions/dd-04.md)
 
 ---
 
