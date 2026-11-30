@@ -36,7 +36,7 @@ main {
 }
 
 .Filterbox {
-    background-color: rgb(255, 255, 255);
+    background-color: var(--color-background);
     padding: 25px;
     border-radius: 15px;
 }
@@ -45,6 +45,7 @@ label {
     display: block;
     font-weight: bold;
     margin-bottom: 5px;
+    color: var(--color-background);
 }
 
 input,
@@ -52,15 +53,15 @@ select {
     width: 100%;
     box-sizing: border-box;
     padding: 10px;
-    border: 1px solid #cccccc;
+    border: 1px solid var(--color-border);
     border-radius: 8px;
 }
 
 button {
     width: 100%;
     padding: 12px;
-    background-color: #0d6efd;
-    color: white;
+    background-color: var(--color-accent1);
+    color: var(--color-background);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -71,7 +72,7 @@ button:hover {
 }
 
 .zurücksetzen {
-    background-color: #6c757d;
+    background-color: var(--color-accent2);
 }
 
 .zurücksetzen:hover {
