@@ -9,22 +9,12 @@
         <main>
             <h1>Find the perfect tutor for your subjects</h1>
 
-            <!-- <div class="Suchfeld">
-                <input type="text" placeholder="Search for subjects...">
-            </div> -->
+            <form action="{{ url_for('nachhilfe_suchen') }}" method="get">
+            <div class="Filterbox">
+            <label for="site-search">Search term:</label>
+            <input type="search" id="site-search" name="q" placeholder="Search...">
 
-            
-                  <form action="{{ url_for('nachhilfe_suchen') }}" method="get">
-                  <label for="site-search">Search term:</label>
-                  <input type="search" id="site-search"
-                        name="q" placeholder="Search...">
-
-
-             <div class="Filterbox">
-                  
-                <!-- </form> -->                
-                
-                
+              
                 <label for="Kategorie">Category:</label>
                 <select name="Kategorie" id="Kategorie">
                     <option>All Categories</option>
