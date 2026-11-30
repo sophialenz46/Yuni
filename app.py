@@ -29,6 +29,11 @@ def guides():
     return render_template('Studienguides.html')
 
 
+@app.route('/guides/<int:id>')
+def guide(id):
+    return render_template('studienguide.html')
+
+
 @app.route('/profile')
 def profile():
     return render_template('Profil.html')
