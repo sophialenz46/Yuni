@@ -13,12 +13,14 @@
                 <input type="text" placeholder="Search for subjects...">
             </div> -->
 
-             <div class="Filterbox">
-
-                 <form action="/suche" method="get">
+            
+                  <form action="{{ url_for('nachhilfe_suchen') }}" method="get">
                   <label for="site-search">Search term:</label>
                   <input type="search" id="site-search"
                         name="q" placeholder="Search...">
+
+
+             <div class="Filterbox">
                   
                 <!-- </form> -->                
                 

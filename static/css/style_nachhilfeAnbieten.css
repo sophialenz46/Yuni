@@ -80,3 +80,13 @@ button:hover {
     color: white;
     text-decoration: none;
 }
+
+/*halbe Breite*/ 
+.hochschule, .titel, .studiengang, .modul, .lernformat, .preis {
+    grid-column: span 6;
+}
+
+/* von ganz links bis ganz rechts */
+.beschreibung, .button-container {
+    grid-column: 1 / -1;
+}
