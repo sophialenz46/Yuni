@@ -25,7 +25,6 @@
 /*Text in den Karten*/
 .karte p {
     font-size: 1rem;
-    color: var(--color-text);
 }
 
 /*Begrüßung oben*/
@@ -38,7 +37,6 @@ header h2 {
 
 /*Frage unter der Begrüßung, grau*/
 header p {
-    color: var(--color-text-secondary);
     line-height: 1.5;
 }
 
