@@ -38,7 +38,7 @@
 /*anmeldekasten*/
 .anmelde-box {
     width: 22.5rem;
-    background-color: var(--color-accent1);
+    background-color: var(--color-accent1-light);
     padding: 2rem 1.5rem;
     border-radius: 0.5rem;
     text-align: center;

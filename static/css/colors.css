@@ -8,7 +8,7 @@
 --color-accent1: rgb(250, 134, 134);
 
 /*Hellrosa - Login/Registrierung*/
---color-accent1-light: rgb(253, 231, 243);
+--color-accent1-light: rgb(255, 210, 213);
 
 /*Pastellrosa - Guide-Kategorien*/
 --color-accent1-lighter: rgb(253, 231, 243);
@@ -40,7 +40,7 @@
 /*Für Linien, Rahmen, Trennstriche*/
 --color-border: rgb(207, 200, 200);
 }
-
+255, 210, 213
 
 
 
