@@ -68,6 +68,15 @@ I owned Portfolio A in our 4-person team.
 
 ---
 
+## Design Decisions that I led
+
+- [02: Title](../design-decisions/dd-00.md)
+- [03: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [04: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+
+---
+
+
 ## AI Directory
 
 | # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
