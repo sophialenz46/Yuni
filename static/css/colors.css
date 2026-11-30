@@ -2,7 +2,7 @@
 :root {
 
 /*Weiße Farbe - für den Hintergrund und Karten*/
---color-background: rgb(255,255,255);
+--color-background: rgb(255, 255, 255);
 
 /*Korallrosa - Hauptfarbe für Buttons, Logo und Links*/
 --color-accent1: rgb(250, 134, 134);
@@ -18,11 +18,7 @@
 
 
 /*Teal/Petrol - Hauptfarbe für viele Kästen*/
---color-accent2: rgb(59,122,131);
-
-
-
-
+--color-accent2: rgb(59, 122, 131);
 
 /*Texte und Überschriften*/
 
@@ -30,23 +26,19 @@
 --color-text: rgb(17, 24, 40);
 
 /*Dunkelgrau - für Fließtext*/
---color-text-body: rgb(75,85,99);
+--color-text-body: rgb(75, 85, 99);
 
 /*Mittelgrau - für Sekundärtexte*/
---color-text-secondary: rgb(107, 114, 128);
+--color-text-secondary: rgb(92, 92, 92);
 
 /*Hellgrau - für Icons und Platzhalter*/
 --color-text-light: rgb(156, 163, 175);
 
-
 /*Navigationstabs*/
+--color-highlight: rgb(243, 244, 246);
 
-
-
-
-
-
-
+/*Für Linien, Rahmen, Trennstriche*/
+--color-border: rgb(207, 200, 200);
 }
 
 
