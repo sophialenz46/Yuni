@@ -72,48 +72,43 @@ class Angebot(db.Model):
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
 
-    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
-               
-
- 
-
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)            
 
 #Tabelle Checklistenpunkt in den Guides
-#class Checklistenpunkt(db.Model):
-# id = db.Column(db.Integer, primary_key=True, index=True)
-# guide_id = db.Column(db.Integer, db.ForeignKey('guide.id'), nullable=False)
-# text = db.Column(db.String, nullable=False)
+class Checklistenpunkt(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    guide_id = db.Column(db.Integer, db.ForeignKey('guide.id'), nullable=False)
+    text = db.Column(db.String, nullable=False)
 
 #Tabelle Guide
-#class Guide(db.Model):
-#  id = db.Column(db.Integer, primary_key=True, index=True)
-#  phase = db.Column(db.String, nullable=False)
-#  titel = db.Column(db.String, nullable=False, unique = True)
-#  beschreibung = db.Column(db.String, nullable=False)
-#  checklistenpunkte = db.relationship(Checklistenpunkt, backref='guide')
-#  text = db.Column(db.String, nullable=False)
+class Guide(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    phase = db.Column(db.String, nullable=False)
+    titel = db.Column(db.String, nullable=False, unique=True)
+    beschreibung = db.Column(db.String, nullable=False)
+    text = db.Column(db.String, nullable=False)
+    pdf_datei = db.Column(db.String, nullable=False)
+    checklistenpunkte = db.relationship(Checklistenpunkt, backref='guide')  
+
 
 #Tabelle Favoriten - User und Gruppenlinks
-#user_gruppen_link = db.Table(
-#    'user_gruppen_link',
-#    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
-#    db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
-#)
+user_gruppen_link = db.Table(
+    'user_gruppen_link',
+    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+    db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
+)
 
 #Tabelle Favoriten - User und Nachhilfeangebote 
-#user_angebot = db.Table(
-#    'user_angebot',
-#    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
-#    db.Column('angebot_id', db.Integer, db.ForeignKey('angebot.id'), primary_key=True)
-#)
+user_angebot = db.Table(
+    'user_angebot',
+    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+    db.Column('angebot_id', db.Integer, db.ForeignKey('angebot.id'), primary_key=True)
+)
 
 #Tabelle Favoriten - User und Beiträge
-#user_beitrag = db.Table(
-#    'user_beitrag',
-#    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
-#    db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
-#)
+user_beitrag = db.Table(
+    'user_beitrag',
+    db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
+    db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
+)
 
-#Tabellen erstellen     (muss immer ganz unten als letztes stehen!)
-#with app.app_context():
-#    db.create_all()
