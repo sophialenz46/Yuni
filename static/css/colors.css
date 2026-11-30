@@ -1,28 +1,66 @@
-/*Gemeinsame Farben von Yuni*/ 
+/*Gemeinsame Farbvariablen von Yuni*/
 :root {
 
-/*Weiße Farbe - Hintergrund von Seite, Navigation, Guide Karten.*/
+/*Weiße Farbe - für den Hintergrund und Karten*/
 --color-background: rgb(255,255,255);
 
-/*Haupttext, Überschriften, Logo.*/
---color-text: rgb(0, 0, 0);
+/*Korallrosa - Hauptfarbe für Buttons, Logo und Links*/
+--color-accent1: rgb(250, 134, 134);
 
-/*Nebentext, Navigationslinks.*/
---color-text-secondary: rgb(92,92,92);
+/*Hellrosa - Login/Registrierung*/
+--color-accent1-light: rgb(255, 210, 213);
 
-/*Linien, Rahmen von Karten.*/
---color-border: rgb(207, 200, 200);
+/*Pastellrosa - Guide-Kategorien*/
+--color-accent1-lighter: rgb(253, 231, 243);
 
-/*Unser Lachsrosa - Buttons, Anmeldekasten, Hervorhebungen, Schrift der Etiketten.*/
---color-accent1: rgb(227,148,132);
+/*Roseweiss - Favoriten + Angebote*/
+--color-accent1-extralight: rgb(254, 248, 252);
 
-/*Unser Türkis/Teal - Box auf der Guides-Seite, generell alle grünen Akzente.*/
---color-accent2: rgb(23,153,153);
 
-/*Unser Rosa, aber in etwas helle - für Etiketten (z.B. bei Studienguides), Rahmen der Favoriten Box.*/
---color-accent1-light: rgb(235,202,202);
+/*Teal/Petrol - Hauptfarbe für viele Kästen*/
+--color-accent2: rgb(59,122,131);
 
-/*Sehr helles rosa - Hintergrund für Favoriten Box (Meinprofil) und Angebotskarten (Nachhilfe suchen)*/
---color-accent1-extralight: rgb(255,241,247);
+
+
+
+
+/*Texte und Überschriften*/
+
+/*sehr dunkles Dunkelblau - für Überschriften*/
+--color-text: rgb(17, 24, 40);
+
+/*Dunkelgrau - für Fließtext*/
+--color-text-body: rgb(75,85,99);
+
+/*Mittelgrau - für Sekundärtexte*/
+--color-text-secondary: rgb(107, 114, 128);
+
+/*Hellgrau - für Icons und Platzhalter*/
+--color-text-light: rgb(156, 163, 175);
+
+
+/*Navigationstabs*/
+
+
+
+
+
+
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
