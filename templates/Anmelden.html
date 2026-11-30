@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+<!-- Titel im Browser-Tab -->
+{% block TITLE %}Anmelden{% endblock %}
+
+<!-- Stylesheet der Anmeldeseite -->
+{% block CSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_anmelden.css') }}">{% endblock %}
+
+<!-- Konto-Box -->
+{% block CONTENT %}
+<section class="konto-box">
+    <h2>Willkommen bei Yuni!</h2>
+
+    <!-- Umschalter -->
+    <div class="umschalter">
+        <a href="{{ url_for('anmelden') }}" class="aktiv">ANMELDEN</a>
+        <a href="{{ url_for('registrieren') }}">REGISTRIEREN</a>
+    </div>
+
+    <form action="{{ url_for('anmelden') }}" method="post">
+
+        <!-- Hochschul-Mail -->
+        <label for="email">Hochschul-Email:</label>
+        <input type="email" id="email" name="email" placeholder="name@stud.hwr-berlin.de">
+
+        <!-- Passwort -->
+        <label for="passwort">Passwort:</label>
+        <input type="password" id="passwort" name="passwort" placeholder="Mindestens 8 Zeichen">
+
+        <!-- Absenden -->
+        <button type="submit" class="button">ANMELDEN</button>
+
+    </form>
+</section>
+{% endblock %}
