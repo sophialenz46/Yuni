@@ -43,7 +43,7 @@ My responsibilities included implementing the Community navigation, displaying a
 
 **Step-by-step walkthrough:**
 
-Is missing
+In progress 
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
@@ -67,11 +67,12 @@ I owned Portfolio **B** in our **4-person** team.
 
 | Portfolio Task | Concrete Tasks at Yuni | Proof |
 | :-- | :-- | :-- |
+| **Discovery Process** | | |
+| Plan discovery activities | Define and justify the research questions, the target group (students at HWR), and the research method.| |
+| Maintain discovery evidence| Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions.| in progress |
+| Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation.| in progress |
 | **App Scope** | | |
-| Synthesize discovery findings | Translate survey results into Demand Side, Supply Side, and the three core application features. | |
-| Maintain the value proposition | Update the value proposition according to current project decisions, such as contact via email and hiding or deleting offers, and ensure consistency with the implemented application. | |
-| Control project scope | Prioritize the main user journeys (searching for and offering tutoring). Postpone additional features, such as English-language support and tutoring requests, until the core functionality works. | |
-| Maintain feedback response | Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions. | |
+| Synthesize discovery findings | Translate survey results into Demand Side, Supply Side, and the three core application features. | in progress |
 | **Data Integration** | | |
 | Integrate the data model | Combine all database tables (`user`, `guide`, `favorit`, `angebot`, `studiengang`, `modul`, `beitrag`, `antwort`, `gruppe`) into one consistent Entity Relationship Diagram (ERD) with uniform naming conventions. |[77ec260](https://github.com/sophialenz46/Yuni/commit/77ec26044409d45ecc775cc0d72c55c74f65625c) |
 | Coordinate data constraints | Ensure primary keys, foreign keys, uniqueness constraints, and deletion rules. This includes unique email addresses and usernames, preventing duplicate favorites and WhatsApp group links, and ensuring correct data deletion when an account is deleted. |[200c083](https://github.com/sophialenz46/Yuni/commit/200c083d6fc5d3a30b6e5959dd78f869ebce6c1d) noch nicht ganz fertig|
