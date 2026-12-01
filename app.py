@@ -5,28 +5,28 @@ app = Flask(__name__)
 from db import db
 
 @app.route('/')
-def index():
-    return render_template('Startseite.html')
+def startseite():
+    return render_template('startseite.html')
 
 
 @app.route('/willkommen')
 def willkommen():
-    return render_template('Willkommensseite.html')
+    return render_template('willkommensseite.html')
 
 
 @app.route('/registrieren')
 def registrieren():
-    return render_template('Registrieren.html')
+    return render_template('registrieren.html')
 
 
 @app.route('/anmelden')
 def anmelden():
-    return render_template('Anmelden.html')
+    return render_template('anmelden.html')
 
 
 @app.route('/guides')
 def guides():
-    return render_template('Studienguides.html')
+    return render_template('studienguides.html')
 
 
 @app.route('/guides/<int:id>')
@@ -36,29 +36,29 @@ def guide(id):
 
 @app.route('/profil')
 def profil():
-    return render_template('Profil.html')
+    return render_template('profil.html')
 
 
 @app.route('/einstellungen')
 def einstellungen():
-    return render_template('Einstellungen.html')
+    return render_template('einstellungen.html')
 
 
 @app.route('/community/forum')
 def community_forum():
-    return render_template('Community_forum.html')
+    return render_template('community_forum.html')
 
 
 @app.route('/community/links')
 def community_links():
-    return render_template('Community_links.html')
+    return render_template('community_links.html')
 
 
 @app.route('/nachhilfe/anbieten')
 def nachhilfe_anbieten():
-    return render_template('Nachhilfe_anbieten.html')
+    return render_template('nachhilfe_anbieten.html')
 
 
 @app.route('/nachhilfe/suchen')
 def nachhilfe_suchen():
-    return render_template('Nachhilfe_suchen.html')
+    return render_template('nachhilfe_suchen.html')
