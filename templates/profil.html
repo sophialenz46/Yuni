@@ -16,7 +16,7 @@
     <!-- Name, Benutzername, Mail und Hochschule/Studiengang -->
     <div class="profil-daten">
         <h2>Vorname Nachname</h2>
-        <p>username · name@stud.hwr-berlin.de</p>
+        <p>benutzername · name@stud.hwr-berlin.de</p>
         <p class="profil-badge">HWR Berlin · Studiengang</p>
     </div>
 
@@ -28,11 +28,27 @@
 </section>
 
 <!-- Gizem -->
-<div class="favoriten-box">
+<!-- Meine Favoriten-->
+<div class="profil-box favoriten-box">
 
     <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
     <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf
         das Herz-Symbol, um sie hier zu speichern.</p>
 
 </div>
+
+<!-- Meine Angebote -->
+<div class="profil-box">
+
+    <h2>Meine Angebote</h2>
+    <p class="leerzustand">Du hast noch keine Angebote erstellt. Erstelle unter <a href="{{ url_for('nachhilfe_anbieten') }}">Nachhilfe anbieten</a> dein erstes Angebot.</p>
+
+</div>
+
+<!-- Meine Beiträge Platzhalter für Sophia später-->
+
+<!-- Meine Gruppenlinks Platzhalter für Sophia später-->
+
+
+
 {% endblock %}
