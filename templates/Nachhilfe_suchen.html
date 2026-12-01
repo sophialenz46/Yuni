@@ -8,14 +8,16 @@
 {# Bindet das CSS-Stylesheet für die Nachhilfesuche ein. #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeSuchen.css') }}">{% endblock %}  
 {# Definiert die Überschrift im Header-Bereich. #}
-{% block HEADER %}<h1> Find Tutoring </h1>{% endblock %}
+{% block HEADER %}
+<div class="Seitenkopf">
+    <p>Studis helfen Studis</p>
+    <h2>Finde die passende Nachhilfe</h2>
+</div>
+{% endblock %}
 
 {# Beginn des Inhaltsbereichs der Seite. #}
 {% block CONTENT %} 
         <main>
-            {# Hauptüberschrift der Suchseite. #}
-            <h2>Find the perfect tutor for your subjects</h2>
-
             {# Suchformular:
                Übermittelt die Suchkriterien per GET an die
                Flask-Route nachhilfe_suchen.
@@ -25,11 +27,6 @@
                Enthält die Such- und Filtermöglichkeiten,
                mit denen die Nachhilfeangebote eingegrenzt werden können. #}
             <div class="Filterbox">
-            {# Suchbegriff:
-               Ermöglicht die Eingabe eines Suchbegriffs. #}
-            <label for="site-search">Search term:</label>
-            <input type="search" id="site-search" name="q" placeholder="Search...">
-
               
                 {# Kategorie:
                    Ermöglicht die Einschränkung der Suche
@@ -88,7 +85,6 @@
                     <option>30-40€</option>
                     <option>40-50€</option>
                 </select>
-            </div>
 
             {# Filter zurücksetzen:
                Link auf die Suchseite ohne Filter. #}
@@ -101,48 +97,55 @@
             <div class="Suchfeld">
                 <button class="suchen" type="submit">Search</button>
             </div>
-
-            {# Suchergebnisse:
-               Vorerst Platzhalter mit aufklappbarem Kontaktbereich. #}
-            <div class="Suchergebnisse">
-                <h3>Search Results:</h3>
-                <ul>
-                    {# Erstes beispielhaftes Nachhilfeangebot. #}
-                    <li>
-                        <h4>Tutor 1</h4>
-
-                        <details>
-                            <summary>Contact</summary>
-                            <p>Email: tutor1@example.com</p>
-                            <a href="mailto:tutor1@example.com">Send Email</a>
-                        </details>
-                    </li>
-
-                    {# Zweites beispielhaftes Nachhilfeangebot. #}
-                    <li>
-                        <h4>Tutor 2</h4>
-
-                        <details>
-                            <summary>Contact</summary>
-                            <p>Email: tutor2@example.com</p>
-                            <a href="mailto:tutor2@example.com">Send Email</a>
-                        </details>
-                    </li>
-
-                    {# Drittes beispielhaftes Nachhilfeangebot. #}
-                    <li>
-                        <h4>Tutor 3</h4>
-
-                        <details>
-                            <summary>Contact</summary>
-                            <p>Email: tutor3@example.com</p>
-                            <a href="mailto:tutor3@example.com">Send Email</a>
-                        </details>
-                    </li>
-                </ul>
             </div>
 
-            </form> 
+            {# Rechte Spalte: Suchleiste und Ergebnisse #}
+                <div class="Ergebnisspalte">
+
+                    {# Freie Suche nach einem Begriff #}
+                    <label for="site-search">Search term:</label>
+                    <input type="search" id="site-search" name="q" placeholder="Search...">
+
+                    {# Gefundene Angebote (vorerst Platzhalter, später aus der Datenbank) #}
+                    <div class="Suchergebnisse">
+                        <h3>Search Results:</h3>
+                        <ul>
+                            {# Beispiel-Tutor 1 mit aufklappbarem Kontakt #}
+                            <li>
+                                <h4>Tutor 1</h4>
+
+                                <details>
+                                    <summary>Contact</summary>
+                                    <p>Email: tutor1@example.com</p>
+                                    <a href="mailto:tutor1@example.com">Send Email</a>
+                                </details>
+                            </li>
+
+                            {# Beispiel-Tutor 2 #}
+                            <li>
+                                <h4>Tutor 2</h4>
+
+                                <details>
+                                    <summary>Contact</summary>
+                                    <p>Email: tutor2@example.com</p>
+                                    <a href="mailto:tutor2@example.com">Send Email</a>
+                                </details>
+                            </li>
+
+                            {# Beispiel-Tutor 3 #}
+                            <li>
+                                <h4>Tutor 3</h4>
+
+                                <details>
+                                    <summary>Contact</summary>
+                                    <p>Email: tutor3@example.com</p>
+                                    <a href="mailto:tutor3@example.com">Send Email</a>
+                                </details>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </form>
 
         </main>
 

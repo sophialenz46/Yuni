@@ -4,33 +4,57 @@ main {
     padding: 0 15px;
 }
 
-/* Grid-System (auf dieser Seite aktuell nicht verwendet). */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
-    margin-bottom: 25px;
+
+/* Kopfbereich: gleiche Breite und Position wie der Inhalt */
+.Seitenkopf {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
 }
 
-/* Spaltenklasse (aktuell nicht verwendet). */
-.g-col-12 {
-    grid-column: span 12;
+.Seitenkopf p {
+    margin-bottom: 0;
 }
 
-/* Spaltenklasse (aktuell nicht verwendet). */
-.g-col-6 {
-    grid-column: span 6;
+.Seitenkopf h2 {
+    margin-top: 5px;
+    font-size: 2em;
 }
 
-/* Spaltenklassen für breite Bildschirme (aktuell nicht verwendet). */
-@media (min-width: 768px) {
-    .g-col-md-6 {
-        grid-column: span 6;
-    }
+/* Zwei Spalten:
+   Die Breite steht einmal als Variable oben,
+   die Spalten werden mit float nebeneinandergesetzt. */
+:root {
+    --width-left: 280px;
+}
 
-    .g-col-md-3 {
-        grid-column: span 3;
-    }
+/* Das Formular umschließt beide Spalten. */
+main form {
+    overflow: auto;
+}
+
+/* Linke Spalte */
+.Filterbox {
+    float: left;
+    width: var(--width-left);
+    box-sizing: border-box;
+}
+
+/* Rechte Spalte, 30px Abstand zur linken */
+.Ergebnisspalte {
+    float: right;
+    width: calc(100% - var(--width-left) - 30px);
+}
+
+/* Außerhalb der Filterbox ist der Hintergrund weiß,
+   deshalb braucht die Beschriftung hier dunkle Schrift. */
+.Ergebnisspalte label {
+    color: var(--color-text);
+}
+
+/* Abstand unter den Feldern der Filterbox */
+.Filterbox select {
+    margin-bottom: 15px;
 }
 
 /* Filterbox:
@@ -85,23 +109,23 @@ button:hover {
 }
 
 /* Link zum Zurücksetzen der Filter:
-   Nur mit Rahmen, damit "Search" auffälliger bleibt. */
+   Weiß, damit er auf dem Teal-Kasten lesbar ist. */
 .zurücksetzen {
     display: block;
     padding: 12px;
     margin: 10px 0;
     text-align: center;
-    color: var(--color-accent2);
-    border: 1px solid var(--color-accent2);
+    color: var(--color-background);
+    border: 1px solid var(--color-background);
     border-radius: 8px;
     text-decoration: none;
 }
 
 /* Hover-Effekt des Zurücksetzen-Links:
-   Füllt den Link farbig aus. */
+   Füllt den Link weiß aus. */
 .zurücksetzen:hover {
-    background-color: var(--color-accent2);
-    color: var(--color-background);
+    background-color: var(--color-background);
+    color: var(--color-accent2);
 }
 
 /* Ergebnisbereiche:
@@ -118,4 +142,24 @@ button:hover {
    Entfernt den oberen Außenabstand der Überschriften. */
 .Suchergebnisse h3,.Neue-Angebote h3 {
     margin-top: 0;
+}
+
+/* Ergebnisliste ohne Aufzählungspunkte */
+.Suchergebnisse ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Jedes Angebot als eigene Karte */
+.Suchergebnisse li {
+    background-color: var(--color-accent1-extralight);
+    border: 1px solid var(--color-accent1-lighter);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.Suchergebnisse h4 {
+    margin-top: 0;
+    color: var(--color-text);
 }
