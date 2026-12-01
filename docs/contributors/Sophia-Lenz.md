@@ -80,4 +80,11 @@ I owned Portfolio **B** in our **4-person** team.
 | Verify database readiness | Verify that database initialization works, the SQLite database contains functional example data, and the documented ERM matches the actual implementation. | |
 
 ---
+## Design Decisions that I led
+
+- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [05: Community communication - internal forum or real-time chat](../design-decisions/dd-05.md)
+- [06: Management of user-generated content – delete or hide](../design-decisions/dd-06.md)
+
+---
 
