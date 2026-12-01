@@ -1,28 +1,36 @@
+{# Verwendet base.html als übergeordnete Vorlage.
+   Gemeinsame Bestandteile der Webseite werden übernommen. #}
 {% extends 'base.html' %}
 
+{# Legt den Seitentitel fest. #}
 {% block TITLE %}Nachhilfe suchen{% endblock %}
 
+{# Bindet das CSS-Stylesheet für die Nachhilfesuche ein. #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfeSuchen.css') }}">{% endblock %}  
-{% block HEADER %}<h2> Find Tutoring </h2>{% endblock %}
+{# Definiert die Überschrift im Header-Bereich. #}
+{% block HEADER %}
+<div class="Seitenkopf">
+    <p>Studis helfen Studis</p>
+    <h2>Finde die passende Nachhilfe</h2>
+</div>
+{% endblock %}
 
+{# Beginn des Inhaltsbereichs der Seite. #}
 {% block CONTENT %} 
         <main>
-            <h1>Find the perfect tutor for your subjects</h1>
-
-            <!-- <div class="Suchfeld">
-                <input type="text" placeholder="Search for subjects...">
-            </div> -->
-
-             <div class="Filterbox">
-
-                 <form action="/suche" method="get">
-                  <label for="site-search">Search term:</label>
-                  <input type="search" id="site-search"
-                        name="q" placeholder="Search...">
-                  
-                <!-- </form> -->                
-                
-                
+            {# Suchformular:
+               Übermittelt die Suchkriterien per GET an die
+               Flask-Route nachhilfe_suchen.
+               Die Suchparameter werden über die URL übertragen. #}
+            <form action="{{ url_for('nachhilfe_suchen') }}" method="get">
+            {# Filterbox:
+               Enthält die Such- und Filtermöglichkeiten,
+               mit denen die Nachhilfeangebote eingegrenzt werden können. #}
+            <div class="Filterbox">
+              
+                {# Kategorie:
+                   Ermöglicht die Einschränkung der Suche
+                   auf einen bestimmten Themenbereich. #}
                 <label for="Kategorie">Category:</label>
                 <select name="Kategorie" id="Kategorie">
                     <option>All Categories</option>
@@ -33,6 +41,9 @@
                     <option>Social Sciences</option>
                 </select>
 
+                {# Studiengang:
+                   Ermöglicht die Filterung der Angebote
+                   nach dem ausgewählten Studiengang. #}
                 <label for="Studiengang">Degree Program:</label>
                 <select name="Studiengang" id="Studiengang">
                     <option>All Degree Programs</option>
@@ -41,6 +52,9 @@
                     <option>Media Computer Science</option>
                 </select>
 
+                {# Modul:
+                   Ermöglicht die Einschränkung der Suchergebnisse
+                   auf ein bestimmtes Modul. #}
                 <label for="Modul">Module:</label>
                 <select name="Modul" id="Modul">
                     <option>All Modules</option>
@@ -49,6 +63,9 @@
                     <option>Marketing Fundamentals</option>
                 </select>
 
+                {# Lernformat:
+                   Ermöglicht die Filterung nach dem gewünschten
+                   Lernformat. #}
                 <label for="Lernformat">Learning Format:</label>
                 <select name="Lernformat" id="Lernformat">
                     <option>All Formats</option>
@@ -56,6 +73,9 @@
                     <option>In Person</option>
                 </select>
 
+                {# Preis:
+                   Ermöglicht die Einschränkung der Suchergebnisse
+                   anhand verschiedener Preisbereiche. #}
                 <label for="Max. Preis">Price:</label>
                 <select name="Preis" id="Preis">
                     <option>All Prices</option>
@@ -65,66 +85,69 @@
                     <option>30-40€</option>
                     <option>40-50€</option>
                 </select>
-            </div>
 
-
+            {# Filter zurücksetzen:
+               Link auf die Suchseite ohne Filter. #}
             <div class="Filter-zurücksetzen">
-                <button type="button">Reset Filters</button>
+                <a href="{{ url_for('nachhilfe_suchen') }}" class="zurücksetzen">Reset Filters</a>
             </div>
 
+            {# Suchfeld:
+               Enthält den Button zum Absenden der Suchanfrage. #}
             <div class="Suchfeld">
-                <!-- <input type="text" placeholder="Search for subjects..."> -->
                 <button class="suchen" type="submit">Search</button>
             </div>
-
-            <div class="Suchergebnisse">
-                <h3>Search Results:</h3>
-                <ul>
-                    <li>
-                        <h4>Tutor 1</h4>
-
-                        <details>
-                            <summary>Contact</summary>
-                            <p>Email: tutor1@example.com</p>
-                            <a href="mailto:tutor1@example.com">Send Email</a>
-                        </details>
-                    </li>
-
-                    <li>
-                        <h4>Tutor 2</h4>
-
-                        <details>
-                            <summary>Contact</summary>
-                            <p>Email: tutor2@example.com</p>
-                            <a href="mailto:tutor2@example.com">Send Email</a>
-                        </details>
-                    </li>
-
-                    <li>
-                        <h4>Tutor 3</h4>
-
-                        <details>
-                            <summary>Contact</summary>
-                            <p>Email: tutor3@example.com</p>
-                            <a href="mailto:tutor3@example.com">Send Email</a>
-                        </details>
-                    </li>
-                </ul>
             </div>
 
-            </form> 
+            {# Rechte Spalte: Suchleiste und Ergebnisse #}
+                <div class="Ergebnisspalte">
 
-            <!-- <div class="Neue-Angebote">
-                <h3>Latest Offers:</h3>
-                <ul>
-                    <li>Tutor 1</li>
-                    <li>Tutor 2</li>
-                    <li>Tutor 3</li>
-                </ul>
-            </div> -->
+                    {# Freie Suche nach einem Begriff #}
+                    <label for="site-search">Search term:</label>
+                    <input type="search" id="site-search" name="q" placeholder="Search...">
+
+                    {# Gefundene Angebote (vorerst Platzhalter, später aus der Datenbank) #}
+                    <div class="Suchergebnisse">
+                        <h3>Search Results:</h3>
+                        <ul>
+                            {# Beispiel-Tutor 1 mit aufklappbarem Kontakt #}
+                            <li>
+                                <h4>Tutor 1</h4>
+
+                                <details>
+                                    <summary>Contact</summary>
+                                    <p>Email: tutor1@example.com</p>
+                                    <a href="mailto:tutor1@example.com">Send Email</a>
+                                </details>
+                            </li>
+
+                            {# Beispiel-Tutor 2 #}
+                            <li>
+                                <h4>Tutor 2</h4>
+
+                                <details>
+                                    <summary>Contact</summary>
+                                    <p>Email: tutor2@example.com</p>
+                                    <a href="mailto:tutor2@example.com">Send Email</a>
+                                </details>
+                            </li>
+
+                            {# Beispiel-Tutor 3 #}
+                            <li>
+                                <h4>Tutor 3</h4>
+
+                                <details>
+                                    <summary>Contact</summary>
+                                    <p>Email: tutor3@example.com</p>
+                                    <a href="mailto:tutor3@example.com">Send Email</a>
+                                </details>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </form>
 
         </main>
 
             
 {% endblock %}
-

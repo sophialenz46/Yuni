@@ -16,22 +16,45 @@ Studierende stehen im Studienalltag vor verschiedenen Herausforderungen. Dazu ge
 - Bedarf an Orientierung und Informationen zu Prüfungen, Praktika und der Bachelorarbeit
 - Verteilung von Informationen auf verschiedene Plattformen und Kommunikationskanäle
 
+## Forschungsfragen
+
+| # | Forschungsfrage | Umfragefrage(n) |
+|---|---|---|
+| F1 | Wie häufig benötigen Studierende Lernunterstützung, und welche Hürden erleben sie bei der Suche? | Unterstützungsbedarf, bisherige Suche, Schwierigkeiten |
+| F2 | Über welche Kanäle suchen Studierende heute Unterstützung und Informationen? | Wie suchst du …, Wo findest du Informationen … |
+| F3 | Zu welchen Studienthemen fehlt Orientierung? | Fehlende Informationen / Orientierungshilfen |
+| F4 | Wie leicht finden Studierende relevante Gruppen und Kontakte? | Gruppen/Kontakte finden |
+| F5 | Sind Studierende bereit, selbst Unterstützung anzubieten (Angebotsseite)? | Anderen bei Studieninhalten helfen |
+| F6 | Welche Funktion einer zentralen Plattform halten Studierende für am hilfreichsten? | Hilfreichste Funktion |
+
+## Methode und Begründung
+
+- **Methode:** Anonyme Online-Umfrage (Google Forms) mit 10 geschlossenen Fragen (Einfach- und Mehrfachauswahl)
+- **Zielgruppe:** Studierende der HWR Berlin aller Semester
+- **Zeitraum:** 08.11.2026
+- **Teilnehmende:** 40
+- **Verbreitungsweg:** hauptsächlich über WhatsApp-Gruppen, die direkt an HWR-Studierende gerichtet waren
+
+**Warum eine Umfrage?** In der frühen Discovery-Phase wollten wir prüfen, ob die Probleme, die wir aus eigener Erfahrung kennen, auch von anderen HWR-Studierenden geteilt werden. Eine Online-Umfrage erreicht in kurzer Zeit viele Studierende aus verschiedenen Semestern und liefert vergleichbare, auszählbare Antworten. So konnten wir Nachfrage- und Angebotsseite  gleichzeitig untersuchen. Die Anonymität sollte es erleichtern, offen anzugeben, dass man Unterstützung benötigt.
+
+**Grenzen:** Die Stichprobe ist klein (n = 40) und nicht repräsentativ. Es gab keine offenen Fragen, sodass Gründe und Erwartungen nicht im Detail erfasst wurden. Die Antworten beruhen auf Selbsteinschätzung.
+
 ## Durchführung der Umfrage
 
 Um die Bedürfnisse und Herausforderungen der Zielgruppe besser zu verstehen, wurde eine Online-Umfrage unter Studierenden der HWR Berlin durchgeführt.
 
 Die Umfrage untersuchte unter anderem, wie Studierende aktuell Lernunterstützung finden, welche Herausforderungen sie im Studium erleben und welche Funktionen sie sich für eine zentrale Plattform wünschen.
 
-An der Umfrage nahmen 47 Studierende teil.
+An der Umfrage nahmen 40 Studierende teil.
+
 
 ## Zentrale Ergebnisse der Umfrage
 
-Die Ergebnisse zeigen mehrere relevante Bedürfnisse innerhalb der Zielgruppe:
-
-- **Lernunterstützung:** 70,2 % der Befragten benötigen manchmal oder sehr häufig Unterstützung beim Lernen.
-- **Austausch mit anderen Studierenden:** 61,7 % suchen bei Fragen oder Problemen Unterstützung bei Kommilitoninnen und Kommilitonen.
-- **Orientierung rund um Prüfungen:** 40,4 % wünschen sich mehr Orientierung und Unterstützung im Zusammenhang mit Prüfungen.
-- **Gewünschte Funktionen:** Ein Community-Forum und die Möglichkeit, studentische Gruppen zu finden, wurden besonders häufig als hilfreich bewertet.
+- **Lernunterstützung:** 70,0 % (28 von 40) benötigen manchmal oder sehr häufig Unterstützung bei Studieninhalten.
+- **Suche nach Nachhilfe:** 30,0 % (12 von 40) wussten bei der Suche nach Lernunterstützung nicht, wo sie suchen sollen; 20,0 % empfanden die Angebote als zu teuer.
+- **Austausch mit anderen Studierenden:** 62,5 % (25 von 40) suchen Unterstützung bei Kommilitoninnen und Kommilitonen.
+- **Orientierung:** 42,5 % nennen Praktikum, 40,0 % Prüfungsvorbereitung und 35,0 % die Bachelorarbeit als Themen mit Informationsbedarf.
+- **Gewünschte Funktionen:** Community-Forum und studentische Gruppen finden wurden mit jeweils 27,5 % am häufigsten als hilfreichste Funktion gewählt.
 
 ## Abgeleitete Bedürfnisse
 

@@ -39,6 +39,11 @@ def profile():
     return render_template('Profil.html')
 
 
+@app.route('/einstellungen')
+def einstellungen():
+    return render_template('Einstellungen.html')
+
+
 @app.route('/community/forum')
 def community_forum():
     return render_template('Community_forum.html')

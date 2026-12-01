@@ -30,40 +30,50 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
-# Vertical Feature Ownership
+## Vertical Feature Ownership
 
 I owned the Tutoring feature (offering, searching, managing, and contacting).
 
 My responsibilities included implementing the creation of tutoring offers, the search with filters, and the contact via email. I also managed the related database table (angebot) and provided the tutoring API (/api/angebote) with its filter logic.
 
-## Step-by-step walkthrough
+### Step-by-step walkthrough
+
+Will be added once the feature is fully implemented.
+
+### Proof of ownership
 
 | Activities | Proof, e.g., git commits | Sources used |
-|---|---|---|
-| Implement the form to create a tutoring offer (GET, POST) with validation and flash messages | | Flask Documentation |
-| Implement tutoring search page showing only active offers | | Flask Documentation |
-| Implement filter logic (e.g., degree program, module) as one shared function for search page and API | | Python Documentation |
-| Implement offer detail view with contact via email | e9de115 - HTML Kontakt button hinzufügen
-  | Flask Documentation |
-| Hide the contact button on a user's own offers | | Jinja2 Documentation |
-| Implement empty states and confirmation feedback for the tutoring pages | | Jinja2 Documentation |
-| Create database table angebot with relationships to user, studiengang, and modul | | SQLite Documentation |
-| Implement tutoring API (GET /api/angebote) with the same filters as the search page, JSON responses, and authentication (401 for guests) | | Flask Documentation |
+| :-- | :-- | :-- |
+| Implement the form to create a tutoring offer (GET, POST) with validation and flash messages | HTML form: [b57e575](https://github.com/sophialenz46/Yuni/commit/b57e575), [f2cddb3](https://github.com/sophialenz46/Yuni/commit/f2cddb3), [21ee034](https://github.com/sophialenz46/Yuni/commit/21ee034), [cb019e7](https://github.com/sophialenz46/Yuni/commit/cb019e7), [d82a076](https://github.com/sophialenz46/Yuni/commit/d82a076)<br>GET route: [8ce8f0f](https://github.com/sophialenz46/Yuni/commit/8ce8f0f), [6ffb1f1](https://github.com/sophialenz46/Yuni/commit/6ffb1f1), [f58fa2e](https://github.com/sophialenz46/Yuni/commit/f58fa2e)<br>POST, validation, flash messages: *in progress* | Flask Documentation |
+| Implement tutoring search page showing only active offers | Search page: [9de25fa](https://github.com/sophialenz46/Yuni/commit/9de25fa), [3d8ac09](https://github.com/sophialenz46/Yuni/commit/3d8ac09), [ffecf1e](https://github.com/sophialenz46/Yuni/commit/ffecf1e)<br>GET route: [8ce8f0f](https://github.com/sophialenz46/Yuni/commit/8ce8f0f), [6ffb1f1](https://github.com/sophialenz46/Yuni/commit/6ffb1f1), [f58fa2e](https://github.com/sophialenz46/Yuni/commit/f58fa2e)<br>Showing only active offers: *in progress* | Flask Documentation |
+| Implement filter logic (e.g., degree program, module) as one shared function for search page and API | Filter form: [91c2f92](https://github.com/sophialenz46/Yuni/commit/91c2f92), [a9a8ec3](https://github.com/sophialenz46/Yuni/commit/a9a8ec3), [730032a](https://github.com/sophialenz46/Yuni/commit/730032a), [de487d5](https://github.com/sophialenz46/Yuni/commit/de487d5), [0f8fcde](https://github.com/sophialenz46/Yuni/commit/0f8fcde)<br>Shared filter function: *in progress* | Python Documentation |
+| Implement offer detail view with contact via email | Contact via email: [e9de115](https://github.com/sophialenz46/Yuni/commit/e9de115)<br>Detail view: *in progress* | Flask Documentation |
+| Hide the contact button on a user's own offers | *in progress* | Jinja2 Documentation |
+| Implement empty states and confirmation feedback for the tutoring pages | *in progress* | Jinja2 Documentation |
+| Create database table angebot with relationships to user, studiengang, and modul | [c59eabe](https://github.com/sophialenz46/Yuni/commit/c59eabe), [aeed0ac](https://github.com/sophialenz46/Yuni/commit/aeed0ac), [70d06d4](https://github.com/sophialenz46/Yuni/commit/70d06d4), [cb019e7](https://github.com/sophialenz46/Yuni/commit/cb019e7) | SQLite Documentation |
+| Implement tutoring API (GET /api/angebote) with the same filters as the search page, JSON responses, and authentication (401 for guests) | *in progress* | Flask Documentation |
+| Translate tutoring pages from German to English | [ada4481](https://github.com/sophialenz46/Yuni/commit/ada4481), [56ede2a](https://github.com/sophialenz46/Yuni/commit/56ede2a), [034d920](https://github.com/sophialenz46/Yuni/commit/034d920) | |
+| Create and style separate CSS files for both tutoring pages | [10ec563](https://github.com/sophialenz46/Yuni/commit/10ec563), [8e0f118](https://github.com/sophialenz46/Yuni/commit/8e0f118), [9512080](https://github.com/sophialenz46/Yuni/commit/9512080), [6113c67](https://github.com/sophialenz46/Yuni/commit/6113c67), [596b1a8](https://github.com/sophialenz46/Yuni/commit/596b1a8), [034d920](https://github.com/sophialenz46/Yuni/commit/034d920), [730032a](https://github.com/sophialenz46/Yuni/commit/730032a) | |
+| Adjust search page to the shared base.html (remove own footer, fix endblock) | [7212b66](https://github.com/sophialenz46/Yuni/commit/7212b66), [67a91fc](https://github.com/sophialenz46/Yuni/commit/67a91fc), [fa321be](https://github.com/sophialenz46/Yuni/commit/fa321be) | |
+| Clean up tutoring pages and rename CSS classes | [21b7fe9](https://github.com/sophialenz46/Yuni/commit/21b7fe9), [cee23a1](https://github.com/sophialenz46/Yuni/commit/cee23a1), [af60843](https://github.com/sophialenz46/Yuni/commit/af60843), [0f8fcde](https://github.com/sophialenz46/Yuni/commit/0f8fcde) | |
+| Add comments to tutoring HTML and CSS files | [b46b3aa](https://github.com/sophialenz46/Yuni/commit/b46b3aa), [5756045](https://github.com/sophialenz46/Yuni/commit/5756045) | AI Directory entry 02 |
+| Align search page with the UI design | [7bd816e](https://github.com/sophialenz46/Yuni/commit/7bd816e) | |
 
-# Portfolio Ownership
+---
+## Portfolio Ownership
 
 I owned Portfolio A in our 4-person team.
 
 | Portfolio Task | Concrete Tasks at Yuni | Proof |
 |---|---|---|
 | **Discovery Process** | | |
-| Plan discovery activities | Document and justify the research questions, the target group (students at HWR), and the method (anonymous online survey with 40 participants). | |
-| Maintain discovery evidence | Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions. | |
-| Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation. | |
+| Plan discovery activities | Document and justify the research questions, the target group (students at HWR), and the method (anonymous online survey with 47 participants). | 0d26715, c743e5d |
+| Maintain discovery evidence | Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions. | c743e5d, 6620de9, 534f2a8 |
+| Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation. | in progress |
 | **API** | | |
-| Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | |
-| Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | |
-| Verify API readiness | Document example calls for success and failure cases and test them in the submission version. | |
+| Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | in progress |
+| Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | in progress |
+| Verify API readiness | Document example calls for success and failure cases and test them in the submission version. | in progress |
 
 
 ---
@@ -81,5 +91,6 @@ I owned Portfolio A in our 4-person team.
 
 | # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :-- | :-- | :-- | :-- |
-| 01 | Google Gemini ([Shared Conversation](https://share.gemini.google/zsTte9OSWPoG)) | Überarbeitung und Verbesserung der zuvor mit Proto.io erstellten Screens der Yuni-Plattform; Generierung von HTML-Code; Erstellung einer virtuellen interaktiven Web-App; Umsetzung und Anpassung von UI-Elementen und Funktionen. | HTML-Code und UI-Screens der Yuni-Web-App: Start Screen, Registrierung, Welcome Screen, Nachhilfe suchen, Nachhilfe anbieten, Community, Studien-Guides, Mein Profil, Favoriten, Logout und Einstellungen. | **Verwendete Prompts und Vorgehensweise:** 1. Überarbeitung der vorhandenen Screens: Anpassung der Beschriftung „Nachhilfe finden“ zu „Nachhilfe finden und suchen“, Vereinheitlichung der Header-Formatierung, Umstellung der Filteroptionen auf Dropdowns, Ergänzung von „(60 Minuten)“ beim Stundenpreis, Gestaltung eines Umschalters zwischen WhatsApp-Gruppen und Forum sowie Ergänzung eines „PDF herunterladen“-Links bei Studien-Guides. 2. Erstellung einer vollständigen interaktiven Web-App im Querformat für Yuni mit den Farben Korallenrot (#FA8785), Soft-Rosa (#FFBFC4), Weiß und Dunkelgrau. Ergänzung eines personalisierten Welcome Screens nach der Registrierung bzw. Anmeldung, eines Logout-Buttons und Einstellungen im Profil sowie einer Favoritenfunktion für Nachhilfeangebote und Forum-Beiträge über Herzsymbole. Dabei sollte das restliche Design unverändert bleiben. 3. Anpassung der Hochschulauswahl auf der Seite „Nachhilfe suchen“, sodass ausschließlich die HWR als Hochschule angegeben wird und das entsprechende Dropdown entfernt wird. 4. Wiederherstellung der vorherigen Version der Web-App mit ausschließlicher Änderung der Hochschulauswahl auf der Nachhilfe suchen-Seite. **Link zur Gemini-Konversation:** https://share.gemini.google/zsTte9OSWPoG |
+| 01 | Google Gemini ([Shared Conversation](https://share.gemini.google/zsTte9OSWPoG)) | Überarbeitung und Verbesserung der zuvor mit Proto.io erstellten Screens der Yuni-Plattform; Generierung von HTML-Code; Erstellung einer virtuellen interaktiven Web-App; Umsetzung und Anpassung von UI-Elementen und Funktionen. | HTML-Code und UI-Screens der Yuni-Web-App: Start Screen, Registrierung, Welcome Screen, Nachhilfe suchen, Nachhilfe anbieten, Community, Studien-Guides, Mein Profil, Favoriten, Logout und Einstellungen. | **Verwendete Prompts und Vorgehensweise:** **1.** Überarbeitung der vorhandenen Screens: Anpassung der Beschriftung „Nachhilfe finden“ zu „Nachhilfe finden und suchen“, Vereinheitlichung der Header-Formatierung, Umstellung der Filteroptionen auf Dropdowns, Ergänzung von „(60 Minuten)“ beim Stundenpreis, Gestaltung eines Umschalters zwischen WhatsApp-Gruppen und Forum sowie Ergänzung eines „PDF herunterladen“-Links bei Studien-Guides. **2.** Erstellung einer vollständigen interaktiven Web-App im Querformat für Yuni mit den Farben Korallenrot (#FA8785), Soft-Rosa (#FFBFC4), Weiß und Dunkelgrau. Ergänzung eines personalisierten Welcome Screens nach der Registrierung bzw. Anmeldung, eines Logout-Buttons und Einstellungen im Profil sowie einer Favoritenfunktion für Nachhilfeangebote und Forum-Beiträge über Herzsymbole. Dabei sollte das restliche Design unverändert bleiben. **3.** Anpassung der Hochschulauswahl auf der Seite „Nachhilfe suchen“, sodass ausschließlich die HWR als Hochschule angegeben wird und das entsprechende Dropdown entfernt wird. **4.** Wiederherstellung der vorherigen Version der Web-App mit ausschließlicher Änderung der Hochschulauswahl auf der Nachhilfe suchen-Seite. **Link zur Gemini-Konversation:** https://share.gemini.google/zsTte9OSWPoG |
+|02|ChatGBT ([Shared Conversation](https://chatgpt.com/share/6b0def63-95f8-83ed-b685-5afa666f7029))|Organisation der HTML und CSS Klassen durch hinzufügen von Kommentaren. | Generierung von Kommentaren. |**Verwendete Prompts und Vorgehensweise:** ** 1.**der link unseres Repositorys ist: [https://github.com/sophialenz46/Yuni.git](https://github.com/sophialenz46/Yuni.git) ich möchte mehr Ordnung reinbringen und deshalb folgende klassen mit kommentaren versehen:style_nachhilfeAnbieten.css, style_nachhilfeSuchen.css, Nachhilfe_anbieten.html, Nachhilfe_suchen.html **2.** ja bitte mache das so, ändere aber inhaltlich nichts an dem code. **3.** ich hatte 2 commits die ich noch nicht gepushet hatte. bitte hole den neuen Stand des repositorys und kommentiere nochmal. **Link zur ChatCBT-Konversation:** https://chatgpt.com/share/6b0def63-95f8-83ed-b685-5afa666f7029|
 

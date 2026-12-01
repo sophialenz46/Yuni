@@ -1,17 +1,38 @@
 {% extends 'base.html' %}
 
-{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_profil.css') }}">{% endblock %}
+{% block CSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_profil.css') }}">{% endblock %}
 
 {% block TITLE %}Mein Profil{% endblock %}
 
 {% block CONTENT %}
 
-<!--Das hier ist ein Platzhalter für den Profilkopf-Bereich. -> wird später hinzugefügt von Amine.-->
+<!--Profilkopf (Amine)-->
+<section class="profilkopf">
 
- <div class ="favoriten-box">
+    <!--Kreis mit Initialen-->
+    <div class="initialen">VN</div>
 
- <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
- <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf das Herz-Symbol, um sie hier zu speichern.</p>
+    <!-- Name, Benutzername, Mail und Hochschule/Studiengang -->
+    <div class="profil-daten">
+        <h2>Vorname Nachname</h2>
+        <p>username · name@stud.hwr-berlin.de</p>
+        <p class="profil-badge">HWR Berlin · Studiengang</p>
+    </div>
 
- </div>   
+    <!-- Buttons rechts -->
+    <div class="profil-buttons">
+        <a href="{{ url_for('einstellungen') }}" class="button-einstellungen">Einstellungen</a>
+        <a href="#" class="button-abmelden">Abmelden</a>
+    </div>
+</section>
+
+<!-- Gizem -->
+<div class="favoriten-box">
+
+    <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
+    <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf
+        das Herz-Symbol, um sie hier zu speichern.</p>
+
+</div>
 {% endblock %}
