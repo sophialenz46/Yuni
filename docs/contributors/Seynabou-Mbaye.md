@@ -66,10 +66,10 @@ I owned Portfolio A in our 4-person team.
 
 | Portfolio Task | Concrete Tasks at Yuni | Proof |
 |---|---|---|
-| **Discovery Process** | | |
-| Plan discovery activities | Document and justify the research questions, the target group (students at HWR), and the method (anonymous online survey with 47 participants). | 0d26715, c743e5d |
-| Maintain discovery evidence | Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions. | c743e5d, 6620de9, 534f2a8 |
-| Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation. | in progress |
+| **App Scope** | | |
+| Maintain the value proposition | Update the value proposition according to current project decisions, such as contact via email and hiding or deleting tutoring offers, and ensure consistency with the implemented application.||
+| Control project scope | Prioritize the main user journeys (searching for and offering tutoring). Postpone additional features, such as English-language support and tutoring requests, until the core functionality works.||
+| Maintain feedback response| Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions.| |
 | **API** | | |
 | Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | in progress |
 | Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | in progress |
