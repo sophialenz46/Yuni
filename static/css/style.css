@@ -41,6 +41,11 @@ nav h1 {
     flex: auto; 
 }
 
+a {
+    color: var(--color-accent1);
+    text-decoration: none; 
+}
+
 .content {
 
     padding: 2rem 2rem 0rem 2rem ;
