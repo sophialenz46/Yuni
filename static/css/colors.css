@@ -1,6 +1,5 @@
 /*Gemeinsame Farbvariablen von Yuni*/
 :root {
-
 /*Weiße Farbe - für den Hintergrund und Karten*/
 --color-background: rgb(255, 255, 255);
 
@@ -20,7 +19,6 @@
 --color-accent2: rgb(59, 122, 131);
 
 /*Texte und Überschriften*/
-
 /*sehr dunkles Dunkelblau - für Überschriften*/
 --color-text: rgb(17, 24, 40);
 
@@ -30,7 +28,7 @@
 /*Grau - für Sekundärtexte*/
 --color-text-secondary: rgb(92, 92, 92);
 
-/*Navigationstabs*/
+/*Hellgrau - Navigationstabs, Community-Karten*/
 --color-highlight: rgb(243, 244, 246);
 
 /*Für Linien, Rahmen, Trennstriche*/

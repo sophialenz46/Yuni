@@ -79,10 +79,6 @@
     cursor: pointer;
 }
 
-.Frage-stellen button:hover {
-    background-color: var(--color-accent1);
-}
-
 /* FAQ-Bereich */
 .faq {
     position: relative;
