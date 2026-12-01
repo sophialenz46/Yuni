@@ -34,8 +34,8 @@ def guide(id):
     return render_template('studienguide.html')
 
 
-@app.route('/profile')
-def profile():
+@app.route('/profil')
+def profil():
     return render_template('Profil.html')
 
 
