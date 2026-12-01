@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block TITLE %}Einstellungen{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_einstellungen.css') }}">{% endblock %}
+
+{% block HEADER %}
+<h2>Einstellungen</h2>
+{% endblock %}
+
+{% block CONTENT %}
+
+<!-- Kasten 1 Name ändern -->
+<section class="einstellungen-box">
+    <h3>Name ändern</h3>
+
+    <form action="{{ url_for('einstellungen') }}" method="post">
+
+        <!-- Vorname -->
+        <label for="vorname">Vorname:</label>
+        <input type="text" id="vorname" name="vorname">
+
+        <!-- Nachname -->
+        <label for="nachname">Nachname:</label>
+        <input type="text" id="nachname" name="nachname">
+
+        <!-- Absenden -->
+        <button type="submit" class="button">NAME SPEICHERN</button>
+
+    </form>
+</section>
+
+
+<!-- Kasten 2 Passwort ändern -->
+<section class="einstellungen-box">
+    <h3>Passwort ändern</h3>
+
+    <form action="{{ url_for('einstellungen') }}" method="post">
+
+        <!-- Aktuelles Passwort -->
+        <label for="passwort_alt">Aktuelles Passwort:</label>
+        <input type="password" id="passwort_alt" name="passwort_alt">
+
+        <!-- Neues Passwort -->
+        <label for="passwort_neu">Neues Passwort:</label>
+        <input type="password" id="passwort_neu" name="passwort_neu" placeholder="Mindestens 8 Zeichen">
+
+        <!-- Absenden -->
+        <button type="submit" class="button">PASSWORT ÄNDERN</button>
+
+    </form>
+</section>
+
+
+<!-- Kasten 3 Konto löschen -->
+<section class="loeschen-box">
+    <h3>Konto löschen</h3>
+
+    <!-- Warnung -->
+    <p class="warnung">Dein Konto und alle deine Angebote, Beiträge und Favoriten werden endgültig gelöscht.</p>
+    <form action="{{ url_for('einstellungen') }}" method="post">
+
+        <!-- Passwort zur Bestätigung -->
+        <label for="passwort_bestaetigung">Passwort zur Bestätigung:</label>
+        <input type="password" id="passwort_bestaetigung" name="passwort_bestaetigung">
+
+        <!-- Absenden -->
+        <button type="submit" class="button">KONTO LÖSCHEN</button>
+
+    </form>
+</section>
+
+{% endblock %}
