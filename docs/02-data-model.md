@@ -35,14 +35,14 @@ direction TB
 
     Guide ||--o{ GuideAbschnitt : beinhaltet
 
-    Benutzer ||--o{ benutzer_gruppen_link : favorisiert
-    GruppenLink ||--o{ benutzer_gruppen_link : gespeichert
+    Benutzer ||--o{ Benutzer_gruppenLink : favorisiert
+    GruppenLink ||--o{ Benutzer_gruppenLink : gespeichert
 
-    Benutzer ||--o{ benutzer_angebot : favorisiert
-    Angebot ||--o{ benutzer_angebot : gespeichert
+    Benutzer ||--o{ Benutzer_angebot : favorisiert
+    Angebot ||--o{ Benutzer_angebot : gespeichert
 
-    Benutzer ||--o{ benutzer_beitrag : favorisiert
-    Beitrag ||--o{ benutzer_beitrag : gespeichert
+    Benutzer ||--o{ Benutzer_beitrag : favorisiert
+    Beitrag ||--o{ Benutzer_beitrag : gespeichert
 
     Beitrag {
         int id PK
