@@ -13,7 +13,134 @@ Studierende können Fragen stellen, Informationen austauschen, auf Beiträge and
 
 Das folgende Entity-Relationship-Diagramm (ERD) visualisiert die Struktur der Datenbank und stellt die Entitäten, ihre Attribute, Primär- und Fremdschlüssel sowie die Beziehungen zwischen den Entitäten dar.
 
-![ERD](assets/images/ERD.drawio.png)
+```mermaid 
+erDiagram
+
+direction TB
+
+    Benutzer ||--o{ Beitrag : erstellt
+    Kategorie ||--o{ Beitrag : beinhaltet
+
+    Benutzer ||--o{ Antwort : schreibt
+    Beitrag ||--o{ Antwort : erhaelt
+
+    Benutzer ||--o{ GruppenLink : erstellt
+    Kategorie ||--o{ GruppenLink : beinhaltet
+
+    Studiengang ||--o{ Benutzer : hat
+
+    Benutzer ||--o{ Angebot : erstellt
+    Modul |o--o{ Angebot : zugeordnet
+    Studiengang |o--o{ Angebot : zugeordnet
+    Kategorie |o--o{ Angebot : zugeordnet
+
+    Guide ||--o{ GuideAbschnitt : beinhaltet
+
+    Benutzer ||--o{ benutzer_gruppen_link : favorisiert
+    GruppenLink ||--o{ benutzer_gruppen_link : gespeichert
+
+    Benutzer ||--o{ benutzer_angebot : favorisiert
+    Angebot ||--o{ benutzer_angebot : gespeichert
+
+    Benutzer ||--o{ benutzer_beitrag : favorisiert
+    Beitrag ||--o{ benutzer_beitrag : gespeichert
+
+    Beitrag {
+        int id PK
+        int kategorie_id FK
+        text text
+        datetime erstellt_am
+        int benutzer_id FK
+    }
+
+    Antwort {
+        int id PK
+        text text
+        datetime erstellt_am
+        int beitrag_id FK
+        int benutzer_id FK
+    }
+
+    GruppenLink {
+        int id PK
+        string link UK
+        int kategorie_id FK
+        int benutzer_id FK
+    }
+
+    Kategorie {
+        int id PK
+        string name UK
+    }
+
+    Studiengang {
+        int id PK
+        string name UK
+    }
+
+    Modul {
+        int id PK
+        string name
+    }
+
+    Benutzer {
+        int id PK
+        string benutzername UK
+        string vorname
+        string nachname
+        string email UK
+        string passwort_hash
+        string hochschule
+        int studiengang_id FK
+        datetime erstellt_am
+    }
+
+    Angebot {
+        int id PK
+        int benutzer_id FK
+        string titel
+        string beschreibung
+        string lernformat
+        float preis
+        boolean aktiv
+        int modul_id FK
+        int studiengang_id FK
+        int kategorie_id FK
+        datetime erstellt_am
+    }
+
+    GuideAbschnitt {
+        int id PK
+        int guide_id FK
+        string titel
+        string text
+    }
+
+    Guide {
+        int id PK
+        string phase
+        string titel UK
+        string beschreibung
+        string text
+        string pdf_datei
+    }
+
+    benutzer_gruppen_link {
+        int benutzer_id PK, FK
+        int gruppen_link_id PK, FK
+    }
+
+    benutzer_angebot {
+        int benutzer_id PK, FK
+        int angebot_id PK, FK
+    }
+
+    benutzer_beitrag {
+        int benutzer_id PK, FK
+        int beitrag_id PK, FK
+    }
+```
+
 
 ## Entities and Relationships
 
