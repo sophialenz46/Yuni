@@ -150,7 +150,7 @@
 }
 
 /* Antworten verstecken */
-.faq div {
+.faq > div {
     display: none;
 }
 
@@ -192,4 +192,17 @@
 .community-nav a.active {
     font-weight: bold;
     color: var(--color-background);
+}
+
+/* Grüner Hintergrund des Forums */
+.forum-box {
+    background-color: #397780;
+    padding: 30px;
+    border-radius: 25px;
+    margin-top: 20px;
+}
+
+.forum-box h2 {
+    color: white;
+    margin-top: 0;
 }
