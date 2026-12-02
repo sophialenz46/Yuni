@@ -80,8 +80,8 @@ class Angebot(db.Model):
 
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)            
 
-#Tabelle Checklistenpunkt in den Guides
-class Checklistenpunkt(db.Model):
+#Tabelle GuideAbschnitt in den Guides
+class GuideAbschnitt(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     guide_id = db.Column(db.Integer, db.ForeignKey('guide.id'), nullable=False)
     titel = db.Column(db.String, nullable=False)
@@ -95,7 +95,7 @@ class Guide(db.Model):
     beschreibung = db.Column(db.String, nullable=False)
     text = db.Column(db.String, nullable=False)
     pdf_datei = db.Column(db.String, nullable=False)
-    checklistenpunkte = db.relationship(Checklistenpunkt, backref='guide')  
+    GuideAbschnitt = db.relationship(GuideAbschnitt, backref='guide')  
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
