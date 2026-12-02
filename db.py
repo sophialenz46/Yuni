@@ -99,21 +99,21 @@ class Guide(db.Model):
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
-benutzer_gruppen_link = db.Table(
+Benutzer_gruppenLink = db.Table(
     'benutzer_gruppen_link',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
 )
 
 #Tabelle Favoriten - Benutzer und Nachhilfeangebote 
-benutzer_angebot = db.Table(
+Benutzer_angebot = db.Table(
     'benutzer_angebot',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('angebot_id', db.Integer, db.ForeignKey('angebot.id'), primary_key=True)
 )
 
 #Tabelle Favoriten - Benutzer und Beiträge
-benutzer_beitrag = db.Table(
+Benutzer_beitrag = db.Table(
     'benutzer_beitrag',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
