@@ -67,13 +67,13 @@ I owned Portfolio A in our 4-person team.
 | Portfolio Task | Concrete Tasks at Yuni | Proof |
 |---|---|---|
 | **App Scope** | | |
-| Maintain the value proposition | Update the value proposition according to current project decisions, such as contact via email and hiding or deleting tutoring offers, and ensure consistency with the implemented application.||
-| Control project scope | Prioritize the main user journeys (searching for and offering tutoring). Postpone additional features, such as English-language support and tutoring requests, until the core functionality works.||
-| Maintain feedback response| Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions.| |
+| Maintain the value proposition | Update the value proposition according to current project decisions, such as contact via email and hiding or deleting tutoring offers, and ensure consistency with the implemented application. | *open* |
+| Control project scope | Prioritize the main user journeys (searching for and offering tutoring). Postpone additional features, such as English-language support and tutoring requests, until the core functionality works. | Scope decision on tutoring requests started in [DD-04](../design-decisions/dd-04.md): [b70e704](https://github.com/sophialenz46/Yuni/commit/b70e704), [4f21b59](https://github.com/sophialenz46/Yuni/commit/4f21b59); decision section *in progress* |
+| Maintain feedback response | Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions. | *open* |
 | **API** | | |
-| Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | in progress |
-| Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | in progress |
-| Verify API readiness | Document example calls for success and failure cases and test them in the submission version. | in progress |
+| Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | *open* |
+| Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | *open – no API endpoints exist yet* |
+| Verify API readiness | Document example calls for success and failure cases and test them in the submission version. | *open – depends on endpoints* |
 
 
 ---
