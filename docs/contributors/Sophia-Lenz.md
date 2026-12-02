@@ -87,4 +87,7 @@ I owned Portfolio **B** in our **4-person** team.
 - [06: Management of user-generated content – delete or hide](../design-decisions/dd-06.md)
 
 ---
-
+## AI Directory
+| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+| :-- | :-- | :-- | :-- | :-- |
+| 01 | ChatGPT | CSS Styling | `static/css/style_community.css` | Used AI to assist with the styling of a green background box on the community forum page to ensure consistency with the existing UI design. [ChatGPT conversation](https://chatgpt.com/share/6b101365-fe20-83eb-9ca1-803ef1c7a119) |
