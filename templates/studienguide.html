@@ -1,7 +1,48 @@
 {% extends 'base.html' %}
-{% block TITLE %}Studienguides{% endblock %}
+{% block TITLE %}Ersti-Guide{% endblock %}
 
-{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_studienguide.css') }}">{% endblock %}  
+{% block CSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_studienguides.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_studienguide.css') }}">
+{% endblock %}  
+
+{% block HEADER %}
+<a href="{{ url_for('guides') }}">← Alle Guides</a>
+
+<p class="etikett">Studienstart</p> <!--später guide.phase-->
+
+<h2> Ersti-Guide </h2> <!--später guide.titel-->
+
+<p> Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.</p>
+{% endblock %}
 
 {% block CONTENT %}
+
+<div class ="guide-detail-box">
+
+<div class="guide-karte"> 
+<p>
+Platzhalter für kurzen Einleitungstext 
+</p> 
+<a class="pdf-button" href="{{ url_for('static', filename='pdf/#.pdf') }}">PDF herunterladen</a>
+</div>
+<ul>
+<li>
+   <h3>Stundenplan erstellen</h3>
+   <p>Text</p>
+</li>
+<li>
+   <h3>Campus kennenlernen</h3>
+   <p>Text</p>
+</li>
+<li>
+   <h3>Prüfungsanmeldung</h3>
+   <p>Text</p>
+</li>
+<li>
+   <h3>Kontakte knüpfen</h3>
+   <p>Text</p>
+</li>
+</ul>
+</div>
 {% endblock %}
