@@ -2,13 +2,10 @@ import click
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
 from datetime import datetime
-#from app import app
 from flask.cli import with_appcontext
 
-#app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni.sqlite'
 
 db = SQLAlchemy()
-#db.init_app(app)
 
 #Tabelle Beitrag 
 class Beitrag(db.Model):
