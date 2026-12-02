@@ -1,0 +1,16 @@
+.guide-detail-box {
+    padding: 2.5rem;
+    border-radius: 1.6rem;
+    background: var(--color-accent2);
+}
+
+.guide-detail-box .guide-karte {
+    width: 70rem;
+    margin: 0rem auto;
+}
+
+.guide-detail-box ul {
+    list-style: none;
+    padding: 0;
+}
+
