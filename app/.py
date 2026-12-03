@@ -1,5 +1,5 @@
 from flask import Flask
-from .db import db, init
+from db import db, init
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni.sqlite'
@@ -10,7 +10,7 @@ with app.app_context():
     db.create_all()
 
 # Dateien importieren
-from . import konto, nachhilfe, community, guides
+import konto, nachhilfe, community, guides
 
 # Blueprints registrieren
 app.register_blueprint(konto.bp)
