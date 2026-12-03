@@ -47,7 +47,7 @@ In progress
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
-| Implement Community page and navigation between WhatsApp Groups and Forum |[248de89](https://github.com/sophialenz46/Yuni/commit/248de89e21aa75c22a98c2eb94f63812552732b9) | HTML & CSS Documentation |
+| Implement Community page and navigation between WhatsApp Groups and Forum |[248de89](https://github.com/sophialenz46/Yuni/commit/248de89e21aa75c22a98c2eb94f63812552732b9), [9ac187f](https://github.com/sophialenz46/Yuni/commit/9ac187fabea8b1f14cef37ec776e6c1f6a29128a), [ae663d3](https://github.com/sophialenz46/Yuni/commit/ae663d38c7d3faa41cec0c3870f13ea422b28057) | HTML & CSS Documentation |
 | Implement WhatsApp group overview (`GET /community/gruppen`) |  | Flask Documentation |
 | Implement WhatsApp group sharing (`GET`, `POST /community/gruppen/teilen`) |  | Flask Documentation |
 | Implement validation of WhatsApp invitation links and prevent duplicates | | Flask Documentation |
@@ -68,16 +68,16 @@ I owned Portfolio **B** in our **4-person** team.
 | Portfolio Task | Concrete Tasks at Yuni | Proof |
 | :-- | :-- | :-- |
 | **Discovery Process** | | |
-| Plan discovery activities | Define and justify the research questions, the target group (students at HWR), and the research method.| |
+| Plan discovery activities | Define and justify the research questions, the target group (students at HWR), and the research method.|[d91ce4a](https://github.com/OWNER/REPO/commit/d91ce4ac5f97e12a23d090667af6e2a6071d3074)|
 | Maintain discovery evidence| Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions.| in progress |
 | Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation.| in progress |
 | **App Scope** | | |
 | Synthesize discovery findings | Translate survey results into Demand Side, Supply Side, and the three core application features. | in progress |
 | **Data Integration** | | |
-| Integrate the data model | Combine all database tables (`user`, `guide`, `favorit`, `angebot`, `studiengang`, `modul`, `beitrag`, `antwort`, `gruppe`) into one consistent Entity Relationship Diagram (ERD) with uniform naming conventions. |[77ec260](https://github.com/sophialenz46/Yuni/commit/77ec26044409d45ecc775cc0d72c55c74f65625c) |
-| Coordinate data constraints | Ensure primary keys, foreign keys, uniqueness constraints, and deletion rules. This includes unique email addresses and usernames, preventing duplicate favorites and WhatsApp group links, and ensuring correct data deletion when an account is deleted. |[200c083](https://github.com/sophialenz46/Yuni/commit/200c083d6fc5d3a30b6e5959dd78f869ebce6c1d) noch nicht ganz fertig|
-| Review schema changes | Ensure database changes from different vertical features do not introduce duplicate concepts or inconsistent relationships. Shared tables such as `studiengang` and `modul` must be reused across features, and the `sprache` field belongs to the `user` table. | |
-| Verify database readiness | Verify that database initialization works, the SQLite database contains functional example data, and the documented ERM matches the actual implementation. | |
+| Integrate the data model | Combine all database tables (`user`, `guide`, `favorit`, `angebot`, `studiengang`, `modul`, `beitrag`, `antwort`, `gruppe`) into one consistent Entity Relationship Diagram (ERD) with uniform naming conventions. |[77ec260](https://github.com/sophialenz46/Yuni/commit/77ec26044409d45ecc775cc0d72c55c74f65625c), [15541b8](https://github.com/sophialenz46/Yuni/commit/15541b8bcea8cfce9cb5e255e1f3917ca588e80e), [f3dd6f2](https://github.com/sophialenz46/Yuni/commit/f3dd6f262ff089f4df1b87bb079a547e3ee6d252), [4e00428](https://github.com/sophialenz46/Yuni/commit/4e00428dee8a41734ed18ba5fdd24ef8a8328e0a), [d8e7aa1](https://github.com/sophialenz46/Yuni/commit/d8e7aa1bc5ae1fc9e4b9b0a9ba3312087ef46896)|
+| Coordinate data constraints | Ensure primary keys, foreign keys, uniqueness constraints, and deletion rules. This includes unique email addresses and usernames, preventing duplicate favorites and WhatsApp group links, and ensuring correct data deletion when an account is deleted. |[200c083](https://github.com/sophialenz46/Yuni/commit/200c083d6fc5d3a30b6e5959dd78f869ebce6c1d), In progress|
+| Review schema changes | Ensure database changes from different vertical features do not introduce duplicate concepts or inconsistent relationships. Shared tables such as `studiengang` and `modul` must be reused across features. Ensure consistent naming conventions and relationships throughout the database schema.|[752079b](https://github.com/sophialenz46/Yuni/commit/752079b7ffc0e21ba4a0f9811723cb89ea11c541) , [4b450c8](https://github.com/sophialenz46/Yuni/commit/4b450c8)|
+| Verify database readiness | Verify that database initialization works, the SQLite database contains functional example data, and the documented ERD matches the actual implementation. |In progress: Final verification pending completion of all vertical features and insertion of example data.|
 
 ---
 ## Design Decisions that I led

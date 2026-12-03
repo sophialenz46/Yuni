@@ -4,10 +4,9 @@
 
 ## Overview
 
-Das Datenmodell von Yuni bildet die Grundlage für den Informationsaustausch und die Vernetzung von Studierenden. In der Datenbank werden Benutzerkonten, Studiengänge, Module, Kategorien, Beiträge, Antworten und Gruppenlinks gespeichert.
+Das Datenmodell von Yuni bildet die Grundlage für den Informationsaustausch und die Vernetzung von Studierenden. In der relationalen Datenbank werden Benutzerkonten, Studiengänge, Module, Kategorien, Beiträge, Antworten, Gruppenlinks, Nachhilfeangebote, Studienguides und Favoriten gespeichert. Die einzelnen Tabellen werden über Primär- und Fremdschlüssel miteinander verknüpft.
 
-Studierende können Fragen stellen, Informationen austauschen, auf Beiträge anderer Studierender antworten und Links zu relevanten Gruppen teilen. Dabei können sie sowohl als Informationssuchende als auch als Informationsanbieter auftreten.
-
+Die Entwicklung des Datenmodells erfolgte entsprechend dem Prinzip des Vertical Feature Ownership. Jedes Gruppenmitglied war für die Modellierung und Implementierung der für sein jeweiliges Feature erforderlichen Tabellen verantwortlich. Diese wurden anschließend zu einem gemeinsamen Datenmodell zusammengeführt.
 
 ## Entity-Relationship Diagram
 
@@ -36,14 +35,14 @@ direction TB
 
     Guide ||--o{ GuideAbschnitt : beinhaltet
 
-    Benutzer ||--o{ benutzer_gruppen_link : favorisiert
-    GruppenLink ||--o{ benutzer_gruppen_link : gespeichert
+    Benutzer ||--o{ Benutzer_gruppenLink : favorisiert
+    GruppenLink ||--o{ Benutzer_gruppenLink : gespeichert
 
-    Benutzer ||--o{ benutzer_angebot : favorisiert
-    Angebot ||--o{ benutzer_angebot : gespeichert
+    Benutzer ||--o{ Benutzer_angebot : favorisiert
+    Angebot ||--o{ Benutzer_angebot : gespeichert
 
-    Benutzer ||--o{ benutzer_beitrag : favorisiert
-    Beitrag ||--o{ benutzer_beitrag : gespeichert
+    Benutzer ||--o{ Benutzer_beitrag : favorisiert
+    Beitrag ||--o{ Benutzer_beitrag : gespeichert
 
     Beitrag {
         int id PK
@@ -125,17 +124,17 @@ direction TB
         string pdf_datei
     }
 
-    benutzer_gruppen_link {
+    Benutzer_gruppenLink {
         int benutzer_id PK, FK
         int gruppen_link_id PK, FK
     }
 
-    benutzer_angebot {
+    Benutzer_angebot {
         int benutzer_id PK, FK
         int angebot_id PK, FK
     }
 
-    benutzer_beitrag {
+    Benutzer_beitrag {
         int benutzer_id PK, FK
         int beitrag_id PK, FK
     }
@@ -144,15 +143,24 @@ direction TB
 
 ## Entities and Relationships
 
-Die **Entität User** repräsentiert die registrierten Studierenden. Da alle Studierenden sowohl Informationen suchen als auch bereitstellen können, wird im Datenmodell nicht zwischen zwei festen Benutzerrollen unterschieden.
+Die **Entität Benutzer** repräsentiert die registrierten Studierenden. Da alle Studierenden sowohl Informationen suchen als auch bereitstellen können, wird im Datenmodell nicht zwischen zwei festen Benutzerrollen unterschieden. Jeder Benutzer ist einem Studiengang zugeordnet.
 
-Die **Entitäten Beitrag und Antwort** ermöglichen den gegenseitigen Informationsaustausch. Studierende können eigene Beiträge erstellen und auf Beiträge anderer Studierender antworten.
+Die **Entitäten Beitrag und Antwort** ermöglichen den gegenseitigen Informationsaustausch. Studierende können eigene Beiträge erstellen und auf Beiträge anderer Studierender antworten. Jeder Beitrag und jede Antwort sind einem Benutzer zugeordnet. 
 
-Die **Entität Kategorie** dient der thematischen Zuordnung von Beiträgen und Gruppenlinks, um das Auffinden relevanter Informationen zu erleichtern.
+Die **Entität Kategorie** dient der thematischen Zuordnung von Beiträgen und Gruppenlinks und Nachhilfeangeboten, um das Auffinden relevanter Informationen zu erleichtern.
 
 Über die **Entität GruppenLink** können Studierende Links zu externen Gruppen bereitstellen und dadurch die Vernetzung untereinander fördern.
 
-Die **Entitäten Studiengang und Modul** bilden die akademische Struktur ab. Sie ermöglichen die Zuordnung von Studierenden und Modulen zu den jeweiligen Studiengängen.
+Die **Entitäten Studiengang** ermöglicht die Zuordnung von Studierenden zu ihren jeweiligen Studiengängen.
+
+Die **Entität Modul** dient der fachlichen Zuordnung von Nachhilfeangeboten.
+
+Die **Entität Angebot** repräsentiert Nachhhilfeangebote, die von Studierenden erstellt werden. Ein Angebot kann optional einem Modul, einem Studiengang und einer Kategorie zugeordnet werden.
+
+Die **Entitäten Guide und GuideAbschnitt** dienen der Bereitstellung von Informationen zu verschiedenen Studienphasen. Ein Studienguide kann mehrere Textabschnitte enthalten und eine PDF-Datei zum Download bereitstellen.
+
+Die **assoziativen Entitäten Benutzer_gruppenLink, benutzer_angebot und benutzer_beitrag**  ermöglichen das Speichern von Favoriten. Sie bilden jeweils eine n:m-Beziehung ab, sodass Benutzer mehrere Inhalte als Favoriten speichern können und jeder Inhalt von mehreren Benutzern favorisiert werden kann. Zusammengesetzte Primärschlüssel verhindern, dass derselbe Inhalt von einem Benutzer mehrfach als Favorit gespeichert wird.
+
 
 ## Related Design Decisions
 

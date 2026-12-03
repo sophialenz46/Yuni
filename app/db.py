@@ -2,12 +2,10 @@ import click
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
 from datetime import datetime
-from app import app
+from flask.cli import with_appcontext
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni.sqlite'
 
 db = SQLAlchemy()
-db.init_app(app)
 
 #Tabelle Beitrag 
 class Beitrag(db.Model):
@@ -99,34 +97,29 @@ class Guide(db.Model):
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
-benutzer_gruppen_link = db.Table(
+Benutzer_gruppenLink = db.Table(
     'benutzer_gruppen_link',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
 )
 
 #Tabelle Favoriten - Benutzer und Nachhilfeangebote 
-benutzer_angebot = db.Table(
+Benutzer_angebot = db.Table(
     'benutzer_angebot',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('angebot_id', db.Integer, db.ForeignKey('angebot.id'), primary_key=True)
 )
 
 #Tabelle Favoriten - Benutzer und Beiträge
-benutzer_beitrag = db.Table(
+Benutzer_beitrag = db.Table(
     'benutzer_beitrag',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
 )
 
-with app.app_context():
-    db.create_all()
-
 @click.command('init-db')
+@with_appcontext
 def init():
-    with app.app_context():
-        db.drop_all()
-        db.create_all()
+    db.drop_all()
+    db.create_all()
     click.echo('Database has been initialized.')
-
-app.cli.add_command(init) 
