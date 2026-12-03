@@ -14,7 +14,7 @@
 <section class="einstellungen-box">
     <h3>Name ändern</h3>
 
-    <form action="{{ url_for('einstellungen') }}" method="post">
+    <form action="{{ url_for('konto.einstellungen') }}" method="post">
 
         <!-- Vorname -->
         <label for="vorname">Vorname:</label>
@@ -35,7 +35,7 @@
 <section class="einstellungen-box">
     <h3>Passwort ändern</h3>
 
-    <form action="{{ url_for('einstellungen') }}" method="post">
+    <form action="{{ url_for('konto.einstellungen') }}" method="post">
 
         <!-- Aktuelles Passwort -->
         <label for="passwort_alt">Aktuelles Passwort:</label>
@@ -58,7 +58,7 @@
 
     <!-- Warnung -->
     <p class="warnung">Dein Konto und alle deine Angebote, Beiträge und Favoriten werden endgültig gelöscht.</p>
-    <form action="{{ url_for('einstellungen') }}" method="post">
+    <form action="{{ url_for('konto.einstellungen') }}" method="post">
 
         <!-- Passwort zur Bestätigung -->
         <label for="passwort_bestaetigung">Passwort zur Bestätigung:</label>

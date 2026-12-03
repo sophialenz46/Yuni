@@ -2,12 +2,10 @@ import click
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
 from datetime import datetime
-from app import app
+from flask.cli import with_appcontext
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni.sqlite'
 
 db = SQLAlchemy()
-db.init_app(app)
 
 #Tabelle Beitrag 
 class Beitrag(db.Model):
@@ -119,14 +117,9 @@ Benutzer_beitrag = db.Table(
     db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
 )
 
-with app.app_context():
-    db.create_all()
-
 @click.command('init-db')
+@with_appcontext
 def init():
-    with app.app_context():
-        db.drop_all()
-        db.create_all()
+    db.drop_all()
+    db.create_all()
     click.echo('Database has been initialized.')
-
-app.cli.add_command(init) 
