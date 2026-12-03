@@ -1,6 +1,6 @@
 /*Einheitliche Schriftart ohne Serifen, später vielleicht Google Fonts? -> besprechen.*/
 body {
-    font-family: sans-serif;
+    font-family: 'Noto Sans', sans-serif;
     margin: 0; 
     color: var(--color-text-body); 
 }
