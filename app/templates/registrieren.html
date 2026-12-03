@@ -14,11 +14,11 @@
 
     <!-- Umschalter -->
     <div class="umschalter">
-        <a href="{{ url_for('anmelden') }}">ANMELDEN</a>
-        <a href="{{ url_for('registrieren') }}" class="aktiv">REGISTRIEREN</a>
+        <a href="{{ url_for('konto.anmelden') }}">ANMELDEN</a>
+        <a href="{{ url_for('konto.registrieren') }}" class="aktiv">REGISTRIEREN</a>
     </div>
 
-    <form action="{{ url_for('registrieren') }}" method="post">
+    <form action="{{ url_for('konto.registrieren') }}" method="post">
 
         <!-- Vorname -->
         <label for="vorname">Vorname:</label>

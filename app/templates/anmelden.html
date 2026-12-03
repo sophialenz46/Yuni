@@ -14,11 +14,11 @@
 
     <!-- Umschalter -->
     <div class="umschalter">
-        <a href="{{ url_for('anmelden') }}" class="aktiv">ANMELDEN</a>
-        <a href="{{ url_for('registrieren') }}">REGISTRIEREN</a>
+        <a href="{{ url_for('konto.anmelden') }}" class="aktiv">ANMELDEN</a>
+        <a href="{{ url_for('konto.registrieren') }}">REGISTRIEREN</a>
     </div>
 
-    <form action="{{ url_for('anmelden') }}" method="post">
+    <form action="{{ url_for('konto.anmelden') }}" method="post">
 
         <!-- Hochschul-Mail -->
         <label for="email">Hochschul-Email:</label>
