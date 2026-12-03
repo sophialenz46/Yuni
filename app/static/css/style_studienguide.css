@@ -21,3 +21,10 @@
     width: 70rem;
     margin: 1rem auto 0rem auto;
 }
+
+.pdf-button { 
+color: var(--color-background);
+background: var(--color-accent1);
+padding: 0.7rem 1.2rem;
+border-radius: 0.5rem;  
+}
