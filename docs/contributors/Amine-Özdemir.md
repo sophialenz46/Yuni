@@ -78,3 +78,7 @@ I owned Portfolio **D** in our **4-person** team.
 | Verify README instructions | Test the README on Windows and macOS: clone, install, initialize the database, start the app, log in with a demo account, and complete the happy path within 10 minutes. | |
 
 ---
+## AI Directory
+| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+| :-- | :-- | :-- | :-- | :-- |
+| 01 | ChatGPT |VS Code help and language check of my contribution page | `docs/contributors/Amine-Özdemir.md` (Proof of ownership, Portfolio Ownership)|Asked ChatGPT to check the English grammar and wording of my Proof of ownership and Portfolio tables, and afterwards whether any errors remained in the Markdown; I reviewed the suggestions and applied changes myself. [ChatGPT conversation]https://chatgpt.com/share/6b11809a-b0a4-83ed-a8bf-6079a64e2d8b
