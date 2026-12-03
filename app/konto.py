@@ -1,7 +1,11 @@
 from flask import Blueprint, render_template
 
 # Blueprint für konto erstellen
-konto_bp = Blueprint('konto', __name__)
+bp = Blueprint('konto', __name__)
+
+@bp.route('/')
+def startseite():
+    return render_template('startseite.html')
 
 @bp.route('/willkommen')
 def willkommen():

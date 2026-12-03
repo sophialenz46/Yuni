@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template
 
 # Blueprint für community erstellen
-community_bp = Blueprint('community', __name__)
+bp = Blueprint('community', __name__)
 
 @bp.route('/community/forum')
 def community_forum():

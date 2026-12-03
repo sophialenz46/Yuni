@@ -9,9 +9,6 @@ app.cli.add_command(init)
 with app.app_context():
     db.create_all()
 
-#@app.route('/')
-#def startseite():
- #   return render_template('startseite.html')
 
 
 
