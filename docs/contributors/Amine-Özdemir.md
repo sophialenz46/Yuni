@@ -76,6 +76,12 @@ I owned Portfolio **D** in our **4-person** team.
 | **Repository Delivery** | | |
 | Coordinate release identification | Ensure that the submission commit contains the latest integrated work of all four features, including documentation. | |
 | Verify README instructions | Test the README on Windows and macOS: clone, install, initialize the database, start the app, log in with a demo account, and complete the happy path within 10 minutes. | |
+---
+## Design Decisions that I led
+
+- [08: User roles and guest access](../design-decisions/dd-08.md)
+- [09: Unit for sizes in CSS - px, em or rem](../design-decisions/dd-09.md)
+- [10: Page after login - welcome page or feature overview](../design-decisions/dd-10.md)
 
 ---
 ## AI Directory
