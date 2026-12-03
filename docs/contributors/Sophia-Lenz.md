@@ -68,7 +68,7 @@ I owned Portfolio **B** in our **4-person** team.
 | Portfolio Task | Concrete Tasks at Yuni | Proof |
 | :-- | :-- | :-- |
 | **Discovery Process** | | |
-| Plan discovery activities | Define and justify the research questions, the target group (students at HWR), and the research method.| |
+| Plan discovery activities | Define and justify the research questions, the target group (students at HWR), and the research method.|[d91ce4a](https://github.com/OWNER/REPO/commit/d91ce4ac5f97e12a23d090667af6e2a6071d3074)|
 | Maintain discovery evidence| Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions.| in progress |
 | Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation.| in progress |
 | **App Scope** | | |
