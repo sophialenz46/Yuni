@@ -12,3 +12,14 @@ def nachhilfe_anbieten():
 @bp.route('/nachhilfe/suchen')
 def nachhilfe_suchen():
     return render_template('nachhilfe_suchen.html')
+
+
+#temp.: Vorlage -------------------------------------------
+#@app.route('/todos/', methods=['GET', 'POST'])
+#def todos():
+#    if request.method == 'GET':
+#        pass  # Meaningful code to show all to-dos missing
+#        return ''
+#    else:  # request.method == 'POST'
+#        pass  # Meaningful code to create to-do missing
+#        return ''
