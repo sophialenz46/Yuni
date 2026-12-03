@@ -10,6 +10,20 @@ h2, h3 {
     color: var(--color-text);
 }
 
+/*Schatten für alle Kästen*/
+.guide-box,
+.guide-detail-box,
+.profilkopf,
+.Filterbox,
+.konto-box,
+.anmelde-box, 
+.grid,
+.profil-box,
+.community-nav
+ {
+    box-shadow: 0rem 0.15rem 0.6rem 0rem var(--color-border);
+}
+
 /*Navigationsleiste*/
 nav {
     margin: 0;
@@ -41,6 +55,7 @@ nav h1 {
     flex: auto; 
 }
 
+/*Links*/
 a {
     color: var(--color-accent1);
     text-decoration: none; 
@@ -52,6 +67,7 @@ a {
 
 }
 
+/*Footer*/
 footer {
     margin-top: 3rem;
     padding: 15px 0px;

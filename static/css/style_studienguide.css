@@ -14,3 +14,10 @@
     padding: 0;
 }
 
+.guide-detail-box li {
+    background: var(--color-background);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    width: 70rem;
+    margin: 1rem auto 0rem auto;
+}
