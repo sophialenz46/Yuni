@@ -22,7 +22,7 @@
                Übermittelt die Suchkriterien per GET an die
                Flask-Route nachhilfe_suchen.
                Die Suchparameter werden über die URL übertragen. #}
-            <form action="{{ url_for('konto.nachhilfe_suchen') }}" method="get">
+            <form action="{{ url_for('nachhilfe.nachhilfe_suchen') }}" method="get">
             {# Filterbox:
                Enthält die Such- und Filtermöglichkeiten,
                mit denen die Nachhilfeangebote eingegrenzt werden können. #}
@@ -89,7 +89,7 @@
             {# Filter zurücksetzen:
                Link auf die Suchseite ohne Filter. #}
             <div class="Filter-zurücksetzen">
-                <a href="{{ url_for('konto.nachhilfe_suchen') }}" class="zurücksetzen">Reset Filters</a>
+                <a href="{{ url_for('nachhilfe.nachhilfe_suchen') }}" class="zurücksetzen">Reset Filters</a>
             </div>
 
             {# Suchfeld:
