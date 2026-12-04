@@ -70,7 +70,7 @@ I owned Portfolio **B** in our **4-person** team.
 | **Discovery Process** | | |
 | Plan discovery activities | Define and justify the research questions, the target group (students at HWR), and the research method.|[d91ce4a](https://github.com/sophialenz46/Yuni/commit/d91ce4ac5f97e12a23d090667af6e2a6071d3074)|
 | Maintain discovery evidence| Store the survey and its results as raw material in the evidence folder and keep evidence clearly separated from assumptions.|[587ebaa](https://github.com/sophialenz46/Yuni/commit/587ebaa5b9061666a0f668c5e39ede69f5d247cf) |
-| Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation.| in progress |
+| Identify discovery gaps | Check which statements in the value proposition and happy paths are not supported by the survey and note open questions for further investigation.| [cea1171](https://github.com/sophialenz46/Yuni/commit/cea117172567ebccf466dbfc1c4868605ea8b7fa)|
 | **App Scope** | | |
 | Synthesize discovery findings | Translate survey results into Demand Side, Supply Side, and the three core application features. |[8f72e89](https://github.com/sophialenz46/Yuni/commit/8f72e89), [ab0b0b3](https://github.com/sophialenz46/Yuni/commit/ab0b0b3)|
 | **Data Integration** | | |
