@@ -163,9 +163,8 @@ Die **assoziativen Entitäten Benutzer_gruppenLink, benutzer_angebot und benutze
 
 
 ## Related Design Decisions
-
-[Link to the Design Decisions that explain important choices in your data model, such as the representation of user roles, relationships between entities, or data integrity constraints. Keep the rationale in those documents rather than duplicating it here. Use relative links for referencing, like so:
-
 - [01: How to access the database - SQL or SQLAlchemy](design-decisions/dd-01.md)
+- [03: Search and filtering of tutoring offers by degree program and module](design-decisions/dd-03.md)
+- [04: Scope of the tutoring functionality - offers only or also requests](design-decisions/dd-04.md)
+- [05: Community communication - internal forum or real-time chat](design-decisions/dd-05.md)
 
-[**Important:** The documented data model, including related Design Decisions, must reflect your app's actual implementation.]
