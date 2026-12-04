@@ -85,6 +85,8 @@ I owned Portfolio **B** in our **4-person** team.
 - [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
 - [05: Community communication - internal forum or real-time chat](../design-decisions/dd-05.md)
 - [06: Management of user-generated content – delete or hide](../design-decisions/dd-06.md)
+- [11: CSS organization – centralized, page-based or feature-based stylesheets](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-11.md)
+
 
 ---
 ## AI Directory
