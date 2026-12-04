@@ -124,6 +124,8 @@ def init():
     db.create_all()
     click.echo('Database has been initialized.')
 
+    # Testdaten einfügen
+    insert_sample()
 
     # Testdaten für DD-02 (nach Vorlage insert_sample aus fswd-app)
 def insert_sample():

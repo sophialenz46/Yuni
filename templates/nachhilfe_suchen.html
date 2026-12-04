@@ -111,37 +111,22 @@
                         <h3>Search Results:</h3>
                         <ul>
                             {# Beispiel-Tutor 1 mit aufklappbarem Kontakt #}
-                            <li>
-                                <h4>Tutor 1</h4>
+                            <ul>
+                            {# Tutor 1: Beispielangebot#}
+                            {# Die Angebote werden aus der Datenbank geladen und hier aufgelistet. #}
+                                {% for angebot, tutor in angebote %}
+                                <li>
+                                    <h4>{{ angebot.titel }}</h4>
+                                    <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
 
-                                <details>
-                                    <summary>Contact</summary>
-                                    <p>Email: tutor1@example.com</p>
-                                    <a href="mailto:tutor1@example.com">Send Email</a>
-                                </details>
-                            </li>
-
-                            {# Beispiel-Tutor 2 #}
-                            <li>
-                                <h4>Tutor 2</h4>
-
-                                <details>
-                                    <summary>Contact</summary>
-                                    <p>Email: tutor2@example.com</p>
-                                    <a href="mailto:tutor2@example.com">Send Email</a>
-                                </details>
-                            </li>
-
-                            {# Beispiel-Tutor 3 #}
-                            <li>
-                                <h4>Tutor 3</h4>
-
-                                <details>
-                                    <summary>Contact</summary>
-                                    <p>Email: tutor3@example.com</p>
-                                    <a href="mailto:tutor3@example.com">Send Email</a>
-                                </details>
-                            </li>
+                                    <details>
+                                        <summary>Contact</summary>
+                                        <p>Email: {{ tutor.email }}</p>
+                                        <a href="mailto:{{ tutor.email }}">Send Email</a>
+                                    </details>
+                                </li>
+                                {% endfor %}
+                            </ul>
                         </ul>
                     </div>
                 </div>
