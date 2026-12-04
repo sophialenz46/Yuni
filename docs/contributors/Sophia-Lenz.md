@@ -88,7 +88,8 @@ I owned Portfolio **B** in our **4-person** team.
 
 ---
 ## AI Directory
+
 | # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :-- | :-- | :-- | :-- |
-| 01 | ChatGPT | CSS Styling | `static/css/style_community.css` | Used AI to assist with the styling of a green background box on the community forum page to ensure consistency with the existing UI design. [ChatGPT conversation](https://chatgpt.com/share/6b101365-fe20-83eb-9ca1-803ef1c7a119) |
-| 02 | ChatGPT | Image Generation | `docs/product-discovery/`, `docs/assets/images/` | Used AI to generate an image for the product discovery documentation. [ChatGPT conversation](https://chatgpt.com/share/6b131ef9-88b0-83ed-9112-95d1be7d0322) |
+| 01 | ChatGPT | CSS Styling | `static/css/style_community.css` | Used AI to assist with analyzing the CSS code, identifying potential errors, and determining why the community forum page was no longer being displayed. [ChatGPT conversation](https://chatgpt.com/share/6b101365-fe20-83eb-9ca1-803ef1c7a119)<br><br>**Prompt:** CSS-Datei: community.css (siehe eingefügten Code). Frage: „Ich habe versucht, in der Profilbox einen grünen Hintergrund für die Fragen einzufügen. Allerdings funktioniert die Darstellung nicht wie gewünscht. Seit meiner Änderung wird außerdem das Forum nicht mehr angezeigt.“ |
+| 02 | ChatGPT | Image Generation | `docs/product-discovery/`, `docs/assets/images/` | Used AI to generate two images for the product discovery documentation. [ChatGPT conversation](https://chatgpt.com/share/6b131ef9-88b0-83ed-9112-95d1be7d0322)<br><br>**Prompt:** Erstelle zwei Bilder anhand der vorgegebenen Vorlagen: eine Value Proposition Canvas basierend auf den Sticky Notes und ein Persona-Profil der Zielgruppe anhand der Yuni-Umfrage. Verwende ausschließlich die bereitgestellten Informationen und gestalte beide Bilder möglichst simpel und inhaltlich korrekt. |
