@@ -91,3 +91,4 @@ I owned Portfolio **B** in our **4-person** team.
 | # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :-- | :-- | :-- | :-- |
 | 01 | ChatGPT | CSS Styling | `static/css/style_community.css` | Used AI to assist with the styling of a green background box on the community forum page to ensure consistency with the existing UI design. [ChatGPT conversation](https://chatgpt.com/share/6b101365-fe20-83eb-9ca1-803ef1c7a119) |
+| 02 | ChatGPT | Image Generation | `docs/product-discovery/`, `docs/assets/images/` | Used AI to generate an image for the product discovery documentation. [ChatGPT conversation](https://chatgpt.com/share/6b131ef9-88b0-83ed-9112-95d1be7d0322) |
