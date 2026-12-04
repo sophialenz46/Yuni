@@ -48,6 +48,24 @@ Die gewonnenen Erkenntnisse dienten als Grundlage für die Konzeption und Entwic
 
 Aufgrund des begrenzten Projektzeitraums konnten keine zusätzlichen Prototypentests durchgeführt werden. 
 
+
+
+## Discovery Gaps
+
+Die Umfrage untersuchte die Bedürfnisse der Zielgruppe, jedoch nicht die tatsächliche Nutzung von Yuni.
+
+Aus der Value Proposition und den vorgesehenen Happy Paths ergeben sich daher folgende offene Fragen:
+
+| Bereich | Discovery Gap |
+| --- | --- |
+| Nachhilfe (Demand Side) | Finden Studierende über Yuni passende Nachhilfeangebote? |
+| Nachhilfe (Supply Side) | Würden Studierende tatsächlich eigene Nachhilfeangebote erstellen? |
+| Community | Nutzen Studierende das Forum aktiv zum gegenseitigen Austausch? |
+| Studien-Guides | Decken die bereitgestellten Inhalte den Informationsbedarf der Studierenden ab? |
+| Happy Paths | Können Studierende die vorgesehenen Nutzerabläufe selbstständig und ohne Schwierigkeiten abschließen? |
+
+Diese offenen Fragen können nach Fertigstellung der Anwendung durch weitere Nutzertests und Nutzerbefragungen untersucht werden.
+
 ## Raw Material
 Die Ergebnisse der Online-Umfrage stehen in Form einer tabellarischen Auswertung als PDF-Datei zur Verfügung.
 [Ergebnisse der Yuni-Umfrage (PDF)](https://github.com/sophialenz46/Yuni/blob/main/docs/assets/pdf/Yuni-Umfrage%20-%20Ergebnisse%20der%20Umfrage.pdf)
