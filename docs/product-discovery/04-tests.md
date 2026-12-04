@@ -5,6 +5,15 @@ Im Rahmen der Product Discovery wurde eine Online-Umfrage durchgeführt, um die 
 
 Ziel der Umfrage war es, die bisherigen Annahmen über die Bedürfnisse von Studierenden zu überprüfen und eine Grundlage für die Auswahl und Priorisierung der Funktionen von Yuni zu schaffen.
 
+## Methodik
+
+- Online-Umfrage über Google Forms
+- 47 Teilnehmende
+- 10 geschlossene Fragen
+- Freiwillige und anonyme Teilnahme
+- Erhebungsdatum: 08.11.2026
+- Zielgruppe: Studierende der HWR Berlin
+
 ## Aufbau der Umfrage 
 
 An der Online-Umfrage nahmen insgesamt 47 Personen teil. Die Fragen wurden in verschiedene Themenbereiche unterteilt, um sowohl die bestehenden Probleme der Zielgruppe als auch den potenziellen Mehrwert einer zentralen studentischen Plattform zu untersuchen.
