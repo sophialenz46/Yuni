@@ -123,3 +123,36 @@ def init():
     db.drop_all()
     db.create_all()
     click.echo('Database has been initialized.')
+
+
+    # Testdaten für DD-02 (nach Vorlage insert_sample aus fswd-app)
+def insert_sample():
+    # Vorhandene Daten in diesen Tabellen löschen (Reihenfolge wegen der Fremdschlüssel)
+    db.session.execute(db.delete(Benutzer_angebot))
+    db.session.execute(db.delete(Angebot))
+    db.session.execute(db.delete(Benutzer))
+    db.session.execute(db.delete(Studiengang))
+
+    # Studiengang anlegen
+    wi = Studiengang(name='WI')
+    db.session.add(wi)
+    db.session.flush()  # damit wi eine id bekommt
+
+    # Test-Benutzer anlegen
+    tutorin = Benutzer(benutzername='anna.tutor', vorname='Anna', nachname='Tutor',
+                       email='anna.tutor@stud.hwr-berlin.de',
+                       passwort_hash='nur-zum-testen', studiengang_id=wi.id)
+    student = Benutzer(benutzername='ben.student', vorname='Ben', nachname='Student',
+                       email='ben.student@stud.hwr-berlin.de',
+                       passwort_hash='nur-zum-testen', studiengang_id=wi.id)
+    db.session.add_all([tutorin, student])
+    db.session.flush()  # damit tutorin eine id bekommt
+
+    # Nachhilfeangebot von Anna anlegen
+    angebot1 = Angebot(benutzer_id=tutorin.id, titel='Full-Stack Nachhilfe',
+                       beschreibung='Ich helfe bei Full-Stack Entwicklung.',
+                       lernformat='Online', preis=15.0)
+
+    # Alles in die Datenbank schreiben
+    db.session.add(angebot1)
+    db.session.commit()
