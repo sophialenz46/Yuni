@@ -12,3 +12,4 @@
 - [08: User roles and guest access](../design-decisions/dd-08.md) (Amine Özdemir)
 - [09: Unit for sizes in CSS - px, em or rem](../design-decisions/dd-09.md) (Amine Özdemir)
 - [10: Page after login - welcome page or feature overview](../design-decisions/dd-10.md) (Amine Özdemir)
+- [11: CSS organization – centralized, page-based or feature-based stylesheets](dd-11.md) (Sophia Lenz)
