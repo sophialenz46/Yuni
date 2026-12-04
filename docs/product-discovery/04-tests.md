@@ -50,3 +50,4 @@ Aufgrund des begrenzten Projektzeitraums konnten keine zusätzlichen Prototypent
 
 ## Raw Material
 Die Ergebnisse der Online-Umfrage stehen in Form einer tabellarischen Auswertung als PDF-Datei zur Verfügung.
+[Ergebnisse der Yuni-Umfrage (PDF)](https://github.com/sophialenz46/Yuni/blob/main/docs/assets/pdf/Yuni-Umfrage%20-%20Ergebnisse%20der%20Umfrage.pdf)
