@@ -1,40 +1,30 @@
 # Solution Elements
 
-## Lösungskonzept
+## Value Proposition Canvas
 
-Yuni ist eine zentrale Plattform für Studierende der HWR Berlin. Sie soll die Vernetzung zwischen Studierenden fördern und den Zugang zu studienrelevanten Informationen und Unterstützungsangeboten vereinfachen.
+Im Rahmen der Vorlesung wurde ein Value Proposition Canvas erarbeitet, um die Bedürfnisse der Zielgruppe mit möglichen Lösungselementen zu verbinden.
 
-Die geplanten Funktionen orientieren sich an den Ergebnissen einer Studierendenumfrage.
+![Value Proposition Canvas](../assets/images/Value%20Proposition%20Canvas.png)
 
-## Geplante Kernfunktionen
+*Abbildung: Digitalisierte Fassung unserer ursprünglichen Überlegungen aus der Vorlesung.*
 
-### 1. Studentische Gruppen finden
+## Value Proposition
 
-Studierende sollen relevante Gruppen, beispielsweise Lerngruppen oder WhatsApp-Gruppen für bestimmte Module, leichter finden können.
+Yuni ist eine zentrale Plattform von Studierenden für Studierende der HWR Berlin, die den Zugang zu Lernunterstützung, studentischem Austausch und studienrelevanten Informationen erleichtert.
 
-### 2. Community-Forum
+## Demand Side und Supply Side
 
-Ein Community-Forum soll Studierenden ermöglichen, Fragen zu stellen, Erfahrungen auszutauschen und sich gegenseitig zu unterstützen.
+- **Demand Side:** Studierende, die Unterstützung, Informationen oder Orientierung suchen.
+- **Supply Side:** Studierende, die Lernunterstützung anbieten oder ihr Wissen und ihre Erfahrungen teilen.
 
-### 3. Studien-Guides und Orientierungshilfen
+Studierende können sowohl die Rolle der Angebotsseite als auch die der Nachfrageseite einnehmen.
 
-Yuni soll Informationen und Orientierungshilfen zu wichtigen Themen des Studiums bereitstellen, beispielsweise:
+## Kernfunktionen
 
-- Prüfungsvorbereitung
-- Praktikum
-- Bachelorarbeit
-- Studienorganisation
+Auf Grundlage der Discovery-Erkenntnisse wurden drei zentrale Funktionsbereiche für Yuni abgeleitet:
 
-### 4. Lernunterstützung
-
-Studierende sollen die Möglichkeit erhalten, nach Lernunterstützung zu suchen oder selbst Unterstützung anzubieten.
-
-## Begründung durch die Umfrage
-
-Die Umfrage zeigt, dass insbesondere studentische Vernetzung, Informationszugang und Lernunterstützung relevante Bedürfnisse der Zielgruppe darstellen.
-
-Die Ergebnisse dienen als Grundlage für die Auswahl und Priorisierung der geplanten Funktionen.
-
-## Raw Material
-
-Die Umfrage und ihre Auswertung sind unter Target Users + Problems dokumentiert.
+| Kernfunktion | Beschreibung |
+| --- | --- |
+| Lernunterstützung | Nachhilfe suchen und anbieten. |
+| Community-Forum | Fragen stellen, beantworten und Erfahrungen austauschen. |
+| Studien-Guides | Zugang zu studienrelevanten Informationen, Orientierungshilfen und studentischen Gruppenlinks. |
