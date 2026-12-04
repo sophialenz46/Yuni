@@ -1,19 +1,27 @@
 # Design Challenge
 
-## Ausgangssituation
+## Ideenfindung
 
-Studierende der HWR Berlin stehen im Studienalltag vor verschiedenen Herausforderungen. Dazu gehören die Suche nach geeigneter Lernunterstützung, das Finden relevanter studentischer Gruppen sowie der Zugang zu Informationen über Prüfungen, Praktika und die Bachelorarbeit.
+Im Rahmen der Vorlesung wurden verschiedene Projektideen
+für eine zweiseitige Plattform gesammelt und diskutiert:
 
-Informationen und Unterstützung sind häufig auf unterschiedliche Plattformen und Kommunikationskanäle verteilt, beispielsweise Moodle, WhatsApp-Gruppen oder persönliche Kontakte.
+- Study Match – gegenseitige Lernunterstützung
+- Austausch von Lernnotizen
+- CampusMarket – Marktplatz für Studierende
+- ProjectPartner – Teampartner für Studienprojekte
+- Vermittlung von Sprachpartnern
+
+Aufgrund eigener Erfahrungen im Studienalltag entschieden
+wir uns für die Idee „Study Match“. Im weiteren Verlauf
+erweiterten wir das Konzept um studentische Vernetzung
+und Orientierung im Studium. Daraus entstand Yuni.
 
 ## Design Challenge
 
-**Wie können wir Studierenden der HWR Berlin eine zentrale Plattform bieten, die ihnen den Zugang zu Lernunterstützung, relevanten Studieninformationen und studentischen Communities erleichtert?**
+**Wie können wir Studierenden der HWR Berlin den Zugang
+zu Lernunterstützung, studienrelevanten Informationen
+und studentischer Vernetzung erleichtern?**
 
-## Ziel
-
-Mit Yuni soll eine Plattform entwickelt werden, die Studierende miteinander vernetzt und den Zugang zu studienrelevanten Informationen und Unterstützungsangeboten vereinfacht.
-
-## Raw Material
-
-Die zugrunde liegenden Probleme und Bedürfnisse wurden durch eine Studierendenumfrage untersucht und unter [Target Users + Problems](02-users-problems.md) dokumentiert.
+Zur Untersuchung der ursprünglichen Problemannahmen
+wurde eine Online-Umfrage durchgeführt, die unter
+[Tests](04-tests.md) dokumentiert ist.
