@@ -12,15 +12,6 @@ main {
     padding: 0 15px;
 }
 
-.Seitenkopf p {
-    margin-bottom: 0;
-}
-
-.Seitenkopf h2 {
-    margin-top: 5px;
-    font-size: 2em;
-}
-
 /* Zwei Spalten:
    Die Breite steht einmal als Variable oben,
    die Spalten werden mit float nebeneinandergesetzt. */
