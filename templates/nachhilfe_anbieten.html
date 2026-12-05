@@ -9,7 +9,12 @@
    von Nachhilfe ein. #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfe_anbieten.css') }}">{% endblock %}  
 {# Definiert die Überschrift im Header-Bereich. #}
-{% block HEADER %}<h2> Create Your Tutoring Offer </h2>{% endblock %}
+{% block HEADER %}
+<div class="Seitenkopf">
+    <p>Studis helfen Studis</p>
+    <h2>Create Your Tutoring Offer</h2>
+</div>
+{% endblock %}
 {# Beginn des Inhaltsbereichs der Seite. #}
 {% block CONTENT %}
         <main>

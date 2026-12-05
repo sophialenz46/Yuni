@@ -14,6 +14,13 @@ main {
     gap: 20px;
 }
 
+/* Kopfbereich: gleiche Breite und Position wie der Inhalt */
+.Seitenkopf {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
 /* Formular:
    Definiert Hintergrundfarbe, Innenabstand und
    abgerundete Ecken des Nachhilfeformulars. */
