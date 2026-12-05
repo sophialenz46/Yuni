@@ -71,11 +71,12 @@ a {
 header h2 {
     font-size: 3rem;
     font-weight: bold;
+    margin: 0.8rem 0rem;    
 }
 
 header p {
     font-size: 1.5rem;
-    
+    margin: 0.8rem 0rem;  
 }
 
 /*Footer*/
