@@ -106,42 +106,32 @@
                     <label for="site-search">Search term:</label>
                     <input type="search" id="site-search" name="q" placeholder="Search...">
 
-                    {# Gefundene Angebote (vorerst Platzhalter, später aus der Datenbank) #}
+                    {# Gefundene Angebote aus der Datenbank #}
                     <div class="Suchergebnisse">
                         <h3>Search Results:</h3>
                         <ul>
-                            {# Beispiel-Tutor 1 mit aufklappbarem Kontakt #}
+                            {% for angebot, tutor in angebote %}
                             <li>
-                                <h4>Tutor 1</h4>
+                                <h4>{{ angebot.titel }}</h4>
+                                <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
 
+                                {# TODO: Kein Kontakt beim eigenen Angebot.
+                                   Einkommentieren, wenn das Login den angemeldeten Benutzer fertig ist.
+                                   Warten auf Login-Implementierung von Amine
+                                {% if aktueller_benutzer and aktueller_benutzer.id == tutor.id %}
+                                    <p>This is your offer.</p>
+                                {% else %}
+                                #}
                                 <details>
                                     <summary>Contact</summary>
-                                    <p>Email: tutor1@example.com</p>
-                                    <a href="mailto:tutor1@example.com">Send Email</a>
+                                    <p>Email: {{ tutor.email }}</p>
+                                    <a href="mailto:{{ tutor.email }}">Send Email</a>
                                 </details>
+                                {# {% endif %} #}
                             </li>
-
-                            {# Beispiel-Tutor 2 #}
-                            <li>
-                                <h4>Tutor 2</h4>
-
-                                <details>
-                                    <summary>Contact</summary>
-                                    <p>Email: tutor2@example.com</p>
-                                    <a href="mailto:tutor2@example.com">Send Email</a>
-                                </details>
-                            </li>
-
-                            {# Beispiel-Tutor 3 #}
-                            <li>
-                                <h4>Tutor 3</h4>
-
-                                <details>
-                                    <summary>Contact</summary>
-                                    <p>Email: tutor3@example.com</p>
-                                    <a href="mailto:tutor3@example.com">Send Email</a>
-                                </details>
-                            </li>
+                            {% else %}
+                            <li>No tutoring offers found.</li>
+                            {% endfor %}
                         </ul>
                     </div>
                 </div>
