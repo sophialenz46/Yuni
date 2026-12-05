@@ -29,7 +29,7 @@ This page lists the product rules that apply across all features of Yuni. All fe
 ## Search and Contact
 
 - Tutoring offers can be filtered by degree program and module (still open, see [DD-03](design-decisions/dd-03.md)).
-- Students contact tutors outside of Yuni by email (still open, see [DD-02](design-decisions/dd-02.md)).
+- Students contact tutors outside of Yuni by email (decided, see [DD-02](design-decisions/dd-02.md)).
 
 ## Duplicates
 
