@@ -71,6 +71,7 @@ I owned Portfolio A in our 4-person team.
 | Control project scope | Prioritize the main user journeys (searching for and offering tutoring). Postpone additional features, such as English-language support and tutoring requests, until the core functionality works. | Scope decision on tutoring requests started in [DD-04](../design-decisions/dd-04.md): [b70e704](https://github.com/sophialenz46/Yuni/commit/b70e704), [4f21b59](https://github.com/sophialenz46/Yuni/commit/4f21b59); decision section *in progress* |
 | | | *02.11.:* Target group limited to students of HWR Berlin to keep the project scope manageable (following the lecturer's oral feedback). |
 | | | *23.11.:* Translation feature (German/English) (*Decision - in progress*), following the lecturer's feedback on the expected workload; see [DD-07](../design-decisions/dd-07.md). |
+| | | *05.12.:* Choosing email only as a Contakt Option for students. Limiting Studentconakt to Email and outside of Yuni to keep the project scope manageable. see [DD-02](../design-decisions/dd-02.md). |
 | Maintain feedback response | Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions. | |
 | | | *02.11. – Verbal feedback:* Verify that users register with a university email address. → **Accepted.** Implementation *in progress*. |
 | | | *02.11. – Verbal feedback:* Define a sorting criterion for tutoring offers (e.g. ascending order by rating or price). → *In progress*. |
