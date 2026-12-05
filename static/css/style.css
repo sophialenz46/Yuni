@@ -69,13 +69,13 @@ a {
 
 /*Seitenkopf*/
 header h2 {
-    font-size: 3rem;
-    font-weight: bold;
+    font-size: 2.6rem;
+    font-weight: 800;
     margin: 0.8rem 0rem;    
 }
 
 header p {
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     margin: 0.8rem 0rem;  
 }
 
