@@ -67,6 +67,17 @@ a {
 
 }
 
+/*Seitenkopf*/
+header h2 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+header p {
+    font-size: 1.5rem;
+    
+}
+
 /*Footer*/
 footer {
     margin-top: 3rem;
