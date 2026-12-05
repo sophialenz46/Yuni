@@ -1,11 +1,3 @@
-
-/*Seitenüberschrift */
-header h2 {
-    text-align: center;
-    font-size: 2rem;
-    color: var(--color-text);
-}
-
 /*Petrolfarbene Kästen (Name ändern, Passwort ändern)*/
 .einstellungen-box {
     width: 35rem;
