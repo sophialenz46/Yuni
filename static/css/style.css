@@ -43,6 +43,25 @@ nav a {
     white-space: nowrap;
 }
 
+nav h1 a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0rem;
+    color: var(--color-text);
+}
+
+nav h1 a:hover {
+    border-bottom: none;
+}
+
+nav h1 img {
+    height: 2rem;
+    padding: 0.5rem;
+    background-color: var(--color-accent1-light);
+    border-radius: 1.5rem;
+}
+
 nav a:hover {
     border-bottom: 1.2px solid var(--color-text-secondary);
 }
