@@ -13,12 +13,32 @@ bp = Blueprint('nachhilfe', __name__)
 
 # - Routen für die Nachhilfe-Seiten ----------------------------------
 @bp.route('/nachhilfe/anbieten', methods=['GET', 'POST'])
-def nachhilfe_anbieten():
-    form = AngebotForm()
-    if form.validate_on_submit():
-        # TODO: Angebot in die Datenbank speichern
-        pass
+def nachhilfe_anbieten(): 
+    form = AngebotForm() # neues Formularobjekt erstellen
+    if request.method == 'GET':
+        return render_template('nachhilfe_anbieten.html', form=form)
+        # Formularobjekt an die HTML-Datei übergeben, damit die Felder angezeigt werden
+    else:  # request.method == 'POST'
+        # Formular wurde abgeschickt -> übermittelten Daten überprüfen
+        if form.validate():
+            angebot = Angebot( # neues Datenbankobjekt erstellen
+                benutzer_id=1,  
+                # TODO: eingeloggten Benutzer nehmen (erst wenn Login fertig ist)
+                titel=form.titel.data,
+                beschreibung=form.beschreibung.data,
+                lernformat=form.lernformat.data,
+                preis=float(form.preis.data), 
+                aktiv=True,
+            )
+            db.session.add(angebot)
+            db.session.commit()
+            flash('Dein Nachhilfeangebot wurde erstellt.', 'success')
+            return redirect(url_for('nachhilfe.nachhilfe_suchen')) # Erfolg → Weiterleitung auf Suchseite
+        else:
+            # Seite neu anzeigen statt umleiten → Eingaben bleiben erhalten
+            flash('Angebot nicht erstellt: Bitte prüfe deine Eingaben.', 'warning')
     return render_template('nachhilfe_anbieten.html', form=form)
+
 
 @bp.route('/nachhilfe/suchen')
 def nachhilfe_suchen():
@@ -34,7 +54,6 @@ def nachhilfe_suchen():
 # ----- NACHHILFE ANBIETEN -----------------------------------------
 # TODO: 
 # - Route /nachhilfe/anbieten auf methods=['GET', 'POST'] erweitern
-# - Prüfen: Titel, Beschreibung, Lernformat, Preis ausgefüllt; Preis ist Zahl (Komma erlauben)
 # - Fehlermeldung anzeigen, Eingaben bleiben erhalten (auf fehlerhafte Eingaben vorbereiten)
 # - Speichern mit aktiv = True → Erfolgsmeldung
 
@@ -42,7 +61,7 @@ def nachhilfe_suchen():
 class AngebotForm(FlaskForm):
     titel = StringField(validators=[InputRequired(), Length(max=200)])
     beschreibung = TextAreaField(validators=[InputRequired(), Length(max=500)])
-    lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Both')], validators=[InputRequired()])
+    lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Beide')], validators=[InputRequired()])
     preis = DecimalField(places=2, validators=[InputRequired(), NumberRange(min=5, max=50)])
     # TODO nach DD-03: modul_id = SelectField(coerce=int, choices=[], validate_choice=False)
     submit = SubmitField('Angebot erstellen')
