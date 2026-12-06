@@ -1,5 +1,7 @@
 # Amine
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from werkzeug.security import check_password_hash
+from db import db, Benutzer
 
 # Blueprint für konto erstellen
 bp = Blueprint('konto', __name__)
@@ -28,6 +30,26 @@ def registrieren():
     return render_template('registrieren.html')
 
 
-@bp.route('/anmelden')
+@bp.route('/anmelden', methods=['GET', 'POST'])
 def anmelden():
-    return render_template('anmelden.html')
+    if request.method == 'GET':
+        return render_template('anmelden.html')
+    else:
+        #Eingabe aus dem Formular abrufen
+        email = request.form.get('email')
+        passwort = request.form.get('passwort')
+
+        #Benutzer mit dieser E-mail-Adresse suchen
+        benutzer = db.session.execute(db.select(Benutzer).filter_by(email=email)).scalar()
+
+
+        #Gibt es den Benutzer und stimmt das Passwort?
+        if benutzer is None or not check_password_hash(benutzer.passwort_hash, passwort):
+            flash('E-mail oder Passwort ist falsch.', 'error')
+            return redirect(url_for('konto.anmelden'))
+
+            
+        #Anmeldung merken
+        session['benutzer_id'] = benutzer.id
+        return redirect(url_for('konto.willkommen'))
+
