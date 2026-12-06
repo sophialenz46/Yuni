@@ -58,7 +58,8 @@ class Benutzer(db.Model):
     passwort_hash = db.Column(db.String(200), nullable=False) 
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
-    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)   
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now) 
+      
 
 
 #Tabelle Angebot   
@@ -93,25 +94,25 @@ class Guide(db.Model):
     beschreibung = db.Column(db.String, nullable=False)
     text = db.Column(db.String, nullable=False)
     pdf_datei = db.Column(db.String, nullable=False)
-    GuideAbschnitt = db.relationship(GuideAbschnitt, backref='guide')  
+    abschnitte = db.relationship(GuideAbschnitt, backref='guide')  
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
-Benutzer_gruppenLink = db.Table(
+benutzer_gruppenLink = db.Table(
     'benutzer_gruppen_link',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
 )
 
 #Tabelle Favoriten - Benutzer und Nachhilfeangebote 
-Benutzer_angebot = db.Table(
+benutzer_angebot = db.Table(
     'benutzer_angebot',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('angebot_id', db.Integer, db.ForeignKey('angebot.id'), primary_key=True)
 )
 
 #Tabelle Favoriten - Benutzer und Beiträge
-Benutzer_beitrag = db.Table(
+benutzer_beitrag = db.Table(
     'benutzer_beitrag',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('beitrag_id', db.Integer, db.ForeignKey('beitrag.id'), primary_key=True)
