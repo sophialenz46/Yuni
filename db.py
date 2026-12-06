@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
 from datetime import datetime
 from flask.cli import with_appcontext
+from werkzeug.security import generate_password_hash
 
 
 db = SQLAlchemy()
@@ -59,6 +60,7 @@ class Benutzer(db.Model):
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now) 
+    studiengang = db.relationship('Studiengang')
       
 
 
@@ -124,3 +126,57 @@ def init():
     db.drop_all()
     db.create_all()
     click.echo('Database has been initialized.')
+
+
+# Data Integration – Regeln für Beispieldaten
+#
+# 1. Jedes Teammitglied ergänzt die Beispieldaten für sein Feature.
+# 2. Beim Löschen zuerst abhängige Tabellen und Verbindungstabellen löschen.
+# 3. Foreign-Key-Abhängigkeiten beim Einfügen berücksichtigen.
+# 4. Gemeinsame Demo-Benutzer, Studiengänge und Module verwenden.
+# 5. Foreign-Key-IDs nicht fest eintragen, sondern dynamisch referenzieren.
+# 6. Pflichtfelder (nullable=False) und Constraints (unique=True) beachten.
+# 7. Beispieldaten mit db.session.add_all() hinzufügen.
+# 8. Alle Änderungen am Ende mit db.session.commit() speichern.
+# 9. Änderungen am Datenmodell vorher gemeinsam absprechen.
+# 10. insert_sample() nur für lokale Testdaten verwenden, da bestehende Daten gelöscht werden.
+
+
+
+#Beispieldaten für die Tabellen
+def insert_sample():
+
+
+    #Amine - Benutzer, Module, Studiengänge löschen
+    db.session.execute(db.delete(Benutzer))
+    db.session.execute(db.delete(Modul))
+    db.session.execute(db.delete(Studiengang))
+
+
+    #Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
+    studiengang1 = Studiengang(name='Wirtschaftsinformatik')
+    studiengang2 = Studiengang(name='Betriebswirtschaftslehre')
+    studiengang3 = Studiengang(name='Wirtschaftsrecht')
+
+
+    modul1 = Modul(name='Datenbanken')
+    modul2 = Modul(name='Programmierung')
+    modul3 = Modul(name='Statistik')
+    modul4 = Modul(name='Rechnungswesen')
+
+
+    #Demo-Benutzer zum Testen (Login: demo@stud.hwr-berlin.de / demo1234)
+    benutzer1 = Benutzer(
+        benutzername='demo',
+        vorname='Max',
+        nachname='Mustermann',
+        email='demo@stud.hwr-berlin.de',
+        passwort_hash=generate_password_hash('demo1234'),
+        studiengang=studiengang1
+    )
+
+    db.session.add_all([studiengang1, studiengang2, studiengang3,
+                        modul1, modul2, modul3, modul4,
+                        benutzer1])
+    db.session.commit()
+

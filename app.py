@@ -1,5 +1,5 @@
 from flask import Flask
-from db import db, init
+from db import db, init, insert_sample
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret_key_just_for_dev_environment'
@@ -18,3 +18,10 @@ app.register_blueprint(konto.bp)
 app.register_blueprint(nachhilfe.bp)
 app.register_blueprint(community.bp)
 app.register_blueprint(guides.bp)
+
+
+#Aufruf: /insert/sample
+@app.route('/insert/sample')
+def run_insert_sample():
+    insert_sample()
+    return 'Database flushed and populated with some sample data.'
