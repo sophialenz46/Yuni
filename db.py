@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
 from datetime import datetime
 from flask.cli import with_appcontext
+from werkzeug.security import generate_password_hash
 
 
 db = SQLAlchemy()
@@ -59,6 +60,7 @@ class Benutzer(db.Model):
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now) 
+    studiengang = db.relationship('Studiengang')
       
 
 
@@ -124,3 +126,42 @@ def init():
     db.drop_all()
     db.create_all()
     click.echo('Database has been initialized.')
+
+
+#Beispieldaten für die Tabellen
+def insert_sample():
+
+
+    #Amine - Benutzer, Module, Studiengänge löschen
+    db.session.execute(db.delete(Benutzer))
+    db.session.execute(db.delete(Modul))
+    db.session.execute(db.delete(Studiengang))
+
+
+    #Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
+    studiengang1 = Studiengang(name='Wirtschaftsinformatik')
+    studiengang2 = Studiengang(name='Betriebswirtschaftslehre')
+    studiengang3 = Studiengang(name='Wirtschaftsrecht')
+
+
+    modul1 = Modul(name='Datenbanken')
+    modul2 = Modul(name='Programmierung')
+    modul3 = Modul(name='Statistik')
+    modul4 = Modul(name='Rechnungswesen')
+
+
+    #Demo-Benutzer zum Testen (Login: demo@stud.hwr-berlin.de / demo1234)
+    benutzer1 = Benutzer(
+        benutzername='demo',
+        vorname='Max',
+        nachname='Mustermann',
+        email='demo@stud.hwr-berlin.de',
+        passwort_hash=generate_password_hash('demo1234'),
+        studiengang=studiengang1
+    )
+
+    db.session.add_all([studiengang1, studiengang2, studiengang3,
+                        modul1, modul2, modul3, modul4,
+                        benutzer1])
+    db.session.commit()
+
