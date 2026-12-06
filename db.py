@@ -128,6 +128,21 @@ def init():
     click.echo('Database has been initialized.')
 
 
+# Data Integration – Regeln für Beispieldaten
+#
+# 1. Jedes Teammitglied ergänzt die Beispieldaten für sein Feature.
+# 2. Beim Löschen zuerst abhängige Tabellen und Verbindungstabellen löschen.
+# 3. Foreign-Key-Abhängigkeiten beim Einfügen berücksichtigen.
+# 4. Gemeinsame Demo-Benutzer, Studiengänge und Module verwenden.
+# 5. Foreign-Key-IDs nicht fest eintragen, sondern dynamisch referenzieren.
+# 6. Pflichtfelder (nullable=False) und Constraints (unique=True) beachten.
+# 7. Beispieldaten mit db.session.add_all() hinzufügen.
+# 8. Alle Änderungen am Ende mit db.session.commit() speichern.
+# 9. Änderungen am Datenmodell vorher gemeinsam absprechen.
+# 10. insert_sample() nur für lokale Testdaten verwenden, da bestehende Daten gelöscht werden.
+
+
+
 #Beispieldaten für die Tabellen
 def insert_sample():
 
