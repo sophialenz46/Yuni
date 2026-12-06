@@ -171,7 +171,7 @@ def insert_sample():
     modul4 = Modul(name='Rechnungswesen')
 
 
-    #Demo-Benutzer zum Testen (Login: demo@stud.hwr-berlin.de / demo1234)
+    #Demo-Benutzer zum Testen (E-Mail: demo@stud.hwr-berlin.de | Passwort:demo1234)
     benutzer1 = Benutzer(
         benutzername='demo',
         vorname='Max',
