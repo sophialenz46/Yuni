@@ -26,6 +26,11 @@
 </nav>
 <section class="content">
     <header>{% block HEADER %}{% endblock %}</header>
+    {# Mitteilung für Nutzer bezüglich Nachhilfeangebot-Erstellung (Erfolg oder Fehler) 
+    → wird in base.html angezeigt, damit es auf allen Seiten sichtbar ist #}
+    {% for kategorie, nachricht in get_flashed_messages(with_categories=true) %}
+    <p class="meldung {{ kategorie }}">{{ nachricht }}</p>
+{% endfor %}
     {% block CONTENT %}{% endblock %}
 </section>
 <footer>
