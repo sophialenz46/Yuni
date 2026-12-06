@@ -15,6 +15,7 @@ class Beitrag(db.Model):
     text = db.Column(db.Text, nullable=False)
     erstellt_am = db.Column(db.DateTime, default=datetime.now, nullable=False)
     benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+    antworten = db.relationship('Antwort', back_populates='beitrag')
 
 #Tabelle Antwort  
 class Antwort(db.Model):
@@ -23,6 +24,7 @@ class Antwort(db.Model):
      erstellt_am = db.Column(db.DateTime, default=datetime.now, nullable=False)
      beitrag_id = db.Column(db.Integer, db.ForeignKey('beitrag.id'), nullable=False)
      benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+     beitrag = db.relationship('Beitrag', back_populates='antworten')
 
 #Tabelle GruppenLink
 class GruppenLink(db.Model):
@@ -41,6 +43,7 @@ class Kategorie(db.Model):
 class Studiengang(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String(200), nullable=False, unique=True)
+    benutzer = db.relationship('Benutzer', back_populates='studiengang')
 
 
 #Tabelle Modul
@@ -60,7 +63,8 @@ class Benutzer(db.Model):
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now) 
-    studiengang = db.relationship('Studiengang')
+    studiengang = db.relationship('Studiengang', back_populates='benutzer')
+    angebote = db.relationship('Angebot', back_populates='benutzer')
       
 
 
@@ -73,6 +77,7 @@ class Angebot(db.Model):
     lernformat = db.Column(db.String(10), nullable=False)
     preis = db.Column(db.Float, nullable=False)
     aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    benutzer = db.relationship('Benutzer', back_populates='angebote')
     
     # Nullable=True, da Angaben freiwillig:
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
@@ -87,6 +92,7 @@ class GuideAbschnitt(db.Model):
     guide_id = db.Column(db.Integer, db.ForeignKey('guide.id'), nullable=False)
     titel = db.Column(db.String, nullable=False)
     text = db.Column(db.String, nullable=False)
+    guide = db.relationship('Guide', back_populates='abschnitte')
     
 #Tabelle Guide
 class Guide(db.Model):
@@ -96,7 +102,7 @@ class Guide(db.Model):
     beschreibung = db.Column(db.String, nullable=False)
     text = db.Column(db.String, nullable=False)
     pdf_datei = db.Column(db.String, nullable=False)
-    abschnitte = db.relationship(GuideAbschnitt, backref='guide')  
+    abschnitte = db.relationship('GuideAbschnitt', back_populates='guide')
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
