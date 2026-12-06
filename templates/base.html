@@ -12,7 +12,11 @@
 
 <body>
 <nav>
-    <h1>Yuni</h1>
+    <h1> 
+    <a href="/">
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Yuni Logo"> Yuni   
+    </a>
+    </h1>
     <a href="{{ url_for('konto.startseite') }}">Startseite</a>
     <a href="{{ url_for('nachhilfe.nachhilfe_suchen') }}">Nachhilfe suchen</a>
     <a href="{{ url_for('nachhilfe.nachhilfe_anbieten') }}">Nachhilfe anbieten</a>
