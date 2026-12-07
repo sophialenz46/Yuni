@@ -49,17 +49,16 @@ def anmelden():
         email = request.form.get('email')
         passwort = request.form.get('passwort')
 
-        #Benutzer mit dieser E-mail-Adresse suchen
+        #Benutzer mit dieser E-Mail-Adresse suchen
         benutzer = db.session.execute(db.select(Benutzer).filter_by(email=email)).scalar()
 
 
         #Gibt es den Benutzer und stimmt das Passwort?
         if benutzer is None or not check_password_hash(benutzer.passwort_hash, passwort):
-            flash('E-mail oder Passwort ist falsch.', 'error')
+            flash('E-Mail oder Passwort ist falsch.', 'warning')
             return redirect(url_for('konto.anmelden'))
-
-            
-        #Anmeldung merken
-        session['benutzer_id'] = benutzer.id
-        return redirect(url_for('konto.willkommen'))
+        else:
+            #Anmeldung merken
+            session['benutzer_id'] = benutzer.id
+            return redirect(url_for('konto.willkommen'))
 
