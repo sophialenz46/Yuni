@@ -121,10 +121,18 @@ class GuideAbschnitt(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     guide_id = db.Column(db.Integer, db.ForeignKey('guide.id'), nullable=False)
     titel = db.Column(db.String, nullable=False)
-    text = db.Column(db.String, nullable=False)
     
     guide = db.relationship('Guide', back_populates='abschnitte')
-    
+    punkte = db.relationship('GuidePunkt', back_populates='abschnitt')
+
+#Tabelle GuidePunkt in den Guides für Stichpunkte
+class GuidePunkt(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    guide_abschnitt_id = db.Column(db.Integer, db.ForeignKey('guide_abschnitt.id'), nullable=False)
+    text = db.Column(db.String, nullable=False)
+
+    abschnitt = db.relationship('GuideAbschnitt', back_populates='punkte')
+
 #Tabelle Guide
 class Guide(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
