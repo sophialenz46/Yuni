@@ -23,7 +23,7 @@ def startseite():
 
 @bp.route('/willkommen')
 def willkommen():
-    return render_template('willkommensseite.html')
+    return render_template('willkommensseite.html', current_user=aktueller_benutzer())
 
 @bp.route('/profil')
 def profil():

@@ -9,7 +9,7 @@
 
 <!--Begrüßung-->
 {% block HEADER %}
-<h2>Willkommen, vorname</h2>
+<h2>Willkommen, {{ current_user.vorname }}</h2>
 <p>Was möchtest du heute machen?</p>
 <hr>
 {% endblock %}
