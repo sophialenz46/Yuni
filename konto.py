@@ -6,6 +6,16 @@ from db import db, Benutzer
 # Blueprint für konto erstellen
 bp = Blueprint('konto', __name__)
 
+
+#Den angemeldeten Benutzer holen (oder None, wenn niemand angemeldet ist)
+def aktueller_benutzer():
+    benutzer_id = session.get('benutzer_id')
+    if benutzer_id is None:
+        return None
+    else:
+        return db.session.get(Benutzer, benutzer_id)
+
+
 #Routen für die Konto-Seiten
 @bp.route('/')
 def startseite():
