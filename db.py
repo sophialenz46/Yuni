@@ -190,8 +190,8 @@ def init():
 
 
 #Beispieldaten für die Tabellen
-def insert_sample(db.session):
-    # Löschen aller vorhandenen Angebote
+def insert_sample():
+    # Test DD-02Löschen aller vorhandenen Angebote
     db.session.execute(db.delete(Angebot))
 
     #Amine - Benutzer, Module, Studiengänge löschen

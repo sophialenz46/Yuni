@@ -127,6 +127,10 @@
                                     <summary>Kontakt</summary>
                                     <p>E-Mail: {{ tutor.email }}</p>
                                     <a href="mailto:{{ tutor.email }}">E-Mail senden</a>
+                                    {# Test DD-02: Chat über MS Teams (Deep Link) #}
+                                    <a href="https://teams.microsoft.com/l/chat/0/0?users={{ tutor.email | urlencode }}"
+                                    target="_blank" rel="noopener">Chat in Teams starten</a>
+                                    {# Teams in einem neuen Tab öffnen, damit Yuni offen bleibt #}
                                 </details>
                                 {# {% endif %} #}
                             </li>
