@@ -19,6 +19,7 @@ class Beitrag(db.Model):
     kategorie = db.relationship('Kategorie', back_populates='beitraege')
     benutzer = db.relationship('Benutzer', back_populates='beitraege')
     antworten = db.relationship('Antwort', back_populates='beitrag')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_beitrag', back_populates='favoriten_beitraege')
 
 
 #Tabelle Antwort  
@@ -42,6 +43,7 @@ class GruppenLink(db.Model):
    
     kategorie = db.relationship('Kategorie', back_populates='gruppen_links')
     benutzer = db.relationship('Benutzer', back_populates='gruppen_links')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppen_link', back_populates='favoriten_gruppen_links')
 
 
 #Tabelle Kategorie
@@ -86,7 +88,10 @@ class Benutzer(db.Model):
     angebote = db.relationship('Angebot', back_populates='benutzer')
     beitraege = db.relationship('Beitrag', back_populates='benutzer') 
     antworten = db.relationship('Antwort', back_populates='benutzer')
-    gruppen_links = db.relationship('GruppenLink', back_populates='benutzer')
+    gruppen_links= db.relationship('GruppenLink', back_populates='benutzer')
+    favoriten_gruppen_links = db.relationship('GruppenLink', secondary='benutzer_gruppen_link', back_populates='favoriten_benutzer')
+    favoriten_angebote = db.relationship('Angebot', secondary='benutzer_angebot', back_populates='favoriten_benutzer')
+    favoriten_beitraege = db.relationship('Beitrag', secondary='benutzer_beitrag', back_populates='favoriten_benutzer')
 
 #Tabelle Angebot   
 class Angebot(db.Model):
@@ -108,6 +113,7 @@ class Angebot(db.Model):
     modul = db.relationship('Modul', back_populates='angebote')
     studiengang = db.relationship('Studiengang', back_populates='angebote')
     kategorie = db.relationship('Kategorie', back_populates='angebote')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
 
 
 #Tabelle GuideAbschnitt in den Guides
