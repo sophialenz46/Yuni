@@ -138,7 +138,7 @@ class Guide(db.Model):
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
-benutzer_gruppen_link = db.Table(
+benutzer_gruppenLink = db.Table(
     'benutzer_gruppen_link',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
     db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
