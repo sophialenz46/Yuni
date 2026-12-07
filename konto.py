@@ -2,6 +2,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from werkzeug.security import check_password_hash
 from db import db, Benutzer
+from functools import wraps
 
 # Blueprint für konto erstellen
 bp = Blueprint('konto', __name__)
@@ -16,21 +17,36 @@ def aktueller_benutzer():
         return db.session.get(Benutzer, benutzer_id)
 
 
+#Prüft, ob jemand angemeldet ist. Wenn nicht: weiter zur Anmeldeseite
+def login_required(view):
+    @wraps(view)
+    def geschuetzte_view(*args, **kwargs):
+        if aktueller_benutzer() is None:
+            flash('Bitte melde dich an, um diese Seite zu sehen.', 'warning')
+            return redirect(url_for('konto.anmelden'))
+        else:
+            return view(*args, **kwargs)
+    return geschuetzte_view
+
+
 #Routen für die Konto-Seiten
 @bp.route('/')
 def startseite():
     return render_template('startseite.html')
 
 @bp.route('/willkommen')
+@login_required
 def willkommen():
     return render_template('willkommensseite.html', current_user=aktueller_benutzer())
 
 @bp.route('/profil')
+@login_required
 def profil():
     return render_template('profil.html')
 
 
 @bp.route('/einstellungen')
+@login_required
 def einstellungen():
     return render_template('einstellungen.html')
 
