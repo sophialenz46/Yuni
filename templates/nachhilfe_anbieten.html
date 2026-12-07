@@ -26,21 +26,18 @@
                Die eingegebenen Daten werden per POST an
                die Route /nachhilfe/anbieten übermittelt. #}
             <form action="/nachhilfe/anbieten" method="POST" class="grid">
+            {{ form.csrf_token }}
 
-                {# Hochschule:
-                   Zeigt die Hochschule HWR Berlin an.
-                   Das Eingabefeld ist schreibgeschützt. #}
+                {# Hochschule: HWR Berlin #}
                 <div class="hochschule">
                     <label for="hochschule">Hochschule:</label>
                     <input type="text" id="hochschule" value="HWR Berlin" readonly>
                 </div>
 
-                {# Angebotstitel:
-                   Ermöglicht die Eingabe eines Titels
-                   für das Nachhilfeangebot. #}
+                {# Angebotstitel #}
                 <div class="titel">
                     <label for="titel">Titel des Angebots:</label>
-                    <input type="text" id="titel" name="titel" placeholder="z. B. Nachhilfe in Programmieren" required>
+                    <input type="text" id="titel" name="titel" value="{{ form.titel.data or '' }}" placeholder="z. B. Nachhilfe in Programmieren" required>
                 </div>
 
             
@@ -66,38 +63,35 @@
                    Auswahl des Moduls (Optionen fehlen noch - Stammdaten). #}
                 <div class="modul">
                     <label for="modul">Modul:</label>
-                    <select id="modul" name="modul" required> ... </select>
-                </div>
-
-                {# Lernformat:
-                   Auswahl des Formats (Optionen fehlen noch). #}
-                <div class="lernformat">
-                    <label for="lernformat">Lernformat:</label>
-                    <select id="lernformat" name="lernformat" required> 
-                        <option>Alle Formate</option>
-                        <option>Online</option>
-                        <option>In Präsenz</option>
+                    <select id="modul" name="modul" disabled>
+                        <option>folgt nach DD-03</option> 
                     </select>
                 </div>
 
-                {# Preis:
-                   Ermöglicht die Eingabe des Preises pro Stunde.
-                   Der Mindestwert beträgt 5. #}
+                {# Lernformat #}
+                <div class="lernformat">
+                    <label for="lernformat">Lernformat:</label>
+                    <select id="lernformat" name="lernformat" required> 
+                        <option value="online">Online</option>
+                        <option value="praesenz">In Präsenz</option>
+                        <option value="both">Beide</option>
+                    </select>
+                </div>
+
+                {# Preis #}
                 <div class="preis">
                     <label for="preis">Preis pro Stunde (€):</label>
-                    <input type="number" id="preis" name="preis" min="5" step="0.01" placeholder="z. B. 15" required>
+                    <input type="number" id="preis" name="preis" value="{{ form.preis.data or '' }}" min="5" max="50" step="0.01" placeholder="z. B. 15" required>
                 </div>
 
-                {# Beschreibung:
-                   Bietet Platz für zusätzliche Informationen
-                   zum angebotenen Nachhilfeunterricht. #}
+                {# Beschreibung #}
                 <div class="beschreibung">
                     <label for="beschreibung">Beschreibung:</label>
-                    <textarea id="beschreibung" name="beschreibung" rows="5" required></textarea>
+                    <textarea id="beschreibung" name="beschreibung" rows="5" required>{{ form.beschreibung.data or '' }}</textarea>
                 </div>
 
-                {# Absenden:
-                   Schickt das Formular ab (Speichern folgt später). #}
+                {# Absenden: Schickt das Formular ab;
+                Speichert über die POST-Route in nachhilfe.py. #}
                 <div class="button-container">
                     <button type="submit">Angebot erstellen</button>
                 </div>

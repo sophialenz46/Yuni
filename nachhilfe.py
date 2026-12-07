@@ -52,10 +52,7 @@ def nachhilfe_suchen():
 
 
 # ----- NACHHILFE ANBIETEN -----------------------------------------
-# TODO: 
-# - Route /nachhilfe/anbieten auf methods=['GET', 'POST'] erweitern
-# - Fehlermeldung anzeigen, Eingaben bleiben erhalten (auf fehlerhafte Eingaben vorbereiten)
-# - Speichern mit aktiv = True → Erfolgsmeldung
+# TODO: Testen; DD.03; Studiengang ausblenden
 
 # Formular zum Anbieten
 class AngebotForm(FlaskForm):
