@@ -190,8 +190,9 @@ def init():
 
 
 #Beispieldaten für die Tabellen
-def insert_sample():
-
+def insert_sample(db.session):
+    # Löschen aller vorhandenen Angebote
+    db.session.execute(db.delete(Angebot))
 
     #Amine - Benutzer, Module, Studiengänge löschen
     db.session.execute(db.delete(Benutzer))
@@ -221,8 +222,26 @@ def insert_sample():
         studiengang=studiengang1
     )
 
+    # Test DD-02 Teams: Tutor und Angebot zum Testen des Teams-Links
+    tutor1 = Benutzer(
+        benutzername='tutor',
+        vorname='Maxine',
+        nachname='Musterline',
+        email='tutor@stud.hwr-berlin.de',
+        passwort_hash=generate_password_hash('tutor1234'),
+        studiengang=studiengang1
+    )
+    angebot1 = Angebot(
+        titel='Nachhilfe in Full-Stack Webentwicklung',
+        beschreibung='Hilfe bei der Entwicklung von Webanwendungen.',
+        lernformat='online',
+        preis=35,
+        benutzer=tutor1,
+        modul=modul1
+    )
+
     db.session.add_all([studiengang1, studiengang2, studiengang3,
                         modul1, modul2, modul3, modul4,
-                        benutzer1])
+                        benutzer1, tutor1, angebot1])
     db.session.commit()
 
