@@ -15,6 +15,12 @@ class Beitrag(db.Model):
     text = db.Column(db.Text, nullable=False)
     erstellt_am = db.Column(db.DateTime, default=datetime.now, nullable=False)
     benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+   
+    kategorie = db.relationship('Kategorie', back_populates='beitraege')
+    benutzer = db.relationship('Benutzer', back_populates='beitraege')
+    antworten = db.relationship('Antwort', back_populates='beitrag')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_beitrag', back_populates='favoriten_beitraege')
+
 
 #Tabelle Antwort  
 class Antwort(db.Model):
@@ -23,6 +29,10 @@ class Antwort(db.Model):
      erstellt_am = db.Column(db.DateTime, default=datetime.now, nullable=False)
      beitrag_id = db.Column(db.Integer, db.ForeignKey('beitrag.id'), nullable=False)
      benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+    
+     beitrag = db.relationship('Beitrag', back_populates='antworten')
+     benutzer = db.relationship('Benutzer', back_populates='antworten')
+
 
 #Tabelle GruppenLink
 class GruppenLink(db.Model):
@@ -30,24 +40,37 @@ class GruppenLink(db.Model):
     link = db.Column(db.String(200), nullable=False, unique=True)
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=False)
     benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+   
+    kategorie = db.relationship('Kategorie', back_populates='gruppen_links')
+    benutzer = db.relationship('Benutzer', back_populates='gruppen_links')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppen_link', back_populates='favoriten_gruppen_links')
+
 
 #Tabelle Kategorie
 class Kategorie(db.Model):
  id = db.Column(db.Integer, primary_key=True)
  name = db.Column(db.String(200), nullable=False, unique=True)
+ 
+ beitraege = db.relationship('Beitrag', back_populates='kategorie')
+ gruppen_links = db.relationship('GruppenLink', back_populates='kategorie')
+ angebote = db.relationship('Angebot', back_populates='kategorie')
 
 
 #Tabelle Studiengang
 class Studiengang(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String(200), nullable=False, unique=True)
+    
+    benutzer = db.relationship('Benutzer', back_populates='studiengang')
+    angebote = db.relationship('Angebot', back_populates='studiengang')
 
 
 #Tabelle Modul
 class Modul(db.Model): 
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String(200), nullable=False)
-
+    
+    angebote = db.relationship('Angebot', back_populates='modul')
 
 #Tabelle Benutzer    
 class Benutzer(db.Model):
@@ -60,9 +83,15 @@ class Benutzer(db.Model):
     hochschule = db.Column(db.String(200), nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False) 
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now) 
-    studiengang = db.relationship('Studiengang')
-      
-
+    
+    studiengang = db.relationship('Studiengang', back_populates='benutzer')
+    angebote = db.relationship('Angebot', back_populates='benutzer')
+    beitraege = db.relationship('Beitrag', back_populates='benutzer') 
+    antworten = db.relationship('Antwort', back_populates='benutzer')
+    gruppen_links= db.relationship('GruppenLink', back_populates='benutzer')
+    favoriten_gruppen_links = db.relationship('GruppenLink', secondary='benutzer_gruppen_link', back_populates='favoriten_benutzer')
+    favoriten_angebote = db.relationship('Angebot', secondary='benutzer_angebot', back_populates='favoriten_benutzer')
+    favoriten_beitraege = db.relationship('Beitrag', secondary='benutzer_beitrag', back_populates='favoriten_benutzer')
 
 #Tabelle Angebot   
 class Angebot(db.Model):
@@ -78,16 +107,32 @@ class Angebot(db.Model):
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)  
 
-    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)            
+    benutzer = db.relationship('Benutzer', back_populates='angebote')
+    modul = db.relationship('Modul', back_populates='angebote')
+    studiengang = db.relationship('Studiengang', back_populates='angebote')
+    kategorie = db.relationship('Kategorie', back_populates='angebote')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
+
 
 #Tabelle GuideAbschnitt in den Guides
 class GuideAbschnitt(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
     guide_id = db.Column(db.Integer, db.ForeignKey('guide.id'), nullable=False)
     titel = db.Column(db.String, nullable=False)
-    text = db.Column(db.String, nullable=False)
     
+    guide = db.relationship('Guide', back_populates='abschnitte')
+    punkte = db.relationship('GuidePunkt', back_populates='abschnitt')
+
+#Tabelle GuidePunkt in den Guides für Stichpunkte
+class GuidePunkt(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    guide_abschnitt_id = db.Column(db.Integer, db.ForeignKey('guide_abschnitt.id'), nullable=False)
+    text = db.Column(db.String, nullable=False)
+
+    abschnitt = db.relationship('GuideAbschnitt', back_populates='punkte')
+
 #Tabelle Guide
 class Guide(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
@@ -96,7 +141,8 @@ class Guide(db.Model):
     beschreibung = db.Column(db.String, nullable=False)
     text = db.Column(db.String, nullable=False)
     pdf_datei = db.Column(db.String, nullable=False)
-    abschnitte = db.relationship(GuideAbschnitt, backref='guide')  
+    
+    abschnitte = db.relationship('GuideAbschnitt', back_populates='guide')
 
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
@@ -165,7 +211,7 @@ def insert_sample():
     modul4 = Modul(name='Rechnungswesen')
 
 
-    #Demo-Benutzer zum Testen (Login: demo@stud.hwr-berlin.de / demo1234)
+    #Demo-Benutzer zum Testen (E-Mail: demo@stud.hwr-berlin.de | Passwort:demo1234)
     benutzer1 = Benutzer(
         benutzername='demo',
         vorname='Max',
