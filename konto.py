@@ -58,7 +58,15 @@ def anmelden():
             flash('E-Mail oder Passwort ist falsch.', 'warning')
             return redirect(url_for('konto.anmelden'))
         else:
-            #Anmeldung merken
+            #Anmelden: Benutzer-ID in der Session speichern
             session['benutzer_id'] = benutzer.id
             return redirect(url_for('konto.willkommen'))
+
+
+@bp.route('/abmelden')
+def abmelden():
+    #Abmelden: gespeicherte Benutzer-ID aus der Session löschen
+    session.pop('benutzer_id', None)
+    flash('Du wurdest abgemeldet.', 'success')
+    return redirect(url_for('konto.startseite'))
 
