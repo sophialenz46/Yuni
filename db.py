@@ -407,34 +407,92 @@ def insert_sample():
     abschnitt4.punkte.append(punkt19)
 
     #Module & Prüfungen-Guide Abschnitt 1
-    abschnitt1.punkte.append(punkt20)
-    abschnitt1.punkte.append(punkt21)
-    abschnitt1.punkte.append(punkt22)
-    abschnitt1.punkte.append(punkt23)
+    abschnitt5.punkte.append(punkt20)
+    abschnitt5.punkte.append(punkt21)
+    abschnitt5.punkte.append(punkt22)
+    abschnitt5.punkte.append(punkt23)
 
     #Module & Prüfungen-Guide Abschnitt 2
-    abschnitt2.punkte.append(punkt24)
-    abschnitt2.punkte.append(punkt25)
-    abschnitt2.punkte.append(punkt26)
-    abschnitt2.punkte.append(punkt27)
-    abschnitt2.punkte.append(punkt28)
+    abschnitt6.punkte.append(punkt24)
+    abschnitt6.punkte.append(punkt25)
+    abschnitt6.punkte.append(punkt26)
+    abschnitt6.punkte.append(punkt27)
+    abschnitt6.punkte.append(punkt28)
 
     #Module & Prüfungen-Guide Abschnitt 3
-    abschnitt3.punkte.append(punkt29)
-    abschnitt3.punkte.append(punkt30)
-    abschnitt3.punkte.append(punkt31)
-    abschnitt3.punkte.append(punkt32)
-    abschnitt3.punkte.append(punkt33)
-    abschnitt3.punkte.append(punkt34)
-    abschnitt3.punkte.append(punkt35)
+    abschnitt7.punkte.append(punkt29)
+    abschnitt7.punkte.append(punkt30)
+    abschnitt7.punkte.append(punkt31)
+    abschnitt7.punkte.append(punkt32)
+    abschnitt7.punkte.append(punkt33)
+    abschnitt7.punkte.append(punkt34)
+    abschnitt7.punkte.append(punkt35)
 
     #Module & Prüfungen-Guide Abschnitt 4
-    abschnitt4.punkte.append(punkt36)
-    abschnitt4.punkte.append(punkt37)
-    abschnitt4.punkte.append(punkt38)
-    abschnitt4.punkte.append(punkt39)
-    abschnitt4.punkte.append(punkt40)
+    abschnitt8.punkte.append(punkt36)
+    abschnitt8.punkte.append(punkt37)
+    abschnitt8.punkte.append(punkt38)
+    abschnitt8.punkte.append(punkt39)
+    abschnitt8.punkte.append(punkt40)
 
+    #Praktikum-Guide Abschnitt 1
+    abschnitt9.punkte.append(punkt41)
+    abschnitt9.punkte.append(punkt42)
+    abschnitt9.punkte.append(punkt43)
+    abschnitt9.punkte.append(punkt44)
+
+    #Praktikum-Guide Abschnitt 2
+    abschnitt10.punkte.append(punkt45)
+    abschnitt10.punkte.append(punkt46)
+    abschnitt10.punkte.append(punkt47)
+    abschnitt10.punkte.append(punkt48)
+
+    #Praktikum-Guide Abschnitt 3
+    abschnitt11.punkte.append(punkt49)
+    abschnitt11.punkte.append(punkt50)
+    abschnitt11.punkte.append(punkt51)
+    abschnitt11.punkte.append(punkt52)
+
+    #Praktikum-Guide Abschnitt 4
+    abschnitt12.punkte.append(punkt53)
+    abschnitt12.punkte.append(punkt54)
+    abschnitt12.punkte.append(punkt55)
+    abschnitt12.punkte.append(punkt56)
+    abschnitt12.punkte.append(punkt57)
+    abschnitt12.punkte.append(punkt58)
+    abschnitt12.punkte.append(punkt59)
+    abschnitt12.punkte.append(punkt60)
+    abschnitt12.punkte.append(punkt61)
+
+    #Bachelor- & Masterarbeit-Guide Abschnitt 1
+    abschnitt13.punkte.append(punkt62)
+    abschnitt13.punkte.append(punkt63)
+    abschnitt13.punkte.append(punkt64)
+    abschnitt13.punkte.append(punkt65)
+    abschnitt13.punkte.append(punkt66)
+
+    #Bachelor- & Masterarbeit-Guide Abschnitt 2
+    abschnitt14.punkte.append(punkt67)
+    abschnitt14.punkte.append(punkt68)
+    abschnitt14.punkte.append(punkt69)
+    abschnitt14.punkte.append(punkt70)
+    abschnitt14.punkte.append(punkt71)
+    
+    #Bachelor- & Masterarbeit-Guide Abschnitt 3
+    abschnitt15.punkte.append(punkt72)
+    abschnitt15.punkte.append(punkt73)
+    abschnitt15.punkte.append(punkt74)
+    abschnitt15.punkte.append(punkt75)
+    abschnitt15.punkte.append(punkt76)
+    abschnitt15.punkte.append(punkt77)
+
+    #Bachelor- & Masterarbeit-Guide Abschnitt 4
+    abschnitt16.punkte.append(punkt78)
+    abschnitt16.punkte.append(punkt79)
+    abschnitt16.punkte.append(punkt80)
+    abschnitt16.punkte.append(punkt81)
+    abschnitt16.punkte.append(punkt82)
+    abschnitt16.punkte.append(punkt83)
 
     db.session.add_all([studiengang1, studiengang2, studiengang3,
                         modul1, modul2, modul3, modul4,
