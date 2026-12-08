@@ -63,7 +63,7 @@ def registrieren():
         vorname = request.form.get('vorname')
         nachname = request.form.get('nachname')
         benutzername = request.form.get('benutzername')
-        email = request.form.get('email')
+        email = request.form.get('email').lower()
         studiengang_id = request.form.get('studiengang')
         passwort = request.form.get('passwort')
 
@@ -107,7 +107,7 @@ def anmelden():
         return render_template('anmelden.html')
     else:
         #Eingabe aus dem Formular abrufen
-        email = request.form.get('email')
+        email = request.form.get('email').lower()
         passwort = request.form.get('passwort')
 
         #Benutzer mit dieser E-Mail-Adresse suchen
