@@ -131,7 +131,7 @@ direction TB
         string pdf_datei
     }
 
-    benutzer_gruppen_link {
+    benutzer_gruppenLink {
         int benutzer_id PK, FK
         int gruppen_link_id PK, FK
     }
