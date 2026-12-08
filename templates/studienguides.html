@@ -12,45 +12,18 @@
 <p>Orientierung, Checklisten und Tipps für alle wichtigen Studienphasen.</p>
 {% endblock %}
 
- {% block CONTENT %}
-
- <div class ="guide-box"> 
+{% block CONTENT %}
+{% for guide in guides %}
+<div class ="guide-box"> 
    <div class="guide-karte">
-                          <p class="etikett">Studienstart</p>
-                          <h3>Ersti-Guide</h3>
-                          <p class = "beschreibung">Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.</p>
+                          <p class="etikett">{guide.phase}</p>
+                          <h3>{guide.titel}</h3>
+                          <p class = "beschreibung">{guide.phase.}</p>
                           <div class="link-bereich">
-                          <a href="{{ url_for('guides.guide', id=1) }}">Guide ansehen →</a>
+                          <a href="{{ url_for('guides.guide', id=guide.id) }}">Guide ansehen →</a>
                           </div>
    </div>
+</div>
+{% endfor %}
+{% endblock %}
 
-   <div class="guide-karte">
-                          <p class="etikett">Studienalltag</p>
-                          <h3>Module & Prüfungen</h3>
-                          <p class="beschreibung">Prüfungsvorbereitung, Lernplanung und wichtige Fristen.</p> 
-                          <div class="link-bereich">
-                          <a href="{{ url_for('guides.guide', id=2) }}">Guide ansehen →</a>
-                          </div>
-   </div>
-  
-    <div class="guide-karte">
-                          <p class="etikett">Praxisphase</p>
-                          <h3>Praktikum</h3>
-                          <p class ="beschreibung">Bewerbung, Praktikumsstellen und hilfreiche Erfahrungen.</p>
-                          <div class="link-bereich">
-                          <a href="{{ url_for('guides.guide', id=3) }}">Guide ansehen →</a>
-                          </div>
-                         
-   </div>
-
-    <div class="guide-karte">
-                          <p class="etikett">Studienabschluss</p>
-                          <h3>Bachelor- & Masterarbeit</h3>
-                          <p class = "beschreibung">Themenfindung, Betreuung, Anmeldung und Studienabschluss.</p>
-                          <div class="link-bereich">
-                          <a href="{{ url_for('guides.guide', id=4) }}">Guide ansehen →</a>
-                          </div>
-   </div>
-
-   </div>
-  {% endblock %}
