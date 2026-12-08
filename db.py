@@ -496,6 +496,20 @@ def insert_sample():
 
     db.session.add_all([studiengang1, studiengang2, studiengang3,
                         modul1, modul2, modul3, modul4,
-                        benutzer1])
+                        benutzer1,
+                        guide1, guide2, guide3, guide4,
+                        abschnitt1, abschnitt2, abschnitt3, abschnitt4,
+                        abschnitt5, abschnitt6, abschnitt7, abschnitt8,
+                        abschnitt9, abschnitt10, abschnitt11, abschnitt12,
+                        abschnitt13, abschnitt14, abschnitt15, abschnitt16,
+                        punkt1, punkt2, punkt3, punkt4, punkt5, punkt6, punkt7, punkt8, punkt9, punkt10,
+                        punkt11, punkt12, punkt13, punkt14, punkt15, punkt16, punkt17, punkt18, punkt19, punkt20,
+                        punkt21, punkt22, punkt23, punkt24, punkt25, punkt26, punkt27, punkt28, punkt29, punkt30,
+                        punkt31, punkt32, punkt33, punkt34, punkt35, punkt36, punkt37, punkt38, punkt39, punkt40,
+                        punkt41, punkt42, punkt43, punkt44, punkt45, punkt46, punkt47, punkt48, punkt49, punkt50,
+                        punkt51, punkt52, punkt53, punkt54, punkt55, punkt56, punkt57, punkt58, punkt59, punkt60,
+                        punkt61, punkt62, punkt63, punkt64, punkt65, punkt66, punkt67, punkt68, punkt69, punkt70,
+                        punkt71, punkt72, punkt73, punkt74, punkt75, punkt76, punkt77, punkt78, punkt79, punkt80,
+                        punkt81, punkt82, punkt83])
     db.session.commit()
 
