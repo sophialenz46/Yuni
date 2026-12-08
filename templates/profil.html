@@ -11,13 +11,13 @@
 <section class="profilkopf">
 
     <!--Kreis mit Initialen-->
-    <div class="initialen">{{ current_user.vorname[0] }}{{ current_user.nachname[0] }}</div>
+    <div class="initialen">{{ aktueller_benutzer.vorname[0] }}{{ aktueller_benutzer.nachname[0] }}</div>
 
     <!-- Name, Benutzername, Mail und Hochschule/Studiengang -->
     <div class="profil-daten">
-        <h2>{{ current_user.vorname }} {{ current_user.nachname }}</h2>
-        <p>{{ current_user.benutzername }} · {{ current_user.email }}</p>
-        <p class="profil-badge">{{ current_user.hochschule }} · {{ current_user.studiengang.name }}</p>
+        <h2>{{ aktueller_benutzer.vorname }} {{ aktueller_benutzer.nachname }}</h2>
+        <p>{{ aktueller_benutzer.benutzername }} · {{ aktueller_benutzer.email }}</p>
+        <p class="profil-badge">{{ aktueller_benutzer.hochschule }} · {{ aktueller_benutzer.studiengang.name }}</p>
     </div>
 
     <!-- Buttons rechts -->
