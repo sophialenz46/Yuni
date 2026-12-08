@@ -222,10 +222,13 @@ def insert_sample():
         vorname='Max',
         nachname='Mustermann',
         email='demo@stud.hwr-berlin.de',
-        passwort_hash=generate_password_hash('demo1234'),
-        studiengang=studiengang1
-    )
+        passwort_hash=generate_password_hash('demo1234')
+        )
+    #Demo-Benutzer dem Studiengang zuordnen
+    studiengang1.benutzer.append(benutzer1)
 
+
+    
     #Gizem: Guides, Guide Abschnitte und Guide Stichpunkte
     #Guides
     guide1 = Guide(phase='Studienstart', titel='Ersti-Guide', beschreibung='Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.', text='Der Studienstart bringt viel Neues mit sich: Gerade als Ersti ist man häufig aufgeregt und hat Schwierigkeiten, sich in der zunächst ungewohnten Umgebung zurechtzufinden. Anders als im Abitur spielt im Studium die Selbstständigkeit eine sehr große Rolle. Jeder wirkt bereits so erfahren, dass man sich fragt, wo man überhaupt anfangen soll. Gleichzeitig traut man sich zu Beginn oft nicht, direkt nach Hilfe zu fragen. Dieser Guide zeigt dir, was in den ersten Wochen besonders wichtig ist und gibt dir Tipps, Tricks und Insider für deinen Studienstart.', pdf_datei='pdf/ersti_guide.pdf')
