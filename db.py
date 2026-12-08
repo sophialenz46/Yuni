@@ -262,6 +262,7 @@ def insert_sample():
     abschnitt16 = GuideAbschnitt(titel='4. Abgabe und Studienabschluss')
 
     #Guide-Punkte
+    #Punkte Ersti-Guide
     punkt1 = GuidePunkt(text='das erste Mal den Stundenplan zu erstellen kann dir auf den ersten Blick sehr kompliziert vorkommen, aber es wird von Semester zu Semester einfacher – und am besten erkundigst du dich in den WhatsApp-Gruppen oder in unserem Community-Forum nach Tipps und Empfehlungen bei der Modul- und Dozentenauswahl.')
     punkt2 = GuidePunkt(text='Es herrschen strenge Fristen für die Kurswahl – bei einer Überschreitung der Frist kann es sein, dass du NICHT nachträglich in Module reinkommst, also verlasse dich nicht auf die Kulanz des Studienbüros.')
     punkt3 = GuidePunkt(text='Wie du deine Kurse am besten wählst: einen Blick auf den Musterstudienplan deines Studiengangs werfen und alle Kurse des jeweiligen Semesters wählen.')
@@ -281,9 +282,39 @@ def insert_sample():
     punkt17 = GuidePunkt(text='Studium Generale: Wähle Kurse, die über das eigene Fach hinausgehen und knüpfe Kontakte aus verschiedenen Fachbereichen. Eine gute Möglichkeit als für frühes Networking!')
     punkt18 = GuidePunkt(text='Lehrende erreichen: Falls du mal bestimmte Dozenten erreichen möchtest, aber keine E-Mail hast, findest du alle Mail-Adressen auf der HWR-Website unter „HWR Berlin: Personen von A bis Z“.')
     punkt19 = GuidePunkt(text='Studierendenvertretung: Der AStA ist neben dem Studierendenparlament (StuPa) und den studentischen Fachbereichskommissionen ein aktives Organ der Studierenden – sie sind Ansprechpartner bei Problemen, die du nicht alleine lösen kannst und sind auch eine gute Möglichkeit durch Engagement weitere interessante Kontakte zu knüpfen.')
-      
+
+    #Punkte Module & Prüfungen-Guide
+    punkt20 = GuidePunkt(text='Lerngruppen: Finde frühzeitig Lerngruppen über das Yuni-Community-Feature und tritt WhatsApp Gruppen bei.')
+    punkt20 = GuidePunkt(text='Vorbereitung und Nachbereitung von Vorlesungsinhalten: Man hört es immer wieder und es klingt vielleicht wie ein klischeehafter Ratschlag, aber die Vor- und Nachbereitung von Vorlesungen ist das Fundament für eine stressfreie(-re) Prüfungsphase. Neben Präsentationen und Projekten, die du parallel zum Klausurzeitraum bewältigen musst, wirst du kaum Zeit haben, um Vorlesungsinhalte von vor mehreren Wochen nachzuarbeiten.')
+    punkt21 = GuidePunkt(text='Struktur während des Semesters: Erstelle dir einen wöchentlichen Lernplan, bei dem vor allem die Nachbereitung der Vorlesungsinhalte im Vordergrund steht. So kannst du dir unnötigen Stress in der Prüfungsphase ersparen. Setze dir wöchentliche Ziele, damit du immer auf dem aktuellsten Stand bleibst.')
+    punkt22 = GuidePunkt(text='Lernorte: Die Bibliotheken der HWR Berlin haben leider keine besonders langen Öﬀnungszeiten. Dafür gibt es aber Gruppenräume, die du ohne Anmeldung nutzen kannst. Ein unterschätzter Lernort ist die Mensa: Nach 16 Uhr ist es dort meistens sehr ruhig und angenehm. Außerdem darfst du oﬃziell bis 22 Uhr in der Mensa bleiben.')
+    punkt23 = GuidePunkt(text='Verschiedene Prüfungsformen: An der HWR liegt der Fokus stark auf der Praxis: Neben regulären Klausuren gibt es viele Präsentationen, Gruppenprojekte, mündliche Prüfungen und Hausarbeiten. Oft werden aber auch verschiedene Prüfungsformen innerhalb eines Moduls kombiniert (z. B. Klausur + Hausarbeit oder Klausur + Projekt).')
+    punkt24 = GuidePunkt(text='Schreibzentrum: Das Schreibzentrum unterstützt Studierende beim Verfassen von Hausarbeiten und gibt Feedback zu wissenschaftlichen Texten. Es befindet sich am Campus Schöneberg im Haus E, Raum E 4.11. Wenige Studenten wissen, dass man dort Texte vor Abgabe intensiv besprechen und Feedback erhalten kann.')
+    punkt25 = GuidePunkt(text='Hausarbeit Workshop im Studium Generale: Der Workshop richtet sich an Studierende, die sich kurz vor Abgabe ihrer Hausarbeit befinden. Der Fokus liegt auf Themen wie Struktur, Argumentation, sprachliche Präzision und Formalien.')
+    punkt26 = GuidePunkt(text='Fachspezifische Zitierregeln: Einzelne Fachbereiche haben teilweise eigene Vorgaben für wissenschaftliche Arbeiten. Informiere dich über die Richtlinien deines Fachbereichs. Jeder Fachbereich hat aber in der Regel eigene Leitfäden zum Schreiben wissenschaftlicher Arbeiten, orientiere dich daran.')
+    punkt27 = GuidePunkt(text='Gruppenarbeiten: Es ist leider oft Glückssache, mit wem man in einer Projektgruppe landet. Sorge daher frühzeitig für eine klare Struktur und Aufgabenverteilung. Scheue dich nicht davor die Lehrperson zu informieren, wenn einzelne Gruppenmitglieder nicht genug Verantwortung übernehmen.')
+    punkt28 = GuidePunkt(text='Prüfungszeiträume: Diese unterscheiden sich je nach Fachbereich und stehen auf der HWR-Seite unter „Fristen und Termine“. Orientiere dich also nicht blind an den Prüfungszeiträumen von Kommillitonen aus anderen Fachbereichen.')
+    punkt29 = GuidePunkt(text='Weihnachtspause: Für die Fachbereiche 1, 3 und 4 ist der Zeitraum vom 23.12.2026 bis zum 02.01.2027 vorlesungsfrei. Die Pause liegt immer kurz vor der Prüfungsphase – nutze die Zeit also idealerweise zum Aufholen und Nacharbeiten.')
+    punkt30 = GuidePunkt(text='Abmeldephase: Diese Phase ist relativ kurz, also verpasse sie nicht! Nach Ablauf der Frist bist du fest im Kurs angemeldet, inklusive dazugehörige Prüfung.')
+    punkt31 = GuidePunkt(text='Ummeldung auf B-Termin hat eine Frist: Die Fristen unterscheiden sich je nach Fachbereich. Es gibt es aber eine Frist dafür und du kannst dich nicht unmittelbar vor dem A-Termin ummelden – wer es zu spät merkt, kann nicht mehr wechseln!')
+    punkt32 = GuidePunkt(text='Rückmeldungsfrist: Die Semestergebühren müssen innerhalb der Frist erfolgt sein. Bei Nichteinhaltung der Frist kann eine Versäumnisgebühr ca. 20 € anfallen und im schlimmsten Fall kann eine automatische Exmatrikulation die Folge sein, wenn du die Rückmeldefrist versäumst.')
+    punkt33 = GuidePunkt(text='Tipp zur Organisation aller Fristen: Notiere dir bereits zum Semesterbeginn alle wichtigen Fristen und erstelle dir Erinnerungen auf deinem Handy!')
+    punkt34 = GuidePunkt(text='Abgabe von Hausarbeiten und Klausurphasen: Die Abgabefristen von Hausarbeiten können oft in dieselbe Woche wie Klausuren fallen. Versuche daher Hausarbeiten am besten immer schon vor der Klausurphase fertigzustellen, bevor der eigentliche Klausurenstress beginnt.')   
+    punkt35 = GuidePunkt(text='Fachstudienberatung deines Fachbereichs: Deine erste Anlaufstelle, wenn du mit Modulen, Prüfungen oder deinem Studienverlauf nicht weiterkommst. Sie ist eine der wichtigsten Anlaufstellen an der HWR.')
+    punkt36 = GuidePunkt(text='Moodle-Kurse der Module: Hier findest du Vorlesungsfolien, Übungsaufgaben und wichtige Ankündigungen der Lehrenden. Bei Fragen zum Lernstoﬀ solltest du zuerst dort nachschauen.') 
+    punkt37 = GuidePunkt(text='Bibliothek: Die Bibliotheken haben einen Bestand von mehr als 200.000 Medieneinheiten und ermöglichen über lizenzierte Datenbanken auch den Zugriﬀ auf elektronische Ressourcen – die sind vor allem praktisch beim Schreiben von Hausarbeiten, da du mit deinen HWR-Zugangsdaten viele kostenpflichtige Ressourcen kostenlos nutzen kannst.')
+    punkt36 = GuidePunkt(text='Nachhilfe auf Yuni: Studierende aus höheren Semestern, die die gleichen Module wie du bereits absolviert haben, können dir Tipps und Tricks geben und dich mit individueller Nachhilfe unterstützen.')
+    punkt36 = GuidePunkt(text='SPPS im Browser: als Studierender der HWR kannst du mit einer VPN-Verbindung IBM SPSS direkt im Webbrowser des HWR Netzes nutzen – das ist besonders praktisch für Statistik Module.')
    
    
+    punkt36 = GuidePunkt(text='')
+    punkt36 = GuidePunkt(text='')
+    punkt36 = GuidePunkt(text='')
+    punkt36 = GuidePunkt(text='')
+    punkt36 = GuidePunkt(text='')
+    punkt36 = GuidePunkt(text='') 
+
+
     #Abschnitte den Guides zuordnen, indem das Attribut Guide.abschnitte gefüllt wird.
     #Ersti-Guide
     guide1.abschnitte.append(abschnitt1)
