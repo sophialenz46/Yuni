@@ -227,10 +227,36 @@ def insert_sample():
     )
 
     #Gizem: Guides, Guide Abschnitte und Guide Stichpunkte
+    #Guides
     guide1 = Guide(phase='Studienstart', titel='Ersti-Guide', beschreibung='Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.', text='Der Studienstart bringt viel Neues mit sich: Gerade als Ersti ist man häufig aufgeregt und hat Schwierigkeiten, sich in der zunächst ungewohnten Umgebung zurechtzufinden. Anders als im Abitur spielt im Studium die Selbstständigkeit eine sehr große Rolle. Jeder wirkt bereits so erfahren, dass man sich fragt, wo man überhaupt anfangen soll. Gleichzeitig traut man sich zu Beginn oft nicht, direkt nach Hilfe zu fragen. Dieser Guide zeigt dir, was in den ersten Wochen besonders wichtig ist und gibt dir Tipps, Tricks und Insider für deinen Studienstart.', pdf_datei='pdf/ersti_guide.pdf')
     guide2 = Guide(phase='Studienalltag', titel='Module & Prüfungen', beschreibung='Prüfungsvorbereitung, Lernplanung und wichtige Fristen.', text='Nach den ersten Wochen beginnt der typische Uni-Alltag: mehrere Module gleichzeitig, Klausuren, Präsentationen, Projekte und Hausarbeiten. Viele unterschätzen, wie schnell das Semester vergeht und wie viel tatsächlich in dieser Zeit ansteht. Die HWR zeichnet sich besonders durch ihren praxisnahen Studienalltag aus. Dazu gehören neben regulären Klausuren viele Präsentationen und Projekte. Es gibt nicht nur eine Klausurphase, in der lediglich Klausuren geschrieben werden. Häufig musst du parallel verschiedene Projekte koordinieren und nebenbei noch eine Hausarbeit fertigstellen. Dieser Guide zeigt dir, wie du den Überblick behältst und gut durch die Prüfungsphase kommst.', pdf_datei='pdf/module_pruefungen_guide.pdf')
     guide3 = Guide(phase='Praxisphase', titel='Praktikum', beschreibung='Bewerbung, Praktikumsstellen und hilfreiche Erfahrungen.', text='Viele Studiengänge der HWR Berlin beinhalten ein Praxissemester, in dem du ein Pflichtpraktikum absolvieren musst. So ein Pflichtpraktikum ist für die meisten Studierenden der erste echte Einblick in die Arbeitswelt und in den eigenen Fachbereich. Gleichzeitig ist die Suche nach einem Pflichtpraktikum oft mit zahlreichen Bewerbungen, Bewerbungsgesprächen und vor allem mit strengen Fristen, Formularen und Bürokratie verbunden. Dieser Guide zeigt dir, wo du am besten Stellen findest, was du einreichen musst und worauf du achten solltest.', pdf_datei='pdf/praktikum_guide.pdf')
     guide4 = Guide(phase='Studienabschluss', titel='Bachelor- und Masterarbeit', beschreibung='Themenfindung, Betreuung, Anmeldung und Studienabschluss.', text='Die Abschlussarbeit ist das größte Projekt in deinem gesamten Studienverlauf. Du arbeitest mehrere Wochen oder sogar Monate eigenständig an einem wissenschaftlichen Thema. Dabei musst du Fristen einhalten, Formalien beachten und viel Selbstdisziplin mitbringen. Dieser Guide zeigt dir, wie du ein Thema und eine Betreuung findest, worauf du bei der Anmeldung achten solltest und vor allem wo du Unterstützung findest.', pdf_datei='pdf/bachelor_masterarbeit_guide.pdf')
+
+    #Guide Abschnitte
+    #Abschnitte Ersti-Guide
+    abschnitt1 = GuideAbschnitt(titel='1. Stundenplan erstellen')
+    abschnitt2 = GuideAbschnitt(titel='2. Campus kennenlernen')
+    abschnitt3 = GuideAbschnitt(titel='3. Prüfungsanmeldung')
+    abschnitt4 = GuideAbschnitt(titel='4. Kontakte knüpfen')
+
+    #Abschnitte Module & Prüfungen-Guide
+    abschnitt5 = GuideAbschnitt(titel='1. Lernplanung im Semester')
+    abschnitt6 = GuideAbschnitt(titel='2. Prüfungsformen und Vorbereitung')
+    abschnitt7 = GuideAbschnitt(titel='3. Fristen und Prüfungszeiträume')
+    abschnitt8 = GuideAbschnitt(titel='4. Hilfsangebote und Tools')
+
+    #Abschnitte Praktikum-Guide
+    abschnitt9 = GuideAbschnitt(titel='1. Praktikumsstelle finden')
+    abschnitt10 = GuideAbschnitt(titel='2. Bewerbung')
+    abschnitt11 = GuideAbschnitt(titel='3. Anmeldung und Formalitäten')
+    abschnitt12 = GuideAbschnitt(titel='4. Während des Praktikums und Praktikum im Ausland')
+
+    #Abschnitte Bachelor- & Masterarbeit-Guide
+    abschnitt13 = GuideAbschnitt(titel='1. Thema und Betreuung finden')
+    abschnitt14 = GuideAbschnitt(titel='2. Anmeldung und Bearbeitungszeit')
+    abschnitt15 = GuideAbschnitt(titel='3. Schreiben und Unterstützung')
+    abschnitt16 = GuideAbschnitt(titel='4. Abgabe und Studienabschluss')
 
 
     db.session.add_all([studiengang1, studiengang2, studiengang3,
