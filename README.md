@@ -1,4 +1,4 @@
-<p align="center">
+<p align="left">
   <img src="static/images/yuni_logo.png" alt="Yuni Logo" width="300">
 </p>
 
