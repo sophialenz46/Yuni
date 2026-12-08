@@ -378,10 +378,62 @@ def insert_sample():
     guide4.abschnitte.append(abschnitt15)
     guide4.abschnitte.append(abschnitt16)
 
-    #Guide-Punkte
- 
+    #Punkte den Abschnitten zuordnen, indem das Attribut GuideAbschnitt.punkte gefüllt wird.
+    #Ersti-Guide Abschnitt 1
+    abschnitt1.punkte.append(punkt1)
+    abschnitt1.punkte.append(punkt2)
+    abschnitt1.punkte.append(punkt3)
+    abschnitt1.punkte.append(punkt4)
 
+    #Ersti-Guide Abschnitt 2
+    abschnitt2.punkte.append(punkt5)
+    abschnitt2.punkte.append(punkt6)
+    abschnitt2.punkte.append(punkt7)
+    abschnitt2.punkte.append(punkt8)
+    abschnitt2.punkte.append(punkt9)
 
+    #Ersti-Guide Abschnitt 3
+    abschnitt3.punkte.append(punkt10)
+    abschnitt3.punkte.append(punkt11)
+    abschnitt3.punkte.append(punkt12)
+    abschnitt3.punkte.append(punkt13)
+    abschnitt3.punkte.append(punkt14)
+
+    #Ersti-Guide Abschnitt 4
+    abschnitt4.punkte.append(punkt15)
+    abschnitt4.punkte.append(punkt16)
+    abschnitt4.punkte.append(punkt17)
+    abschnitt4.punkte.append(punkt18)
+    abschnitt4.punkte.append(punkt19)
+
+    #Module & Prüfungen-Guide Abschnitt 1
+    abschnitt1.punkte.append(punkt20)
+    abschnitt1.punkte.append(punkt21)
+    abschnitt1.punkte.append(punkt22)
+    abschnitt1.punkte.append(punkt23)
+
+    #Module & Prüfungen-Guide Abschnitt 2
+    abschnitt2.punkte.append(punkt24)
+    abschnitt2.punkte.append(punkt25)
+    abschnitt2.punkte.append(punkt26)
+    abschnitt2.punkte.append(punkt27)
+    abschnitt2.punkte.append(punkt28)
+
+    #Module & Prüfungen-Guide Abschnitt 3
+    abschnitt3.punkte.append(punkt29)
+    abschnitt3.punkte.append(punkt30)
+    abschnitt3.punkte.append(punkt31)
+    abschnitt3.punkte.append(punkt32)
+    abschnitt3.punkte.append(punkt33)
+    abschnitt3.punkte.append(punkt34)
+    abschnitt3.punkte.append(punkt35)
+
+    #Module & Prüfungen-Guide Abschnitt 4
+    abschnitt4.punkte.append(punkt36)
+    abschnitt4.punkte.append(punkt37)
+    abschnitt4.punkte.append(punkt38)
+    abschnitt4.punkte.append(punkt39)
+    abschnitt4.punkte.append(punkt40)
 
 
     db.session.add_all([studiengang1, studiengang2, studiengang3,
