@@ -32,11 +32,11 @@ def login_required(view):
 #Routen für die Konto-Seiten
 @bp.route('/')
 def startseite():
-        #Gäste sehen die Startseite, angemeldete Benutzer die Willkommensseite
-        if aktueller_benutzer() is None:
-            return render_template('startseite.html')
-        else:
-            return redirect(url_for('konto.willkommen'))
+     #Gäste sehen die Startseite, angemeldete Benutzer die Willkommensseite
+    if aktueller_benutzer() is None:
+        return render_template('startseite.html')
+    else:
+        return redirect(url_for('konto.willkommen'))
 
         
 
