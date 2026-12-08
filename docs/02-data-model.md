@@ -13,6 +13,7 @@ Die Entwicklung des Datenmodells erfolgte entsprechend dem Prinzip des Vertical 
 Das folgende Entity-Relationship-Diagramm (ERD) visualisiert die Struktur der Datenbank und stellt die Entitäten, ihre Attribute, Primär- und Fremdschlüssel sowie die Beziehungen zwischen den Entitäten dar.
 
 ```mermaid 
+
 erDiagram
 
 direction TB
@@ -34,15 +35,16 @@ direction TB
     Kategorie |o--o{ Angebot : zugeordnet
 
     Guide ||--o{ GuideAbschnitt : beinhaltet
+    GuideAbschnitt ||--o{ GuidePunkt : beinhaltet
 
-    Benutzer ||--o{ Benutzer_gruppenLink : favorisiert
-    GruppenLink ||--o{ Benutzer_gruppenLink : gespeichert
+    Benutzer ||--o{ benutzer_gruppen_link : favorisiert
+    GruppenLink ||--o{ benutzer_gruppen_link : gespeichert
 
-    Benutzer ||--o{ Benutzer_angebot : favorisiert
-    Angebot ||--o{ Benutzer_angebot : gespeichert
+    Benutzer ||--o{ benutzer_angebot : favorisiert
+    Angebot ||--o{ benutzer_angebot : gespeichert
 
-    Benutzer ||--o{ Benutzer_beitrag : favorisiert
-    Beitrag ||--o{ Benutzer_beitrag : gespeichert
+    Benutzer ||--o{ benutzer_beitrag : favorisiert
+    Beitrag ||--o{ benutzer_beitrag : gespeichert
 
     Beitrag {
         int id PK
@@ -98,7 +100,7 @@ direction TB
         int id PK
         int benutzer_id FK
         string titel
-        string beschreibung
+        text beschreibung
         string lernformat
         float preis
         boolean aktiv
@@ -112,29 +114,34 @@ direction TB
         int id PK
         int guide_id FK
         string titel
-        string text
+    }
+
+    GuidePunkt {
+        int id PK
+        int guide_abschnitt_id FK
+        text text
     }
 
     Guide {
         int id PK
         string phase
         string titel UK
-        string beschreibung
-        string text
+        text beschreibung
+        text text
         string pdf_datei
     }
 
-    Benutzer_gruppenLink {
+    benutzer_gruppen_link {
         int benutzer_id PK, FK
         int gruppen_link_id PK, FK
     }
 
-    Benutzer_angebot {
+    benutzer_angebot {
         int benutzer_id PK, FK
         int angebot_id PK, FK
     }
 
-    Benutzer_beitrag {
+    benutzer_beitrag {
         int benutzer_id PK, FK
         int beitrag_id PK, FK
     }
@@ -143,23 +150,21 @@ direction TB
 
 ## Entities and Relationships
 
-Die **Entität Benutzer** repräsentiert die registrierten Studierenden. Da alle Studierenden sowohl Informationen suchen als auch bereitstellen können, wird im Datenmodell nicht zwischen zwei festen Benutzerrollen unterschieden. Jeder Benutzer ist einem Studiengang zugeordnet.
+Die **Entität Benutzer** repräsentiert die registrierten Studierenden. Da Studierende sowohl Unterstützung suchen als auch selbst anbieten können, wird im Datenmodell nicht zwischen zwei festen Benutzerrollen unterschieden. Stattdessen können dieselben Benutzer sowohl auf der Angebots- als auch auf der Nachfrageseite agieren.
 
-Die **Entitäten Beitrag und Antwort** ermöglichen den gegenseitigen Informationsaustausch. Studierende können eigene Beiträge erstellen und auf Beiträge anderer Studierender antworten. Jeder Beitrag und jede Antwort sind einem Benutzer zugeordnet. 
+Die **Entitäten Beitrag und Antwort** ermöglichen den gegenseitigen Informationsaustausch im Fragenforum. Studierende können Fragen stellen, ihr Wissen mit anderen teilen und sich gegenseitig bei studienbezogenen Anliegen unterstützen.
 
-Die **Entität Kategorie** dient der thematischen Zuordnung von Beiträgen und Gruppenlinks und Nachhilfeangeboten, um das Auffinden relevanter Informationen zu erleichtern.
+Die **Entität Kategorie** dient der thematischen Zuordnung von Beiträgen, Gruppenlinks und Nachhilfeangeboten. Durch die gemeinsame Verwendung von Kategorien in verschiedenen Funktionsbereichen wird das Auffinden relevanter Inhalte erleichtert.
 
-Über die **Entität GruppenLink** können Studierende Links zu externen Gruppen bereitstellen und dadurch die Vernetzung untereinander fördern.
+Über die **Entität GruppenLink** können Studierende Links zu externen WhatsApp-Gruppen bereitstellen und dadurch die Vernetzung untereinander fördern. Die eigentliche Kommunikation innerhalb dieser Gruppen findet außerhalb von Yuni statt. Die Eindeutigkeit der Gruppenlinks verhindert das mehrfache Speichern identischer Links.
 
-Die **Entitäten Studiengang** ermöglicht die Zuordnung von Studierenden zu ihren jeweiligen Studiengängen.
+Die **Entitäten Studiengang und Modul** ermöglichen die fachliche Einordnung von Nachhilfeangeboten und unterstützen Studierende bei der gezielten Suche nach passenden Angeboten. Der Studiengang dient zusätzlich der Zuordnung von Benutzern zu ihrem jeweiligen Studiengang.
 
-Die **Entität Modul** dient der fachlichen Zuordnung von Nachhilfeangeboten.
+Die **Entität Angebot** repräsentiert die von Studierenden bereitgestellten Nachhilfeangebote. Die Angebotsseite wird durch das Erstellen von Nachhilfeangeboten abgebildet, während die Nachfrageseite durch das Suchen, Filtern und Favorisieren bestehender Angebote berücksichtigt wird. Auf eine separate Entität für Nachhilfegesuche wird verzichtet. Die optionale Zuordnung zu einem Modul, einem Studiengang und einer Kategorie ermöglicht auch fachübergreifende Angebote.
 
-Die **Entität Angebot** repräsentiert Nachhhilfeangebote, die von Studierenden erstellt werden. Ein Angebot kann optional einem Modul, einem Studiengang und einer Kategorie zugeordnet werden.
+Die **Entitäten Guide, GuideAbschnitt und GuidePunkt** dienen der Bereitstellung strukturierter Informationen zu verschiedenen Studienphasen. Durch die Unterteilung eines Studienguides in Abschnitte und einzelne Stichpunkte können Inhalte übersichtlich organisiert und unabhängig voneinander gepflegt werden. Ergänzend stehen PDF-Dateien zum Download zur Verfügung.
 
-Die **Entitäten Guide und GuideAbschnitt** dienen der Bereitstellung von Informationen zu verschiedenen Studienphasen. Ein Studienguide kann mehrere Textabschnitte enthalten und eine PDF-Datei zum Download bereitstellen.
-
-Die **assoziativen Entitäten Benutzer_gruppenLink, benutzer_angebot und benutzer_beitrag**  ermöglichen das Speichern von Favoriten. Sie bilden jeweils eine n:m-Beziehung ab, sodass Benutzer mehrere Inhalte als Favoriten speichern können und jeder Inhalt von mehreren Benutzern favorisiert werden kann. Zusammengesetzte Primärschlüssel verhindern, dass derselbe Inhalt von einem Benutzer mehrfach als Favorit gespeichert wird.
+Die **assoziativen Entitäten benutzer_gruppenLink, benutzer_angebot und benutzer_beitrag** ermöglichen das Speichern von Favoriten. Dadurch können Studierende relevante Inhalte für einen späteren Zugriff vormerken. Die Verwendung separater Verbindungstabellen ermöglicht eine benutzerbezogene Verwaltung der Favoriten. Zusammengesetzte Primärschlüssel verhindern, dass derselbe Inhalt von einem Benutzer mehrfach als Favorit gespeichert wird. 
 
 
 ## Related Design Decisions
