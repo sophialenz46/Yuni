@@ -4,6 +4,7 @@
 Part of Portfolio Ownership from [Seynabou Mbaye](../contributors/Seynabou-Mbaye.md)
 
 | Maintain feedback response | Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions. | Ensure that feedback (e.g., from reviews) is evaluated, accepted or rejected with reasons, and reflected in project decisions. |
+| :-- | :-- | :-- |
 | | | *02.11. – Verbal feedback:* Verify that users register with a university email address. → **Accepted.** Implementation *in progress*. |
 | | | *02.11. – Verbal feedback:* Define a sorting criterion for tutoring offers (e.g. ascending order by rating or price). → *In progress*. |
 | | | *02.11. – Verbal feedback:* Use dropdown menus in the “Offer Tutoring” form, e.g. for filtering modules. → **Accepted.** Documented in [DD-03](../design-decisions/dd-03.md) (*in progress*). |
