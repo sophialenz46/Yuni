@@ -303,8 +303,8 @@ def insert_sample():
     punkt35 = GuidePunkt(text='Fachstudienberatung deines Fachbereichs: Deine erste Anlaufstelle, wenn du mit Modulen, Prüfungen oder deinem Studienverlauf nicht weiterkommst. Sie ist eine der wichtigsten Anlaufstellen an der HWR.')
     punkt36 = GuidePunkt(text='Moodle-Kurse der Module: Hier findest du Vorlesungsfolien, Übungsaufgaben und wichtige Ankündigungen der Lehrenden. Bei Fragen zum Lernstoﬀ solltest du zuerst dort nachschauen.') 
     punkt37 = GuidePunkt(text='Bibliothek: Die Bibliotheken haben einen Bestand von mehr als 200.000 Medieneinheiten und ermöglichen über lizenzierte Datenbanken auch den Zugriﬀ auf elektronische Ressourcen – die sind vor allem praktisch beim Schreiben von Hausarbeiten, da du mit deinen HWR-Zugangsdaten viele kostenpflichtige Ressourcen kostenlos nutzen kannst.')
-    punkt36 = GuidePunkt(text='Nachhilfe auf Yuni: Studierende aus höheren Semestern, die die gleichen Module wie du bereits absolviert haben, können dir Tipps und Tricks geben und dich mit individueller Nachhilfe unterstützen.')
-    punkt36 = GuidePunkt(text='SPPS im Browser: als Studierender der HWR kannst du mit einer VPN-Verbindung IBM SPSS direkt im Webbrowser des HWR Netzes nutzen – das ist besonders praktisch für Statistik Module.')
+    punkt38 = GuidePunkt(text='Nachhilfe auf Yuni: Studierende aus höheren Semestern, die die gleichen Module wie du bereits absolviert haben, können dir Tipps und Tricks geben und dich mit individueller Nachhilfe unterstützen.')
+    punkt39 = GuidePunkt(text='SPPS im Browser: als Studierender der HWR kannst du mit einer VPN-Verbindung IBM SPSS direkt im Webbrowser des HWR Netzes nutzen – das ist besonders praktisch für Statistik Module.')
    
    
     punkt36 = GuidePunkt(text='')
@@ -313,6 +313,7 @@ def insert_sample():
     punkt36 = GuidePunkt(text='')
     punkt36 = GuidePunkt(text='')
     punkt36 = GuidePunkt(text='') 
+ 
 
 
     #Abschnitte den Guides zuordnen, indem das Attribut Guide.abschnitte gefüllt wird.
