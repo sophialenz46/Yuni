@@ -42,7 +42,7 @@ def willkommen():
 @bp.route('/profil')
 @login_required
 def profil():
-    return render_template('profil.html')
+    return render_template('profil.html', current_user=aktueller_benutzer())
 
 
 @bp.route('/einstellungen')
