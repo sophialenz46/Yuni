@@ -198,7 +198,7 @@ def init():
 
 def insert_sample():
 
-    from beispieldaten import insert_base_data, insert_guides
+    from beispieldaten import insert_base_data, insert_community, insert_guides
 
     #Verbindungstabellen löschen
     db.session.execute(db.delete(benutzer_gruppenLink))
@@ -224,7 +224,9 @@ def insert_sample():
 
     #Beispieldaten hinzufügen
     insert_base_data()
+    insert_community()
     insert_guides()
+    
 
     #Alle Änderungen speichern
     db.session.commit()

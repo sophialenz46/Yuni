@@ -1,6 +1,6 @@
 from db import db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt
 from werkzeug.security import generate_password_hash
-
+from db import Kategorie, Beitrag, Antwort, GruppenLink
 
 #Beispieldaten für die Tabellen
 
@@ -34,10 +34,10 @@ def insert_base_data():
 #Sophia: Beispieldaten für Kategorien, Beiträge, Antworten und Gruppenlinks
 def insert_community():
 
-
-
-
-
+ # Gemeinsamen Demo-Benutzer abrufen
+    benutzer1 = db.session.execute(
+        db.select(Benutzer).filter_by(benutzername='demo')
+    ).scalars().one()
 
  # Kategorien
     kategorie1 = Kategorie(name='Studium')
@@ -65,6 +65,17 @@ def insert_community():
         benutzer=benutzer1
     )
 
+    # WhatsApp-Gruppenlinks
+    gruppenlink1 = GruppenLink(
+    link='https://chat.whatsapp.com/KCET4XurBas4MDSX8wrISl',
+    kategorie=kategorie1,
+    benutzer=benutzer1
+    )
+
+    
+    db.session.add_all([kategorie1, kategorie2, kategorie3,
+                        beitrag1, beitrag2, antwort1,
+                        gruppenlink1])
 
 
 
