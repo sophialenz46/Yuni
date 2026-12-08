@@ -10,7 +10,7 @@ This page documents feedback, questions, and decisions from peer reviews, evalua
 | :--- | :--- | :--- | :--- |
 | 02.11. | *Verbal feedback:* Verify that users register with a university email address. | **Accepted** | Implementation *in progress*. |
 | 02.11. | *Verbal feedback:* Define a sorting criterion for tutoring offers (e.g. ascending order by rating or price). | *In progress* | – |
-| 02.11. | *Verbal feedback:* Use dropdown menus in the “Offer Tutoring” form, e.g. for filtering modules. | **Accepted** | Documented in [DD-03](../design-decisions/dd-03.md) (*in progress*). |
+| 02.11. | *Verbal feedback:* Use dropdown menus in the “Offer Tutoring” form, e.g. for filtering modules. | **Accepted** | Documented in [DD-03](../design-decisions/dd-03.md). |
 | 02.11. | *Verbal feedback:* The community forum might not be used; the underlying user needs must be validated. | **Accepted** | We conducted a survey (08.11.): 27.5% selected the community forum as the most useful feature. Therefore, the forum was retained. See [Target Users + Problems](../product-discovery/02-users-problems.md). |
 | 02.11. | *Verbal feedback:* Remove the Guides screen if it is not essential to our users' needs. | **Rejected** | The survey revealed an information need regarding internships (42.5%), exam preparation (40.0%) and bachelor's theses (35.0%). Based on these results, the Guides screen remains an important part of Yuni. |
 | 02.11. | *Verbal feedback:* Document that our identified needs are based on our own experiences and a survey of fellow students. | **Accepted** | Survey conducted and documented: [4390ead](https://github.com/sophialenz46/Yuni/commit/4390ead), [1417cfe](https://github.com/sophialenz46/Yuni/commit/1417cfe). |
