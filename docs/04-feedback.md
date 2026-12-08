@@ -1,8 +1,9 @@
 [← Documentation Home](README.md)
 
 # Feedback
-Part of Portfolio Ownership from [Seynabou Mbaye](../contributors/Seynabou-Mbaye.md)
+
 **Maintain feedback response:** Ensure that feedback (e.g., from reviews) is evaluated, accepted or rejected with reasons, and reflected in project decisions.
+This page documents feedback, questions, and decisions from peer reviews, evaluations, and discussions with Mr. Eck, including whether items were accepted or rejected and how they were addressed in the project.
 
 
 | Date | Feedback / Question | Accepted | Proof / Action |
