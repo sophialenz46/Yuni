@@ -1,7 +1,7 @@
 # Amine
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from werkzeug.security import check_password_hash
-from db import db, Benutzer
+from db import db, Benutzer, Studiengang
 from functools import wraps
 
 # Blueprint für konto erstellen
@@ -53,7 +53,9 @@ def einstellungen():
 
 @bp.route('/registrieren')
 def registrieren():
-    return render_template('registrieren.html')
+    #Alle Studiengänge für die Auswahlliste holen (alphabetisch sortiert)
+    studiengaenge = db.session.execute(db.select(Studiengang).order_by(Studiengang.name)).scalars()
+    return render_template('registrieren.html', studiengaenge=studiengaenge)
 
 
 @bp.route('/anmelden', methods=['GET', 'POST'])
