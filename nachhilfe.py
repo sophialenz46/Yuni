@@ -49,7 +49,7 @@ def nachhilfe_suchen():
     # Aktive Angebote zusammen mit der Person laden, die sie erstellt hat
     angebote = db.session.execute(
         db.select(Angebot, Benutzer)
-        .join(Benutzer, Angebot.aktueller_benutzer_id == Benutzer.id)
+        .join(Benutzer, Angebot.benutzer_id == Benutzer.id)
         .where(Angebot.aktiv == True)
     ).all()
     return render_template('nachhilfe_suchen.html', angebote=angebote, aktueller_benutzer=aktueller_benutzer())
