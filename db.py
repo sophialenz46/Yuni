@@ -258,6 +258,32 @@ def insert_sample():
     abschnitt15 = GuideAbschnitt(titel='3. Schreiben und Unterstützung')
     abschnitt16 = GuideAbschnitt(titel='4. Abgabe und Studienabschluss')
 
+    #Abschnitte den Guides zuordnen, indem das Attribut Guide.abschnitte gefüllt wird.
+    #Ersti-Guide
+    guide1.abschnitte.append(abschnitt1)
+    guide1.abschnitte.append(abschnitt2)
+    guide1.abschnitte.append(abschnitt3)
+    guide1.abschnitte.append(abschnitt4)
+
+    #Module & Prüfungen-Guide
+    guide2.abschnitte.append(abschnitt5)
+    guide2.abschnitte.append(abschnitt6)
+    guide2.abschnitte.append(abschnitt7)
+    guide2.abschnitte.append(abschnitt8)
+
+    #Praktikum-Guide
+    guide3.abschnitte.append(abschnitt9)
+    guide3.abschnitte.append(abschnitt10)
+    guide3.abschnitte.append(abschnitt11)
+    guide3.abschnitte.append(abschnitt12)
+
+    #Bachelor- & Masterarbeit-Guide
+    guide4.abschnitte.append(abschnitt13)
+    guide4.abschnitte.append(abschnitt14)
+    guide4.abschnitte.append(abschnitt15)
+    guide4.abschnitte.append(abschnitt16)
+
+
 
     db.session.add_all([studiengang1, studiengang2, studiengang3,
                         modul1, modul2, modul3, modul4,
