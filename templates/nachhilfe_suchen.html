@@ -117,12 +117,11 @@
                                 <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
 
                                 {# TODO: Kein Kontakt beim eigenen Angebot.
-                                   Einkommentieren, wenn das Login den angemeldeten Benutzer fertig ist.
-                                   Warten auf Login-Implementierung von Amine
-                                {% if aktueller_benutzer and aktueller_benutzer.id == tutor.id %}
+                                   Einkommentieren, wenn das Login den angemeldeten Benutzer fertig ist.#}
+                                {% if  current_user and current_user.id == tutor.id %}
                                     <p>Dies ist dein Angebot.</p>
                                 {% else %}
-                                #}
+                                
                                 <details>
                                     <summary>Kontakt</summary>
                                     <p>E-Mail: {{ tutor.email }}</p>

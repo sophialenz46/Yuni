@@ -1,4 +1,5 @@
 # Seynabou
+from konto import login_required, aktueller_benutzer # login
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_wtf import FlaskForm
 from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField, SubmitField
