@@ -37,12 +37,12 @@ def startseite():
 @bp.route('/willkommen')
 @login_required
 def willkommen():
-    return render_template('willkommensseite.html', current_user=aktueller_benutzer())
+    return render_template('willkommensseite.html', aktueller_benutzer=aktueller_benutzer())
 
 @bp.route('/profil')
 @login_required
 def profil():
-    return render_template('profil.html', current_user=aktueller_benutzer())
+    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer())
 
 
 @bp.route('/einstellungen')
