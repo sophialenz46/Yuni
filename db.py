@@ -198,6 +198,11 @@ def insert_sample():
     db.session.execute(db.delete(Modul))
     db.session.execute(db.delete(Studiengang))
 
+    #Gizem - Guides, Abschnitte, Guidepunkte löschen
+    db.session.execute(db.delete(GuidePunkt))
+    db.session.execute(db.delete(GuideAbschnitt))
+    db.session.execute(db.delete(Guide))
+
 
     #Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
     studiengang1 = Studiengang(name='Wirtschaftsinformatik')
@@ -220,6 +225,13 @@ def insert_sample():
         passwort_hash=generate_password_hash('demo1234'),
         studiengang=studiengang1
     )
+
+    #Gizem: Guides, Guide Abschnitte und Guide Stichpunkte
+    guide1 = Guide(phase='Studienstart', titel='Ersti-Guide', beschreibung='Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.', text='Der Studienstart bringt viel Neues mit sich: Gerade als Ersti ist man häufig aufgeregt und hat Schwierigkeiten, sich in der zunächst ungewohnten Umgebung zurechtzufinden. Anders als im Abitur spielt im Studium die Selbstständigkeit eine sehr große Rolle. Jeder wirkt bereits so erfahren, dass man sich fragt, wo man überhaupt anfangen soll. Gleichzeitig traut man sich zu Beginn oft nicht, direkt nach Hilfe zu fragen. Dieser Guide zeigt dir, was in den ersten Wochen besonders wichtig ist und gibt dir Tipps, Tricks und Insider für deinen Studienstart.', pdf_datei='pdf/ersti_guide.pdf')
+    guide2 = Guide(phase='Studienalltag', titel='Module & Prüfungen', beschreibung='Prüfungsvorbereitung, Lernplanung und wichtige Fristen.', text='Nach den ersten Wochen beginnt der typische Uni-Alltag: mehrere Module gleichzeitig, Klausuren, Präsentationen, Projekte und Hausarbeiten. Viele unterschätzen, wie schnell das Semester vergeht und wie viel tatsächlich in dieser Zeit ansteht. Die HWR zeichnet sich besonders durch ihren praxisnahen Studienalltag aus. Dazu gehören neben regulären Klausuren viele Präsentationen und Projekte. Es gibt nicht nur eine Klausurphase, in der lediglich Klausuren geschrieben werden. Häufig musst du parallel verschiedene Projekte koordinieren und nebenbei noch eine Hausarbeit fertigstellen. Dieser Guide zeigt dir, wie du den Überblick behältst und gut durch die Prüfungsphase kommst.', pdf_datei='pdf/module_pruefungen_guide.pdf')
+    guide3 = Guide(phase='Praxisphase', titel='Praktikum', beschreibung='Bewerbung, Praktikumsstellen und hilfreiche Erfahrungen.', text='Viele Studiengänge der HWR Berlin beinhalten ein Praxissemester, in dem du ein Pflichtpraktikum absolvieren musst. So ein Pflichtpraktikum ist für die meisten Studierenden der erste echte Einblick in die Arbeitswelt und in den eigenen Fachbereich. Gleichzeitig ist die Suche nach einem Pflichtpraktikum oft mit zahlreichen Bewerbungen, Bewerbungsgesprächen und vor allem mit strengen Fristen, Formularen und Bürokratie verbunden. Dieser Guide zeigt dir, wo du am besten Stellen findest, was du einreichen musst und worauf du achten solltest.', pdf_datei='pdf/praktikum_guide.pdf')
+    guide4 = Guide(phase='Studienabschluss', titel='Bachelor- und Masterarbeit', beschreibung='Themenfindung, Betreuung, Anmeldung und Studienabschluss.', text='Die Abschlussarbeit ist das größte Projekt in deinem gesamten Studienverlauf. Du arbeitest mehrere Wochen oder sogar Monate eigenständig an einem wissenschaftlichen Thema. Dabei musst du Fristen einhalten, Formalien beachten und viel Selbstdisziplin mitbringen. Dieser Guide zeigt dir, wie du ein Thema und eine Betreuung findest, worauf du bei der Anmeldung achten solltest und vor allem wo du Unterstützung findest.', pdf_datei='pdf/bachelor_masterarbeit_guide.pdf')
+
 
     db.session.add_all([studiengang1, studiengang2, studiengang3,
                         modul1, modul2, modul3, modul4,
