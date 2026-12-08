@@ -3,18 +3,17 @@ from werkzeug.security import generate_password_hash
 
 
 #Beispieldaten für die Tabellen
+
+#Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
 def insert_base_data():
-    #Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
     studiengang1 = Studiengang(name='Wirtschaftsinformatik')
     studiengang2 = Studiengang(name='Betriebswirtschaftslehre')
     studiengang3 = Studiengang(name='Wirtschaftsrecht')
-
 
     modul1 = Modul(name='Datenbanken')
     modul2 = Modul(name='Programmierung')
     modul3 = Modul(name='Statistik')
     modul4 = Modul(name='Rechnungswesen')
-
 
     #Demo-Benutzer zum Testen (E-Mail: demo@stud.hwr-berlin.de | Passwort:demo1234)
     benutzer1 = Benutzer(
@@ -32,9 +31,62 @@ def insert_base_data():
                             modul1, modul2, modul3, modul4,
                             benutzer1])      
 
+#Sophia: Beispieldaten für Kategorien, Beiträge, Antworten und Gruppenlinks
+def insert_community():
 
+
+
+
+
+
+ # Kategorien
+    kategorie1 = Kategorie(name='Studium')
+    kategorie2 = Kategorie(name='Prüfungen')
+    kategorie3 = Kategorie(name='Organisation')
+
+
+ # Fragenforum
+    beitrag1 = Beitrag(
+        text='Wie melde ich mich für Prüfungen an?',
+        kategorie=kategorie2,
+        benutzer=benutzer1
+    )
+
+    beitrag2 = Beitrag(
+        text='Wo finde ich meinen Stundenplan?',
+        kategorie=kategorie3,
+        benutzer=benutzer1
+    )
+
+  # Antworten
+    antwort1 = Antwort(
+        text='Die Prüfungsanmeldung erfolgt über das Hochschulportal.',
+        beitrag=beitrag1,
+        benutzer=benutzer1
+    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Gizem: Guides, Guide Abschnitte und Guide Stichpunkte
 def insert_guides():  
-    #Gizem: Guides, Guide Abschnitte und Guide Stichpunkte
     #Guides
     guide1 = Guide(phase='Studienstart', titel='Ersti-Guide', beschreibung='Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.', text='Der Studienstart bringt viel Neues mit sich: Gerade als Ersti ist man häufig aufgeregt und hat Schwierigkeiten, sich in der zunächst ungewohnten Umgebung zurechtzufinden. Anders als im Abitur spielt im Studium die Selbstständigkeit eine sehr große Rolle. Jeder wirkt bereits so erfahren, dass man sich fragt, wo man überhaupt anfangen soll. Gleichzeitig traut man sich zu Beginn oft nicht, direkt nach Hilfe zu fragen. Dieser Guide zeigt dir, was in den ersten Wochen besonders wichtig ist und gibt dir Tipps, Tricks und Insider für deinen Studienstart.', pdf_datei='pdf/ersti_guide.pdf')
     guide2 = Guide(phase='Studienalltag', titel='Module & Prüfungen', beschreibung='Prüfungsvorbereitung, Lernplanung und wichtige Fristen.', text='Nach den ersten Wochen beginnt der typische Uni-Alltag: mehrere Module gleichzeitig, Klausuren, Präsentationen, Projekte und Hausarbeiten. Viele unterschätzen, wie schnell das Semester vergeht und wie viel tatsächlich in dieser Zeit ansteht. Die HWR zeichnet sich besonders durch ihren praxisnahen Studienalltag aus. Dazu gehören neben regulären Klausuren viele Präsentationen und Projekte. Es gibt nicht nur eine Klausurphase, in der lediglich Klausuren geschrieben werden. Häufig musst du parallel verschiedene Projekte koordinieren und nebenbei noch eine Hausarbeit fertigstellen. Dieser Guide zeigt dir, wie du den Überblick behältst und gut durch die Prüfungsphase kommst.', pdf_datei='pdf/module_pruefungen_guide.pdf')
