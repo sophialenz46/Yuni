@@ -118,7 +118,7 @@
 
                                 {# TODO: Kein Kontakt beim eigenen Angebot.
                                    Einkommentieren, wenn das Login den angemeldeten Benutzer fertig ist.#}
-                                {% if  current_user and current_user.id == tutor.id %}
+                                {% if  aktueller_benutzer and aktueller_benutzer.id == tutor.id %}
                                     <p>Dies ist dein Angebot.</p>
                                 {% else %}
                                 
@@ -127,7 +127,7 @@
                                     <p>E-Mail: {{ tutor.email }}</p>
                                     <a href="mailto:{{ tutor.email }}">E-Mail senden</a>
                                 </details>
-                                {# {% endif %} #}
+                                {% endif %} 
                             </li>
                             {% else %}
                             <li>Keine Nachhilfeangebote gefunden.</li>

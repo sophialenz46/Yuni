@@ -14,17 +14,19 @@ bp = Blueprint('nachhilfe', __name__)
 
 # - Routen für die Nachhilfe-Seiten ----------------------------------
 @bp.route('/nachhilfe/anbieten', methods=['GET', 'POST'])
+@login_required
 def nachhilfe_anbieten(): 
+    benutzer = aktueller_benutzer()
     form = AngebotForm() # neues Formularobjekt erstellen
     if request.method == 'GET':
-        return render_template('nachhilfe_anbieten.html', form=form)
+        return render_template('nachhilfe_anbieten.html', form=form, aktueller_benutzer=benutzer)
         # Formularobjekt an die HTML-Datei übergeben, damit die Felder angezeigt werden
     else:  # request.method == 'POST'
         # Formular wurde abgeschickt -> übermittelten Daten überprüfen
         if form.validate():
             angebot = Angebot( # neues Datenbankobjekt erstellen
-                benutzer_id=1,  
-                # TODO: eingeloggten Benutzer nehmen (erst wenn Login fertig ist)
+                benutzer_id=benutzer.id,
+                studiengang_id=benutzer.studiengang_id,
                 titel=form.titel.data,
                 beschreibung=form.beschreibung.data,
                 lernformat=form.lernformat.data,
@@ -38,10 +40,11 @@ def nachhilfe_anbieten():
         else:
             # Seite neu anzeigen statt umleiten → Eingaben bleiben erhalten
             flash('Angebot nicht erstellt: Bitte prüfe deine Eingaben.', 'warning')
-    return render_template('nachhilfe_anbieten.html', form=form)
+    return render_template('nachhilfe_anbieten.html', form=form, aktueller_benutzer=benutzer)
 
 
 @bp.route('/nachhilfe/suchen')
+@login_required
 def nachhilfe_suchen():
     # Aktive Angebote zusammen mit der Person laden, die sie erstellt hat
     angebote = db.session.execute(
@@ -49,7 +52,7 @@ def nachhilfe_suchen():
         .join(Benutzer, Angebot.benutzer_id == Benutzer.id)
         .where(Angebot.aktiv == True)
     ).all()
-    return render_template('nachhilfe_suchen.html', angebote=angebote)
+    return render_template('nachhilfe_suchen.html', angebote=angebote, aktueller_benutzer=aktueller_benutzer())
 
 
 # ----- NACHHILFE ANBIETEN -----------------------------------------
