@@ -36,14 +36,16 @@ class Antwort(db.Model):
 
 #Tabelle GruppenLink
 class GruppenLink(db.Model):
+    __tablename__ = 'gruppenLink'
+
     id = db.Column(db.Integer, primary_key=True)
     link = db.Column(db.String, nullable=False, unique=True)
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=False)
     benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
    
-    kategorie = db.relationship('Kategorie', back_populates='gruppen_links')
-    benutzer = db.relationship('Benutzer', back_populates='gruppen_links')
-    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppen_link', back_populates='favoriten_gruppen_links')
+    kategorie = db.relationship('Kategorie', back_populates='gruppenLinks')
+    benutzer = db.relationship('Benutzer', back_populates='gruppenLinks')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppenLink', back_populates='favoriten_gruppenLinks')
 
 
 #Tabelle Kategorie
@@ -52,7 +54,7 @@ class Kategorie(db.Model):
     name = db.Column(db.String, nullable=False, unique=True)
  
     beitraege = db.relationship('Beitrag', back_populates='kategorie')
-    gruppen_links = db.relationship('GruppenLink', back_populates='kategorie')
+    gruppenLinks = db.relationship('GruppenLink', back_populates='kategorie')
     angebote = db.relationship('Angebot', back_populates='kategorie')
 
 
@@ -89,8 +91,8 @@ class Benutzer(db.Model):
     angebote = db.relationship('Angebot', back_populates='benutzer')
     beitraege = db.relationship('Beitrag', back_populates='benutzer')
     antworten = db.relationship('Antwort', back_populates='benutzer')
-    gruppen_links = db.relationship('GruppenLink', back_populates='benutzer')
-    favoriten_gruppen_links = db.relationship('GruppenLink', secondary='benutzer_gruppen_link', back_populates='favoriten_benutzer')
+    gruppenLinks = db.relationship('GruppenLink', back_populates='benutzer')
+    favoriten_gruppenLinks = db.relationship('GruppenLink', secondary='benutzer_gruppenLink', back_populates='favoriten_benutzer')
     favoriten_angebote = db.relationship('Angebot', secondary='benutzer_angebot', back_populates='favoriten_benutzer')
     favoriten_beitraege = db.relationship('Beitrag', secondary='benutzer_beitrag', back_populates='favoriten_benutzer')
 
@@ -151,9 +153,9 @@ class Guide(db.Model):
 
 #Tabelle Favoriten - Benutzer und Gruppenlinks
 benutzer_gruppenLink = db.Table(
-    'benutzer_gruppen_link',
+    'benutzer_gruppenLink',
     db.Column('benutzer_id', db.Integer, db.ForeignKey('benutzer.id'), primary_key=True),
-    db.Column('gruppen_link_id', db.Integer, db.ForeignKey('gruppen_link.id'), primary_key=True)
+    db.Column('gruppenLink_id', db.Integer, db.ForeignKey('gruppenLink.id'), primary_key=True)
 )
 
 
@@ -227,6 +229,5 @@ def insert_sample():
     insert_community()
     insert_guides()
     
-
     #Alle Änderungen speichern
     db.session.commit()

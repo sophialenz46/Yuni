@@ -37,8 +37,8 @@ direction TB
     Guide ||--o{ GuideAbschnitt : beinhaltet
     GuideAbschnitt ||--o{ GuidePunkt : beinhaltet
 
-    Benutzer ||--o{ benutzer_gruppen_link : favorisiert
-    GruppenLink ||--o{ benutzer_gruppen_link : gespeichert
+    Benutzer ||--o{ benutzer_gruppenLink : favorisiert
+    GruppenLink ||--o{ benutzer_gruppenLink : gespeichert
 
     Benutzer ||--o{ benutzer_angebot : favorisiert
     Angebot ||--o{ benutzer_angebot : gespeichert
@@ -131,9 +131,9 @@ direction TB
         string pdf_datei
     }
 
-    benutzer_gruppen_link {
+    benutzer_gruppenLink {
         int benutzer_id PK, FK
-        int gruppen_link_id PK, FK
+        int gruppenLink_id PK, FK
     }
 
     benutzer_angebot {
