@@ -227,7 +227,7 @@ def insert_sample():
     #Beispieldaten hinzufügen
     insert_base_data()
     insert_community()
-    insert_guides()
+    insert_dd06_test_data()
     
     #Alle Änderungen speichern
     db.session.commit()
