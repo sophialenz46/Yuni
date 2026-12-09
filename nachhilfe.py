@@ -5,7 +5,8 @@ from flask_wtf import FlaskForm
 from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField, SubmitField
 from wtforms.validators import InputRequired, Length, NumberRange
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
-from db import db, Angebot, Benutzer
+from sqlalchemy import or_
+from db import db, Angebot, Benutzer, Modul
 
 
 # Blueprint für nachhilfe erstellen
@@ -46,12 +47,8 @@ def nachhilfe_anbieten():
 @bp.route('/nachhilfe/suchen')
 @login_required
 def nachhilfe_suchen():
-    # Aktive Angebote zusammen mit der Person laden, die sie erstellt hat
-    angebote = db.session.execute(
-        db.select(Angebot, Benutzer)
-        .join(Benutzer, Angebot.benutzer_id == Benutzer.id)
-        .where(Angebot.aktiv == True)
-    ).all()
+    # Gefilterte Angebote laden; request.args enthält die Werte aus der Adresszeile
+    angebote = filter_angebote(request.args)
     return render_template('nachhilfe_suchen.html', angebote=angebote, aktueller_benutzer=aktueller_benutzer())
 
 
@@ -75,6 +72,9 @@ class AngebotForm(FlaskForm):
 # - Initialen, Name, „HWR Berlin – Studiengang“ (Benutzer.hochschule + Studiengang.name),
 #   Beschreibung, Tags/Kategorie, Preis, Lernformat
 
+
+
+
 # ----- NACHHILFE SUCHEN -----------------------------
 # TODO: 
 # - Filterfunktion filter_angebote(params) bauen, die nur aktive Angebote lädt
@@ -83,4 +83,51 @@ class AngebotForm(FlaskForm):
 # - Anzahl der Treffer anzeigen
 
 # Später: API, Warten auf Login (Amine), DD03, DD04
+
+def filter_angebote(params):
+    abfrage = (
+        db.select(Angebot, Benutzer)
+        .join(Benutzer, Angebot.benutzer_id == Benutzer.id)
+        .outerjoin(Modul, Angebot.modul_id == Modul.id)
+        .where(Angebot.aktiv == True)
+    )
+
+    # Freitextsuche in Titel, Beschreibung und Modulname
+    suchtext = params.get('q', '').strip()
+    if suchtext:
+        muster = f'%{suchtext}%'
+        abfrage = abfrage.where(or_(
+            Angebot.titel.ilike(muster),
+            Angebot.beschreibung.ilike(muster),
+            Modul.name.ilike(muster),
+        ))
+
+    # Kategorie, Studiengang, Modul: kommen als ID. type=int ergibt None,
+    # wenn nichts oder etwas anderes als eine Zahl gewählt ist; dann wird nicht gefiltert.
+    kategorie_id = params.get('Kategorie', type=int)
+    if kategorie_id is not None:
+        abfrage = abfrage.where(Angebot.kategorie_id == kategorie_id)
+
+    studiengang_id = params.get('Studiengang', type=int)
+    if studiengang_id is not None:
+        abfrage = abfrage.where(Angebot.studiengang_id == studiengang_id)
+
+    modul_id = params.get('Modul', type=int)
+    if modul_id is not None:
+        abfrage = abfrage.where(Angebot.modul_id == modul_id)
+
+
+    # Lernformat
+    lernformat = params.get('Lernformat', '')
+    if lernformat in ('online', 'praesenz'):
+        abfrage = abfrage.where(Angebot.lernformat.in_([lernformat, 'both']))
+
+    # Preis: Höchstpreis pro Stunde
+    max_preis = params.get('Preis', type=float)
+    if max_preis is not None:
+        abfrage = abfrage.where(Angebot.preis <= max_preis)
+
+    # Angebotanzeige: Neueste Angebote zuerst
+    abfrage = abfrage.order_by(Angebot.erstellt_am.desc())
+    return db.session.execute(abfrage).all()
 
