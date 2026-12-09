@@ -23,7 +23,7 @@
 <p>
 {{ guide.text }} 
 </p> 
-<a class="pdf-button" href="{{ url_for('static', filename='pdf/ersti_guide.pdf') }}">PDF herunterladen</a>
+<a class="pdf-button" href="{{ url_for('static', filename=guide.pdf_datei) }}">PDF herunterladen</a>
 </div>
 {% for abschnitt in guide.abschnitte%}
 <h3>{{ abschnitt.titel}}</h3>
