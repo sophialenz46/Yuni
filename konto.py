@@ -54,7 +54,34 @@ def profil():
 @bp.route('/einstellungen')
 @login_required
 def einstellungen():
-    return render_template('einstellungen.html')
+    return render_template('einstellungen.html', aktueller_benutzer=aktueller_benutzer())
+
+
+#Formular "Name ändern" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/name', methods=['GET', 'POST'])
+@login_required
+def name_aendern():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        vorname = request.form.get('vorname')
+        nachname = request.form.get('nachname')
+
+        #Beide Felder müssen ausgefüllt sein
+        if not vorname or not nachname:
+            flash('Bitte gib Vor- und Nachnamen ein.', 'warning')
+        else:
+            #Neue Werte am Benutzer setzen und in der Datenbank speichern
+            benutzer.vorname = vorname
+            benutzer.nachname = nachname
+            db.session.add(benutzer)
+            db.session.commit()
+            flash('Dein Name wurde geändert.', 'success')
+        return redirect(url_for('konto.einstellungen'))
+
 
 
 @bp.route('/registrieren', methods=['GET', 'POST'])

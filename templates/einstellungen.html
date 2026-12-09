@@ -14,15 +14,15 @@
 <section class="einstellungen-box">
     <h3>Name ändern</h3>
 
-    <form action="{{ url_for('konto.einstellungen') }}" method="post">
+    <form action="{{ url_for('konto.name_aendern') }}" method="post">
 
         <!-- Vorname -->
         <label for="vorname">Vorname:</label>
-        <input type="text" id="vorname" name="vorname">
+        <input type="text" id="vorname" name="vorname" value="{{ aktueller_benutzer.vorname }}">
 
         <!-- Nachname -->
         <label for="nachname">Nachname:</label>
-        <input type="text" id="nachname" name="nachname">
+        <input type="text" id="nachname" name="nachname" value="{{ aktueller_benutzer.nachname }}">
 
         <!-- Absenden -->
         <button type="submit" class="button">NAME SPEICHERN</button>
