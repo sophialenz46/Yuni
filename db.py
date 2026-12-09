@@ -18,9 +18,9 @@ class Beitrag(db.Model):
    
     kategorie = db.relationship('Kategorie', back_populates='beitraege')
     benutzer = db.relationship('Benutzer', back_populates='beitraege')
-    antworten = db.relationship('Antwort', back_populates='beitrag', cascade='all, delete')
+    antworten = db.relationship('Antwort', back_populates='beitrag')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_beitrag', back_populates='favoriten_beitraege')
-
+    geloescht = db.Column(db.Boolean, default=False, nullable=False)
 
 #Tabelle Antwort  
 class Antwort(db.Model):
@@ -32,7 +32,7 @@ class Antwort(db.Model):
     
     beitrag = db.relationship('Beitrag', back_populates='antworten')
     benutzer = db.relationship('Benutzer', back_populates='antworten')
-
+geloescht = db.Column(db.Boolean, default=False, nullable=False)
 
 #Tabelle GruppenLink
 class GruppenLink(db.Model):
@@ -46,7 +46,7 @@ class GruppenLink(db.Model):
     kategorie = db.relationship('Kategorie', back_populates='gruppenLinks')
     benutzer = db.relationship('Benutzer', back_populates='gruppenLinks')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppenLink', back_populates='favoriten_gruppenLinks')
-
+geloescht = db.Column(db.Boolean, default=False, nullable=False)
 
 #Tabelle Kategorie
 class Kategorie(db.Model):
@@ -118,7 +118,7 @@ class Angebot(db.Model):
     studiengang = db.relationship('Studiengang', back_populates='angebote')
     kategorie = db.relationship('Kategorie', back_populates='angebote')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
-
+geloescht = db.Column(db.Boolean, default=False, nullable=False)
 
 #Tabelle GuideAbschnitt in den Guides
 class GuideAbschnitt(db.Model):
