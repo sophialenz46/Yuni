@@ -13,17 +13,17 @@
 {% endblock %}
 
 {% block CONTENT %}
-{% for guide in guides %}
 <div class ="guide-box"> 
+{% for guide in guides %}
    <div class="guide-karte">
-                          <p class="etikett">{guide.phase}</p>
-                          <h3>{guide.titel}</h3>
-                          <p class = "beschreibung">{guide.phase.}</p>
+                          <p class="etikett">{{guide.phase}}</p>
+                          <h3>{{guide.titel}}</h3>
+                          <p class = "beschreibung">{{guide.beschreibung}}</p>
                           <div class="link-bereich">
                           <a href="{{ url_for('guides.guide', id=guide.id) }}">Guide ansehen →</a>
                           </div>
    </div>
-</div>
 {% endfor %}
+</div>
 {% endblock %}
 
