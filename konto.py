@@ -84,6 +84,35 @@ def name_aendern():
 
 
 
+#Formular "Benutzername ändern" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/benutzername', methods=['GET', 'POST'])
+@login_required
+def benutzername_aendern():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite, also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        benutzername = request.form.get('benutzername')
+
+        #Feld muss ausgefüllt sein, der Name muss neu und noch frei sein
+        if not benutzername:
+            flash('Bitte gib einen Benutzernamen ein.', 'warning')
+        elif benutzername == benutzer.benutzername:
+            flash('Das ist schon dein Benutzername.', 'warning')
+        elif db.session.execute(db.select(Benutzer).filter_by(benutzername=benutzername)).scalar() is not None:
+            flash('Dieser Benutzername ist schon vergeben.', 'warning')
+        else:
+            #Neuen Benutzernamen setzen und in der Datenbank speichern
+            benutzer.benutzername = benutzername
+            db.session.add(benutzer)
+            db.session.commit()
+            flash('Dein Benutzername wurde geändert.', 'success')
+        return redirect(url_for('konto.einstellungen'))
+
+
+
 @bp.route('/registrieren', methods=['GET', 'POST'])
 def registrieren():
     if request.method == 'GET':

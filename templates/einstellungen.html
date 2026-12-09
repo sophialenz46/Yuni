@@ -31,7 +31,24 @@
 </section>
 
 
-<!-- Kasten 2 Passwort ändern -->
+<!-- Kasten 2 Benutzername ändern -->
+<section class="einstellungen-box">
+    <h3>Benutzername ändern</h3>
+
+    <form action="{{ url_for('konto.benutzername_aendern') }}" method="post">
+
+        <!-- Benutzername -->
+        <label for="benutzername">Benutzername:</label>
+        <input type="text" id="benutzername" name="benutzername" value="{{ aktueller_benutzer.benutzername }}">
+
+        <!-- Absenden -->
+        <button type="submit" class="button">BENUTZERNAMEN SPEICHERN</button>
+
+    </form>
+</section>
+
+
+<!-- Kasten 3 Passwort ändern -->
 <section class="einstellungen-box">
     <h3>Passwort ändern</h3>
 
@@ -52,7 +69,7 @@
 </section>
 
 
-<!-- Kasten 3 Konto löschen -->
+<!-- Kasten 4 Konto löschen -->
 <section class="loeschen-box">
     <h3>Konto löschen</h3>
 
