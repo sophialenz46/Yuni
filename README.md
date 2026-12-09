@@ -7,7 +7,7 @@ Dieser Branch diente als Test für **Option 4 „Link to an external chat (Micro
 der Design Decision
 [DD-02: How to contact tutors](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-02.md).
 
-Es sollte geprüft werden, ob Studierende chatten können, **ohne dass wir selbst einen Chat programmieren**. Da die HWR Berlin allen Studierenden Microsoft Teams bereitstellt, wurde ein Link getestet, der direkt einen Teams-Chat mit der anbietenden Person öffnen soll.
+Der Chat bezieht sich auf die Kontaktaufnahme von Studierenden an die Tutoren. Es sollte geprüft werden, ob Studierende chatten können, **ohne dass wir selbst einen Chat programmieren**. Da die HWR Berlin allen Studierenden Microsoft Teams bereitstellt, wurde ein Link getestet, der direkt einen Teams-Chat mit der anbietenden Person öffnen soll.
 
 Die Option sollte ausprobiert werden, **ohne `main` zu verändern**. Testdaten und der
 Teams-Link sollten nicht im eigentlichen Projekt landen, solange nicht klar ist, ob die
