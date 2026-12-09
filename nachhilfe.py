@@ -81,7 +81,6 @@ class AngebotForm(FlaskForm):
 
 
 # ----- NACHHILFE SUCHEN -----------------------------
-# TODO: Später: API, Warten auf Login (Amine), DD03, DD04
 
 def filter_angebote(params):
     abfrage = (
