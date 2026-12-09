@@ -200,7 +200,7 @@ def init():
 
 def insert_sample():
 
-    from beispieldaten import insert_base_data, insert_community 
+    from beispieldaten import insert_base_data, insert_community, insert_dd06_test_data 
 
     #Verbindungstabellen löschen
     db.session.execute(db.delete(benutzer_gruppenLink))

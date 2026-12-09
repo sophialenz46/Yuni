@@ -84,6 +84,59 @@ def insert_community():
 
 
 
+# Zusätzliche Testdaten für DD-06
+def insert_dd06_test_data():
+
+    # Vorhandenen Demo-Benutzer abrufen
+    benutzer1 = db.session.execute(
+        db.select(Benutzer).filter_by(benutzername='demo')
+    ).scalars().one()
+
+    # Zweiten Demo-Benutzer erstellen
+    benutzer2 = Benutzer(
+        benutzername='demo2',
+        vorname='Lisa',
+        nachname='Test',
+        email='demo2@example.com',
+        passwort_hash=generate_password_hash('demo1234'),
+        studiengang=benutzer1.studiengang
+    )
+
+    db.session.add(benutzer2)
+
+    # Vorhandenen Beitrag abrufen
+    beitrag1 = db.session.execute(
+        db.select(Beitrag).filter_by(
+            text='Wie melde ich mich für Prüfungen an?'
+        )
+    ).scalars().one()
+
+    # Antwort dem zweiten Benutzer zuordnen
+    antwort1 = beitrag1.antworten[0]
+    antwort1.benutzer = benutzer2
+
+    # Vorhandenen Gruppenlink abrufen
+    gruppenLink1 = db.session.execute(
+        db.select(GruppenLink)
+    ).scalars().one()
+
+    # Nachhilfeangebot erstellen
+    angebot1 = Angebot(
+        titel='Nachhilfe in Datenbanken',
+        beschreibung='Unterstützung bei SQL.',
+        lernformat='Online',
+        preis=15.0,
+        aktiv=True,
+        benutzer=benutzer1
+    )
+
+    db.session.add(angebot1)
+
+    # Favoriten des zweiten Benutzers
+    benutzer2.favoriten_beitraege.append(beitrag1)
+    benutzer2.favoriten_gruppenLinks.append(gruppenLink1)
+    benutzer2.favoriten_angebote.append(angebot1)
+
 
 
 
