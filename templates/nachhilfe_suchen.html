@@ -24,77 +24,65 @@
                Flask-Route nachhilfe_suchen.
                Die Suchparameter werden über die URL übertragen. #}
             <form action="{{ url_for('nachhilfe.nachhilfe_suchen') }}" method="get">
-            {# Filterbox:
-               Enthält die Such- und Filtermöglichkeiten,
-               mit denen die Nachhilfeangebote eingegrenzt werden können. #}
+            {# Filterbox #}
             <div class="Filterbox">
               
-                {# Kategorie:
-                   Ermöglicht die Einschränkung der Suche
-                   auf einen bestimmten Themenbereich. #}
+                {# Kategorie #}
                 <label for="Kategorie">Kategorie:</label>
                 <select name="Kategorie" id="Kategorie">
-                    <option>Alle Kategorien</option>
-                    <option>Mathematik</option>
-                    <option>Informatik</option>
-                    <option>Marketing</option>
-                    <option>Management</option>
-                    <option>Sozialwissenschaften</option>
+                    <option value="">Alle Kategorien</option>
+                    {% for kategorie in kategorien %}
+                    <option value="{{ kategorie.id }}" 
+                    {% if request.args.get('Kategorie') == kategorie.id|string %}
+                    selected{% endif %}>{{ kategorie.name }}</option>
+                    {% endfor %}
                 </select>
 
-                {# Studiengang:
-                   Ermöglicht die Filterung der Angebote
-                   nach dem ausgewählten Studiengang. #}
+                {# Studiengang #}
                 <label for="Studiengang">Studiengang:</label>
                 <select name="Studiengang" id="Studiengang">
-                    <option>Alle Studiengänge</option>
-                    <option>BWL</option>
-                    <option>WI</option>
-                    <option>Medieninformatik</option>
+                    <option value="">Alle Studiengänge</option>
+                    {% for studiengang in studiengaenge %}
+                    <option value="{{ studiengang.id }}" 
+                    {% if request.args.get('Studiengang') == studiengang.id|string %}
+                    selected{% endif %}>{{ studiengang.name }}</option>
+                    {% endfor %}
                 </select>
 
-                {# Modul:
-                   Ermöglicht die Einschränkung der Suchergebnisse
-                   auf ein bestimmtes Modul. #}
+                {# Modul #}
                 <label for="Modul">Modul:</label>
                 <select name="Modul" id="Modul">
-                    <option>Alle Module</option>
-                    <option>Mathematik I</option>
-                    <option>Programmieren – Grundlagen</option>
-                    <option>Marketing – Grundlagen</option>
+                    <option value="">Alle Module</option>
+                    {% for modul in module %}
+                    <option value="{{ modul.id }}" 
+                    {% if request.args.get('Modul') == modul.id|string %}
+                    selected{% endif %}>{{ modul.name }}</option>
+                    {% endfor %}
                 </select>
 
-                {# Lernformat:
-                   Ermöglicht die Filterung nach dem gewünschten
-                   Lernformat. #}
+                {# Lernformat #}
                 <label for="Lernformat">Lernformat:</label>
                 <select name="Lernformat" id="Lernformat">
-                    <option>Alle Formate</option>
-                    <option>Online</option>
-                    <option>In Präsenz</option>
+                    <option value="">Alle Formate</option>
+                    <option value="online">Online</option>
+                    <option value="praesenz">In Präsenz</option>
                 </select>
 
-                {# Preis:
-                   Ermöglicht die Einschränkung der Suchergebnisse
-                   anhand verschiedener Preisbereiche. #}
+                {# Preis #}
                 <label for="Max. Preis">Preis:</label>
                 <select name="Preis" id="Preis">
-                    <option>Alle Preise</option>
-                    <option>0-10€</option>
-                    <option>10-20€</option>
-                    <option>20-30€</option>
-                    <option>30-40€</option>
-                    <option>40-50€</option>
+                    <option value="">Alle Preise</option>
+                    {% for preis in [10, 20, 30, 40, 50] %}
+                    <option value="{{ preis }}" {% if request.args.get('Preis') == preis|string %}selected{% endif %}>bis {{ preis }} €</option>
+                    {% endfor %}
                 </select>
 
-            {# Filter zurücksetzen:
-               Link auf die Suchseite ohne Filter. #}
+            {# Filter zurücksetzen #}
             <div class="Filter-zurücksetzen">
                 <a href="{{ url_for('nachhilfe.nachhilfe_suchen') }}" class="zurücksetzen">Filter zurücksetzen</a>
             </div>
 
-            {# Suchfeld:
-               Enthält den Button zum Absenden der Suchanfrage. #}
+            {# Suchfeld #}
             <div class="Suchfeld">
                 <button class="suchen" type="submit">Suchen</button>
             </div>
@@ -105,19 +93,19 @@
 
                     {# Freie Suche nach einem Begriff #}
                     <label for="site-search">Suchbegriff:</label>
-                    <input type="search" id="site-search" name="q" placeholder="Suchbegriff eingeben...">
+                    <input type="search" id="site-search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Suchbegriff eingeben...">
 
                     {# Gefundene Angebote aus der Datenbank #}
                     <div class="Suchergebnisse">
                         <h3>Suchergebnisse:</h3>
+                        <p>{{ anzahl }} {{ 'Angebot' if anzahl == 1 else 'Angebote' }} gefunden</p>
                         <ul>
                             {% for angebot, tutor in angebote %}
                             <li>
                                 <h4>{{ angebot.titel }}</h4>
                                 <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
 
-                                {# TODO: Kein Kontakt beim eigenen Angebot.
-                                   Einkommentieren, wenn das Login den angemeldeten Benutzer fertig ist.#}
+                                {# Kein Kontakt beim eigenen Angebot #}
                                 {% if  aktueller_benutzer and aktueller_benutzer.id == tutor.id %}
                                     <p>Dies ist dein Angebot.</p>
                                 {% else %}
