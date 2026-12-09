@@ -10,7 +10,6 @@
    von Nachhilfe ein. #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfe_anbieten.css') }}">{% endblock %}  
 
-{# Definiert die Überschrift im Header-Bereich. #}
 {% block HEADER %}
 <div class="Seitenkopf">
     <p>Studis helfen Studis</p>
@@ -41,9 +40,7 @@
                 </div>
 
             
-                {# Studiengang:
-                   Schreibgeschützt; wird gefüllt, sobald es einen Login gibt.
-                   Die Checkbox soll den Studiengang ausblenden. #}
+                {# Studiengang #}
                 <div class="studiengang">
                      <label for="studiengang">Studiengang:</label>
 
@@ -56,6 +53,7 @@
                         <input type="checkbox"
                             name="studiengang_ausblenden"
                             value="1">
+                            {% if form.studiengang_ausblenden.data %}checked{% endif %}
                         Studiengang ausblenden</label>
                 </div>
 

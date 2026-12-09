@@ -2,7 +2,7 @@
 from konto import login_required, aktueller_benutzer # login
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_wtf import FlaskForm
-from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField, SubmitField
+from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField, SubmitField, BooleanField
 from wtforms.validators import InputRequired, Length, NumberRange
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
@@ -27,7 +27,7 @@ def nachhilfe_anbieten():
         if form.validate():
             angebot = Angebot( # neues Datenbankobjekt erstellen
                 benutzer_id=benutzer.id,
-                studiengang_id=benutzer.studiengang_id,
+                studiengang_id=None if form.studiengang_ausblenden.data else benutzer.studiengang_id,
                 titel=form.titel.data,
                 beschreibung=form.beschreibung.data,
                 lernformat=form.lernformat.data,
@@ -58,7 +58,6 @@ def nachhilfe_suchen():
 
 
 # ----- NACHHILFE ANBIETEN -----------------------------------------
-# TODO: Studiengang ausblenden
 
 # Formular zum Anbieten
 class AngebotForm(FlaskForm):
@@ -66,7 +65,7 @@ class AngebotForm(FlaskForm):
     beschreibung = TextAreaField(validators=[InputRequired(), Length(max=500)])
     lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Beide')], validators=[InputRequired()])
     preis = DecimalField(places=2, validators=[InputRequired(), NumberRange(min=5, max=50)])
-    # TODO nach DD-03: modul_id = SelectField(coerce=int, choices=[], validate_choice=False)
+    studiengang_ausblenden = BooleanField()
     submit = SubmitField('Angebot erstellen')
 
 
