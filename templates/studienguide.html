@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block TITLE %}Ersti-Guide{% endblock %}
+{% block TITLE %}Studienguides: {{ guide.titel }}{% endblock %}
 
 {% block CSS %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style_studienguides.css') }}">
@@ -9,11 +9,11 @@
 {% block HEADER %}
 <a href="{{ url_for('guides.guides') }}">← Alle Guides</a>
 
-<p class="etikett">Studienstart</p> <!--später guide.phase-->
+<p class="etikett">{{ guide.phase }}</p>
 
-<h2> Ersti-Guide </h2> <!--später guide.titel-->
+<h2>{{ guide.titel }}</h2>
 
-<p> Stundenplan, Campus, Prüfungsanmeldung und erste Kontakte.</p>
+<p> {{guide.beschreibung}}</p>
 {% endblock %}
 
 {% block CONTENT %}
@@ -22,7 +22,7 @@
 
 <div class="guide-karte"> 
 <p>
-Platzhalter für kurzen Einleitungstext 
+{{ guide.text }} 
 </p> 
 <a class="pdf-button" href="{{ url_for('static', filename='pdf/#.pdf') }}">PDF herunterladen</a>
 </div>
