@@ -112,6 +112,37 @@ def benutzername_aendern():
         return redirect(url_for('konto.einstellungen'))
 
 
+#Formular "Passwort ändern" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/passwort', methods=['GET', 'POST'])
+@login_required
+def passwort_aendern():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite, also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        passwort_alt = request.form.get('passwort_alt')
+        passwort_neu = request.form.get('passwort_neu')
+
+        #Beide Felder ausgefüllt, altes Passwort richtig, neues mind. 8 Zeichen und anders als das alte
+        if not passwort_alt or not passwort_neu:
+            flash('Bitte fülle beide Felder aus.', 'warning')
+        elif not check_password_hash(benutzer.passwort_hash, passwort_alt):
+            flash('Das aktuelle Passwort ist falsch.', 'warning')
+        elif len(passwort_neu) < 8:
+            flash('Das neue Passwort muss mindestens 8 Zeichen haben.', 'warning')
+        elif passwort_neu == passwort_alt:
+            flash('Das neue Passwort muss sich vom aktuellen unterscheiden.', 'warning')
+        else:
+            #Neues Passwort hashen und in der Datenbank speichern
+            benutzer.passwort_hash = generate_password_hash(passwort_neu)
+            db.session.add(benutzer)
+            db.session.commit()
+            flash('Dein Passwort wurde geändert.', 'success')
+        return redirect(url_for('konto.einstellungen'))   
+
+
 
 @bp.route('/registrieren', methods=['GET', 'POST'])
 def registrieren():
