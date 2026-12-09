@@ -58,7 +58,7 @@ def nachhilfe_suchen():
 
 
 # ----- NACHHILFE ANBIETEN -----------------------------------------
-# TODO: Testen; DD.03; Studiengang ausblenden
+# TODO: Studiengang ausblenden
 
 # Formular zum Anbieten
 class AngebotForm(FlaskForm):
@@ -81,13 +81,7 @@ class AngebotForm(FlaskForm):
 
 
 # ----- NACHHILFE SUCHEN -----------------------------
-# TODO: 
-# - Filterfunktion filter_angebote(params) bauen, die nur aktive Angebote lädt
-#   → wird von Suche UND API benutzt
-# - Lernformat- und Preis-Filter einbauen
-# - Anzahl der Treffer anzeigen
-
-# Später: API, Warten auf Login (Amine), DD03, DD04
+# TODO: Später: API, Warten auf Login (Amine), DD03, DD04
 
 def filter_angebote(params):
     abfrage = (
