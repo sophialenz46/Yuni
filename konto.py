@@ -1,7 +1,7 @@
 # Amine
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
-from werkzeug.security import check_password_hash
-from db import db, Benutzer
+from werkzeug.security import check_password_hash, generate_password_hash
+from db import db, Benutzer, Studiengang
 from functools import wraps
 
 # Blueprint für konto erstellen
@@ -32,7 +32,13 @@ def login_required(view):
 #Routen für die Konto-Seiten
 @bp.route('/')
 def startseite():
-    return render_template('startseite.html')
+     #Gäste sehen die Startseite, angemeldete Benutzer die Willkommensseite
+    if aktueller_benutzer() is None:
+        return render_template('startseite.html')
+    else:
+        return redirect(url_for('konto.willkommen'))
+
+        
 
 @bp.route('/willkommen')
 @login_required
@@ -48,12 +54,113 @@ def profil():
 @bp.route('/einstellungen')
 @login_required
 def einstellungen():
-    return render_template('einstellungen.html')
+    return render_template('einstellungen.html', aktueller_benutzer=aktueller_benutzer())
 
 
-@bp.route('/registrieren')
+#Formular "Name ändern" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/name', methods=['GET', 'POST'])
+@login_required
+def name_aendern():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        vorname = request.form.get('vorname')
+        nachname = request.form.get('nachname')
+
+        #Beide Felder müssen ausgefüllt sein
+        if not vorname or not nachname:
+            flash('Bitte gib Vor- und Nachnamen ein.', 'warning')
+        else:
+            #Neue Werte am Benutzer setzen und in der Datenbank speichern
+            benutzer.vorname = vorname
+            benutzer.nachname = nachname
+            db.session.add(benutzer)
+            db.session.commit()
+            flash('Dein Name wurde geändert.', 'success')
+        return redirect(url_for('konto.einstellungen'))
+
+
+
+#Formular "Benutzername ändern" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/benutzername', methods=['GET', 'POST'])
+@login_required
+def benutzername_aendern():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite, also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        benutzername = request.form.get('benutzername')
+
+        #Feld muss ausgefüllt sein, der Name muss neu und noch frei sein
+        if not benutzername:
+            flash('Bitte gib einen Benutzernamen ein.', 'warning')
+        elif benutzername == benutzer.benutzername:
+            flash('Das ist schon dein Benutzername.', 'warning')
+        elif db.session.execute(db.select(Benutzer).filter_by(benutzername=benutzername)).scalar() is not None:
+            flash('Dieser Benutzername ist schon vergeben.', 'warning')
+        else:
+            #Neuen Benutzernamen setzen und in der Datenbank speichern
+            benutzer.benutzername = benutzername
+            db.session.add(benutzer)
+            db.session.commit()
+            flash('Dein Benutzername wurde geändert.', 'success')
+        return redirect(url_for('konto.einstellungen'))
+
+
+
+@bp.route('/registrieren', methods=['GET', 'POST'])
 def registrieren():
-    return render_template('registrieren.html')
+    if request.method == 'GET':
+        #Alle Studiengänge für die Auswahlliste holen (alphabetisch sortiert)
+        studiengaenge = db.session.execute(db.select(Studiengang).order_by(Studiengang.name)).scalars()
+        return render_template('registrieren.html', studiengaenge=studiengaenge)
+    else:
+        #request.method == 'POST'
+        #Eingaben aus dem Formular abrufen
+        vorname = request.form.get('vorname')
+        nachname = request.form.get('nachname')
+        benutzername = request.form.get('benutzername')
+        email = request.form.get('email').lower()
+        studiengang_id = request.form.get('studiengang')
+        passwort = request.form.get('passwort')
+
+        #Eingaben prüfen (bei einem Fehler: Meldung und zurück zum Formular)
+        if not vorname or not nachname or not benutzername or not email or not studiengang_id or not passwort:
+            flash('Bitte fülle alle Felder aus.', 'warning')
+        elif not email.endswith('@stud.hwr-berlin.de'):
+            flash('Bitte verwende deine HWR-Mail (@stud.hwr-berlin.de).', 'warning')
+        elif len(passwort) < 8:
+            flash('Das Passwort muss mindestens 8 Zeichen haben.', 'warning')
+        elif db.session.execute(db.select(Benutzer).filter_by(email=email)).scalar() is not None:
+            flash('Diese E-Mail-Adresse ist schon registriert.', 'warning')
+        elif db.session.execute(db.select(Benutzer).filter_by(benutzername=benutzername)).scalar() is not None:
+            flash('Dieser Benutzername ist schon vergeben.', 'warning')
+        else:
+            #Alles in Ordnung: neuen Benutzer anlegen und speichern
+            benutzer = Benutzer(
+                vorname=vorname,
+                nachname=nachname,
+                benutzername=benutzername,
+                email=email,
+                passwort_hash=generate_password_hash(passwort),
+                studiengang_id=int(studiengang_id)
+            )
+            db.session.add(benutzer)
+            db.session.commit()
+
+            #Direkt anmelden und zur Willkommensseite
+            session['benutzer_id'] = benutzer.id
+            flash('Dein Konto wurde erstellt. Willkommen bei Yuni!', 'success')
+            return redirect(url_for('konto.willkommen'))
+
+        return redirect(url_for('konto.registrieren'))
+
+
 
 
 @bp.route('/anmelden', methods=['GET', 'POST'])
@@ -62,7 +169,7 @@ def anmelden():
         return render_template('anmelden.html')
     else:
         #Eingabe aus dem Formular abrufen
-        email = request.form.get('email')
+        email = request.form.get('email').lower()
         passwort = request.form.get('passwort')
 
         #Benutzer mit dieser E-Mail-Adresse suchen

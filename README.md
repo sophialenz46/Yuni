@@ -1,4 +1,6 @@
-# Yuni
+<p align="left">
+  <img src="static/images/yuni_logo.png" alt="Yuni Logo" width="300">
+</p>
 
 Yuni ist eine Webplattform für Studierende, die den
 Studienalltag erleichtert und den Austausch zwischen
@@ -21,6 +23,7 @@ Yuni/
 ├── static/           # CSS-Dateien und Bilder
 ├── templates/        # HTML-Vorlagen
 ├── app.py            # Hauptanwendung
+├── beispieldaten.py  # Beispieldaten für die Datenbank
 ├── community.py      # Community-Bereich
 ├── db.py             # Datenbankanbindung
 ├── guides.py         # Guides-Bereich
