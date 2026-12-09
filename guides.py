@@ -1,6 +1,6 @@
 # Gizem
 from flask import Blueprint, render_template, redirect, url_for, flash
-from db import db, Guide
+from db import db, Guide, GuideAbschnitt, GuidePunkt
 
 # Blueprint für Studienguides erstellen
 bp = Blueprint('guides', __name__)
