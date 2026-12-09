@@ -6,7 +6,7 @@ from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField
 from wtforms.validators import InputRequired, Length, NumberRange
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
-from db import db, Angebot, Benutzer, Modul
+from db import db, Angebot, Benutzer, Modul, Kategorie, Studiengang
 
 
 # Blueprint für nachhilfe erstellen
@@ -49,7 +49,12 @@ def nachhilfe_anbieten():
 def nachhilfe_suchen():
     # Gefilterte Angebote laden; request.args enthält die Werte aus der Adresszeile
     angebote = filter_angebote(request.args)
-    return render_template('nachhilfe_suchen.html', angebote=angebote, aktueller_benutzer=aktueller_benutzer())
+    # Auswahllisten für die Filter
+    kategorien = db.session.execute(db.select(Kategorie).order_by(Kategorie.name)).scalars().all()
+    studiengaenge = db.session.execute(db.select(Studiengang).order_by(Studiengang.name)).scalars().all()
+    module = db.session.execute(db.select(Modul).order_by(Modul.name)).scalars().all()
+    return render_template('nachhilfe_suchen.html', angebote=angebote, anzahl=len(angebote),
+                           kategorien=kategorien, studiengaenge=studiengaenge, module=module, aktueller_benutzer=aktueller_benutzer())
 
 
 # ----- NACHHILFE ANBIETEN -----------------------------------------
