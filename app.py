@@ -3,7 +3,7 @@ from db import db, init, insert_sample
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret_key_just_for_dev_environment'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni.sqlite'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///yuni_dd06_test.sqlite'
 db.init_app(app)
 app.cli.add_command(init)
 
