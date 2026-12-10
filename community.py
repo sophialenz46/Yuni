@@ -1,6 +1,8 @@
 # Sophia
 from flask import Blueprint, render_template
 from db import db, GruppenLink, Kategorie
+from konto import aktueller_benutzer, login_required
+from forms import GruppenTeilenForm
 
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
@@ -22,8 +24,16 @@ def community_links():
         db.select(Kategorie)
     ).all()
 
+    # Formular erstellen und Kategorien zuordnen
+    form = GruppenTeilenForm()
+    form.kategorie.choices = [
+        (kategorie.id, kategorie.name)
+        for kategorie in kategorien
+    ]
+
     return render_template(
         'community_links.html',
         gruppen=gruppen,
-        kategorien=kategorien
+        kategorien=kategorien,
+        form=form
     )
