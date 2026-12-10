@@ -98,6 +98,24 @@ header p {
     margin: 0.8rem 0rem;  
 }
 
+/*Meldungen*/
+.meldung {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-decoration: underline;
+    margin: 1rem 0;
+}
+
+/*Warnung: Schrift in Lachsrot*/
+.warning {
+    color: var(--color-accent1);
+}
+
+/*Erfolg: Schrift in Petrol*/
+.success {
+    color: var(--color-accent2);
+}
+
 /*Footer*/
 footer {
     margin-top: 3rem;
