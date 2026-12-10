@@ -1,6 +1,6 @@
 # Sophia
 from flask import Blueprint, render_template
-from db import db, GruppenLink
+from db import db, GruppenLink, Kategorie
 
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
@@ -10,10 +10,20 @@ bp = Blueprint('community', __name__)
 def community_forum():
     return render_template('community_forum.html')
 
-# WhatsApp-Gruppen aus der Datenbank abrufen
+
+# WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')
 def community_links():
     gruppen = db.session.scalars(
         db.select(GruppenLink)
     ).all()
-    return render_template('community_links.html', gruppen=gruppen)
+
+    kategorien = db.session.scalars(
+        db.select(Kategorie)
+    ).all()
+
+    return render_template(
+        'community_links.html',
+        gruppen=gruppen,
+        kategorien=kategorien
+    )

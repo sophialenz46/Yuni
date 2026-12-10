@@ -70,14 +70,14 @@
            name="gruppenname"
            placeholder="Name der Gruppe" required>
 
-    <label for="gruppen-kategorie">Kategorie:</label>
-    <select id="gruppen-kategorie" name="kategorie">
-        <option>Erstis</option>
-        <option>Kurse</option>
-        <option>Lerngruppen</option>
-        <option>Praktikum</option>
-        <option>Bachelorarbeit</option>
-    </select>
+  <label for="gruppen-kategorie">Kategorie:</label>
+<select id="gruppen-kategorie" name="kategorie" required>
+    {% for kategorie in kategorien %}
+        <option value="{{ kategorie.id }}">
+            {{ kategorie.name }}
+        </option>
+    {% endfor %}
+</select>
 
     <label for="gruppenlink">Gruppenlink:</label>
     <input type="url" id="gruppenlink"
