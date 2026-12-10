@@ -4,6 +4,8 @@ from sqlalchemy import orm
 from datetime import datetime
 from flask.cli import with_appcontext
 
+from beispieldaten import insert_gesuche
+
 
 db = SQLAlchemy()
 
@@ -246,6 +248,7 @@ def insert_sample():
     insert_base_data()
     insert_community()
     insert_guides()
+    insert_gesuche()
     
     #Alle Änderungen speichern
     db.session.commit()

@@ -1,8 +1,41 @@
-from db import db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt
+from db import Gesuch, db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt
 from werkzeug.security import generate_password_hash
 from db import Kategorie, Beitrag, Antwort, GruppenLink
 
 #Beispieldaten für die Tabellen
+
+# Seynabou: dd.04 Beispieldaten für Gesuche
+def insert_gesuche():
+    # Demo-Benutzer abrufen
+    benutzer1 = db.session.execute(
+        db.select(Benutzer).filter_by(benutzername='demo')
+    ).scalars().one()
+
+    # Gesuche erstellen
+    gesuch1 = Gesuch(
+        benutzer_id=benutzer1.id,
+        studiengang_id=benutzer1.studiengang_id,
+        titel='Suche Nachhilfe in Datenbanken',
+        beschreibung='Ich habe Schwierigkeiten mit dem Thema Datenbanken und suche jemanden, der mir helfen kann.',
+        lernformat='Online',
+        max_preis=15.0,
+        aktiv=True
+    )
+
+    gesuch2 = Gesuch(
+        benutzer_id=benutzer1.id,
+        studiengang_id=benutzer1.studiengang_id,
+        titel='Suche Nachhilfe in Statistik',
+        beschreibung='Statistik ist für mich ein schwieriges Fach. Ich suche jemanden, der mir die Grundlagen erklären kann.',
+        lernformat='Präsenz',
+        max_preis=20.0,
+        aktiv=True
+    )
+
+    db.session.add_all([gesuch1, gesuch2])
+
+
+
 
 #Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
 def insert_base_data():
