@@ -124,7 +124,7 @@ class Gesuch(db.Model):
     titel = db.Column(db.String, nullable=False)
     beschreibung = db.Column(db.Text, nullable=False)
     lernformat = db.Column(db.String, nullable=False)
-    preis = db.Column(db.Float, nullable=False)
+    max_preis = db.Column(db.Float, nullable=False)
     aktiv = db.Column(db.Boolean, nullable=False, default=True)
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)

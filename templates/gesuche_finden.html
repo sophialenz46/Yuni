@@ -22,7 +22,7 @@
             <form action="{{ url_for('nachhilfe.nachhilfe_suchen') }}" method="get">
             {# Filterbox #}
             <div class="Filterbox">
-              
+                              
                 {# Kategorie #}
                 <label for="Kategorie">Kategorie:</label>
                 <select name="Kategorie" id="Kategorie">
@@ -94,30 +94,28 @@
                     {# Gefundene Angebote aus der Datenbank #}
                     <div class="Suchergebnisse">
                         <h3>Suchergebnisse:</h3>
-                        <p>{{ anzahl }} {{ 'Angebot' if anzahl == 1 else 'Angebote' }} gefunden</p>
-                        <ul>
-                            {% for angebot, tutor in angebote %}
+                        <p>{{ anzahl }} {{ 'Gesuch' if anzahl == 1 else 'Gesuche' }} gefunden</p>
+                            {% for gesuch, person in gesuche %}
                             <li>
-                                <h4>{{ angebot.titel }}</h4>
-                                <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
+                                <h4>{{ gesuch.titel }}</h4>
+                                <p>{{ person.vorname }} {{ person.nachname }}</p>
+                                <p>{{ gesuch.beschreibung }}</p>
+                                <p>Max. Preis: {{ '%.2f €'|format(gesuch.max_preis) if gesuch.max_preis else 'keine Angabe' }}</p>
 
-                                {# Kein Kontakt beim eigenen Angebot #}
-                                {% if  aktueller_benutzer and aktueller_benutzer.id == tutor.id %}
-                                    <p>Dies ist dein Angebot.</p>
+                                {% if aktueller_benutzer and aktueller_benutzer.id == person.id %}
+                                    <p>Dies ist dein Gesuch.</p>
                                 {% else %}
-                                
-                                <details>
-                                    <summary>Kontakt</summary>
-                                    <p>E-Mail: {{ tutor.email }}</p>
-                                    <a href="mailto:{{ tutor.email }}">E-Mail senden</a>
-                                </details>
-                                {% endif %} 
+                                    <details>
+                                        <summary>Kontakt</summary>
+                                        <p>E-Mail: {{ person.email }}</p>
+                                        <a href="mailto:{{ person.email }}?subject={{ ('Dein Gesuch auf Yuni: ' ~ gesuch.titel)|urlencode }}">E-Mail senden</a>
+                                    </details>
+                                {% endif %}
                             </li>
                             {% else %}
-                            <li>Keine Suchangebote gefunden.</li>
+                            <li>Noch keine Gesuche vorhanden.</li>
                             {% endfor %}
-                        </ul>
-                    </div>
+                        </div>
                 </div>
             </form>
 
