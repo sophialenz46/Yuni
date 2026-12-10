@@ -1,4 +1,3 @@
-
 import click
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
@@ -200,7 +199,7 @@ def init():
 
 def insert_sample():
 
-    from beispieldaten import insert_base_data, insert_community, insert_guides
+    from beispieldaten import insert_base_data, insert_community
 
     #Verbindungstabellen löschen
     db.session.execute(db.delete(benutzer_gruppenLink))
@@ -227,7 +226,7 @@ def insert_sample():
     #Beispieldaten hinzufügen
     insert_base_data()
     insert_community()
-    insert_guides()
+   
     
     #Alle Änderungen speichern
     db.session.commit()
