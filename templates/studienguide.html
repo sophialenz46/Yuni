@@ -26,14 +26,16 @@
 <a class="pdf-button" href="{{ url_for('static', filename=guide.pdf_datei) }}">PDF herunterladen</a>
 </div>
 {% for abschnitt in guide.abschnitte%}
+<div class="guide-abschnitt">
 <h3>{{ abschnitt.titel}}</h3>
 <ul>
 {%for punkt in abschnitt.punkte%}
 <li>
-   <p>{{punkt.text}}</p>
+  {{punkt.text}}
 </li>
 {%endfor%}
 </ul>
+</div>
 {%endfor%}
 </div>
 {% endblock %}
