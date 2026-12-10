@@ -51,7 +51,7 @@
         {%if angebot.lernformat == 'online'%} Online {%endif%}
         {%if angebot.lernformat == 'both'%} Präsenz & Online {%endif%}
     </p>
-    <p>{{angebot.preis}} € pro Stunde</p>
+    <p>{{ "%.2f" | format(angebot.preis) | replace('.', ',') }} € pro Stunde</p>
     <p class="angebot-status">
     {%if angebot.aktiv %} Aktiv {%endif%}
     {% if not angebot.aktiv %} Ausgeblendet {%endif%}</p>    
