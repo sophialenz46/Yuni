@@ -46,7 +46,7 @@ class GruppenLink(db.Model):
     kategorie = db.relationship('Kategorie', back_populates='gruppenLinks')
     benutzer = db.relationship('Benutzer', back_populates='gruppenLinks')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppenLink', back_populates='favoriten_gruppenLinks')
-
+    name = db.Column(db.String, nullable=False)
 
 #Tabelle Kategorie
 class Kategorie(db.Model):
@@ -118,7 +118,7 @@ class Angebot(db.Model):
     studiengang = db.relationship('Studiengang', back_populates='angebote')
     kategorie = db.relationship('Kategorie', back_populates='angebote')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
-
+    geloescht = db.Column(db.Boolean, nullable=False, default=False)
 
 #Tabelle GuideAbschnitt in den Guides
 class GuideAbschnitt(db.Model):

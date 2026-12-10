@@ -67,6 +67,7 @@ def insert_community():
 
     # WhatsApp-Gruppenlinks
     gruppenLink1 = GruppenLink(
+    name='Wirtschaftsinformatik - Lerngruppe',
     link='https://chat.whatsapp.com/KCET4XurBas4MDSX8wrISl',
     kategorie=kategorie1,
     benutzer=benutzer1

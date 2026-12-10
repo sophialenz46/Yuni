@@ -50,7 +50,8 @@
 <section class="Links forum-box">
     {% for gruppe in gruppen %}
         <div class="gruppe">
-            <h5>{{ gruppe.kategorie.name }}</h5>
+            <h5>{{ gruppe.name }}</h5>
+            <p>Kategorie: {{ gruppe.kategorie.name }}</p>
 
             Link zur Gruppe:
             <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
