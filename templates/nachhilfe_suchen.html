@@ -119,6 +119,9 @@
                             </li>
                             {% else %}
                             <li>Keine Nachhilfeangebote gefunden.</li>
+                            {# weiterleitung zu gesuch erstellen, falls kein Angebot gefunden wurde #}
+                                <a href="{{ url_for('nachhilfe.gesuch_erstellen') }}">Erstelle ein Gesuch</a>,
+                                damit Tutor*innen dich finden.
                             {% endfor %}
                         </ul>
                     </div>
