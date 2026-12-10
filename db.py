@@ -118,8 +118,7 @@ class Angebot(db.Model):
     studiengang = db.relationship('Studiengang', back_populates='angebote')
     kategorie = db.relationship('Kategorie', back_populates='angebote')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
-    geloescht = db.Column(db.Boolean, nullable=False, default=False)
-
+    
 #Tabelle GuideAbschnitt in den Guides
 class GuideAbschnitt(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
