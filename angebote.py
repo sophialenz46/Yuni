@@ -2,9 +2,7 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from db import db, Angebot
 from konto import login_required, aktueller_benutzer # login
-from flask_wtf import FlaskForm
-from wtforms.fields import HiddenField
-
+import forms 
 # Blueprint für meine Angebote erstellen
 bp = Blueprint('angebote', __name__)
 
@@ -15,9 +13,19 @@ bp = Blueprint('angebote', __name__)
 @login_required
 def angebot(id):
     benutzer = aktueller_benutzer()
-    form = AngebotVerwaltenForm()
+    form = forms.AngebotVerwaltenForm()
     angebot = db.session.get(Angebot, id)
+    if angebot is None: 
+        flash('Dieses Angebot gibt es nicht.', 'warning')
+        return redirect(url_for('konto.profil'))
 
-# Formular 
-class AngebotVerwaltenForm(FlaskForm):
-    method = HiddenField()
+    if form.method.data == 'DELETE':
+        db.session.delete(angebot)
+        db.session.commit()
+        flash('Dein Angebot wurde gelöscht.', 'success')
+        return redirect(url_for('konto.profil'), 303)
+    else: 
+        flash('Es ist nichts passiert.', 'info')
+        return redirect(url_for('konto.profil'))
+    
+

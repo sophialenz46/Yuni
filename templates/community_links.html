@@ -63,26 +63,19 @@
     {% endfor %}
 </section>
             
-<form class="Gruppe-teilen">
-    <h3>WhatsApp-Gruppe teilen</h3>
-    <label for="gruppenname">Gruppenname:</label>
-    <input type="text" id="gruppenname"
-           name="gruppenname"
-           placeholder="Name der Gruppe" required>
+<form class="Gruppe-teilen" method="post" action="{{ url_for('community.gruppe_teilen') }}">
+    {{ form.csrf_token }}
 
-  <label for="gruppen-kategorie">Kategorie:</label>
-<select id="gruppen-kategorie" name="kategorie" required>
-    {% for kategorie in kategorien %}
-        <option value="{{ kategorie.id }}">
-            {{ kategorie.name }}
-        </option>
-    {% endfor %}
-</select>
+    <h3>WhatsApp-Gruppe teilen</h3>
+
+    <label for="gruppenname">Gruppenname:</label>
+    {{ form.gruppenname(placeholder="Name der Gruppe") }}
+
+    <label for="kategorie">Kategorie:</label>
+    {{ form.kategorie }}
 
     <label for="gruppenlink">Gruppenlink:</label>
-    <input type="url" id="gruppenlink"
-           name="gruppenlink"
-           placeholder="Link einfügen..." required>
+    {{ form.gruppenlink(placeholder="Link einfügen...", type="url") }}
 
     <button type="submit">Gruppe teilen</button>
 </form>

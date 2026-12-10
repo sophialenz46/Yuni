@@ -1,6 +1,8 @@
 # Sophia
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, redirect, url_for, flash, request
 from db import db, GruppenLink, Kategorie
+from konto import aktueller_benutzer, login_required
+from forms import GruppenTeilenForm
 
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
@@ -22,8 +24,45 @@ def community_links():
         db.select(Kategorie)
     ).all()
 
+    # Formular erstellen und Kategorien zuordnen
+    form = GruppenTeilenForm()
+    form.kategorie.choices = [
+        (kategorie.id, kategorie.name)
+        for kategorie in kategorien
+    ]
+
     return render_template(
         'community_links.html',
         gruppen=gruppen,
-        kategorien=kategorien
+        kategorien=kategorien,
+        form=form
     )
+
+# WhatsApp-Gruppe teilen
+@bp.route('/community/gruppen/teilen', methods=['GET', 'POST'])
+@login_required
+def gruppe_teilen():
+    kategorien = db.session.scalars(
+        db.select(Kategorie)
+    ).all()
+
+    form = GruppenTeilenForm()
+    form.kategorie.choices = [
+        (kategorie.id, kategorie.name)
+        for kategorie in kategorien
+    ]
+
+    if request.method == 'POST' and form.validate():
+        gruppe = GruppenLink(
+            name=form.gruppenname.data,
+            link=form.gruppenlink.data,
+            kategorie_id=form.kategorie.data,
+            benutzer_id=aktueller_benutzer().id
+        )
+
+        db.session.add(gruppe)
+        db.session.commit()
+
+        flash('Die Gruppe wurde erfolgreich geteilt.', 'success')
+
+    return redirect(url_for('community.community_links'))

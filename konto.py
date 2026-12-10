@@ -3,6 +3,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from werkzeug.security import check_password_hash, generate_password_hash
 from db import db, Benutzer, Studiengang
 from functools import wraps
+import forms
 
 #Blueprint für konto erstellen
 bp = Blueprint('konto', __name__)
@@ -48,7 +49,8 @@ def willkommen():
 @bp.route('/profil')
 @login_required
 def profil():
-    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer())
+    form = forms.AngebotVerwaltenForm()
+    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer(), form=form)
 
 
 @bp.route('/einstellungen')
