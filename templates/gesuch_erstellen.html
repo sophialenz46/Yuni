@@ -19,7 +19,7 @@
             {# Formular zum Erstellen eines Nachhilfeangebots.
                Die eingegebenen Daten werden per POST an
                die Route /nachhilfe/anbieten übermittelt. #}
-            <form action="/nachhilfe/anbieten" method="POST" class="grid">
+            <form action="{{ url_for('nachhilfe.gesuch_erstellen') }}" method="POST" class="grid">
             {{ form.csrf_token }}
 
                 {# Hochschule: HWR Berlin #}
@@ -30,8 +30,8 @@
 
                 {# Angebotstitel #}
                 <div class="titel">
-                    <label for="titel">Titel des Angebots:</label>
-                    <input type="text" id="titel" name="titel" value="{{ form.titel.data or '' }}" placeholder="z. B. Nachhilfe in Programmieren" required>
+                    <label for="titel">Titel des Gesuchs:</label>
+                    <input type="text" id="titel" name="titel" value="{{ form.titel.data or '' }}" placeholder="z. B. Suche Hilfe in Programmieren" required>
                 </div>
 
             
@@ -39,11 +39,9 @@
                 <div class="studiengang">
                      <label for="studiengang">Studiengang:</label>
 
-                     <input type="text"
-                        id="studiengang"
-                        value="{{ aktueller_benutzer.studiengang.name if aktueller_benutzer else '' }}"
-                        readonly>
-
+                     <input type="checkbox" name="studiengang_ausblenden" value="1"
+                        {% if form.studiengang_ausblenden.data %}checked{% endif %}>
+                        
                     <label>
                         <input type="checkbox"
                             name="studiengang_ausblenden"
@@ -83,10 +81,9 @@
                     <textarea id="beschreibung" name="beschreibung" rows="5" required>{{ form.beschreibung.data or '' }}</textarea>
                 </div>
 
-                {# Absenden: Schickt das Formular ab;
-                Speichert über die POST-Route in nachhilfe.py. #}
+                {# Absenden #}
                 <div class="button-container">
-                    <button type="submit">Angebot erstellen</button>
+                    <button type="submit">Gesuch erstellen</button>
                 </div>
             </form>
         </main>
