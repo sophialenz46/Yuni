@@ -1,6 +1,6 @@
 # Sophia
-from flask import Blueprint, render_template
-from db import db, Beitrag, Kategorie
+from flask import Blueprint, render_template, request, redirect, url_for
+from db import db, Beitrag, Kategorie, Antwort, Benutzer
 
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
@@ -17,19 +17,56 @@ def community_links():
 
 
 #DD-05: Internal Forum Experiment
-@bp.route('/community/test-forum')
+@bp.route('/community/test-forum', methods=['GET', 'POST'])
 def test_forum():
 
+    #Neuen Beitrag erstellen
+    if request.method == 'POST':
+        beitrag = Beitrag(
+            text=request.form['text'],
+            kategorie_id=int(request.form['kategorie_id']),
+            benutzer_id=int(request.form['benutzer_id'])
+        )
+
+        db.session.add(beitrag)
+        db.session.commit()
+
+        return redirect(url_for('community.test_forum'))
+
+    #Beiträge abrufen
     beitraege = db.session.execute(
         db.select(Beitrag).order_by(Beitrag.erstellt_am.desc())
     ).scalars().all()
 
+    #Kategorien abrufen
     kategorien = db.session.execute(
         db.select(Kategorie)
+    ).scalars().all()
+
+    #Benutzer abrufen
+    benutzer = db.session.execute(
+        db.select(Benutzer)
     ).scalars().all()
 
     return render_template(
         'test_forum.html',
         beitraege=beitraege,
-        kategorien=kategorien
+        kategorien=kategorien,
+        benutzer=benutzer
     )
+
+
+#DD-05: Antwort erstellen
+@bp.route('/community/test-forum/antwort/<int:beitrag_id>', methods=['POST'])
+def test_antwort(beitrag_id):
+
+    antwort = Antwort(
+        text=request.form['text'],
+        beitrag_id=beitrag_id,
+        benutzer_id=int(request.form['benutzer_id'])
+    )
+
+    db.session.add(antwort)
+    db.session.commit()
+
+    return redirect(url_for('community.test_forum'))

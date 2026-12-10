@@ -10,6 +10,40 @@
 
 <main>
 
+    <h2>Neuen Beitrag erstellen</h2>
+
+    <form method="post" action="{{ url_for('community.test_forum') }}">
+
+        <label>Benutzer:</label>
+        <select name="benutzer_id" required>
+            {% for b in benutzer %}
+                <option value="{{ b.id }}">
+                    {{ b.benutzername }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Kategorie:</label>
+        <select name="kategorie_id" required>
+            {% for kategorie in kategorien %}
+                <option value="{{ kategorie.id }}">
+                    {{ kategorie.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <p>
+            <textarea name="text"
+                      placeholder="Stelle deine Frage"
+                      required></textarea>
+        </p>
+
+        <button type="submit">Beitrag erstellen</button>
+
+    </form>
+
+    <hr>
+
     <h2>Aktuelle Diskussionen</h2>
 
     {% for beitrag in beitraege %}
@@ -33,6 +67,28 @@
             <p>Erstellt am: {{ antwort.erstellt_am }}</p>
 
         {% endfor %}
+
+        <form method="post"
+              action="{{ url_for('community.test_antwort', beitrag_id=beitrag.id) }}">
+
+            <label>Benutzer:</label>
+            <select name="benutzer_id" required>
+                {% for b in benutzer %}
+                    <option value="{{ b.id }}">
+                        {{ b.benutzername }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <p>
+                <textarea name="text"
+                          placeholder="Schreibe eine Antwort"
+                          required></textarea>
+            </p>
+
+            <button type="submit">Antwort erstellen</button>
+
+        </form>
 
         <hr>
 
