@@ -7,13 +7,36 @@ from db import Kategorie, Beitrag, Antwort, GruppenLink
 #Amine: Studiengänge, Module, Demo-Benutzer Beispieldaten
 def insert_base_data():
     studiengang1 = Studiengang(name='Wirtschaftsinformatik')
-    studiengang2 = Studiengang(name='Betriebswirtschaftslehre')
+    studiengang2 = Studiengang(name='Business Administration')
     studiengang3 = Studiengang(name='Wirtschaftsrecht')
+    studiengang4 = Studiengang(name='Bauingenieurwesen')
+    studiengang5 = Studiengang(name='Gehobener Polizeivollzugsdienst')
+    studiengang6 = Studiengang(name='Industrielle Elektrotechnik')
+    studiengang7 = Studiengang(name='Informatik')
+    studiengang8 = Studiengang(name='Öffentliche Verwaltung')
+    studiengang9 = Studiengang(name='Maschinenbau')
+    studiengang10 = Studiengang(name='Volkswirtschaftslehre')
 
     modul1 = Modul(name='Datenbanken')
     modul2 = Modul(name='Programmierung')
     modul3 = Modul(name='Statistik')
     modul4 = Modul(name='Rechnungswesen')
+    modul5 = Modul(name='Statik der Baukonstruktionen')
+    modul6 = Modul(name='Baustoffkunde')
+    modul7 = Modul(name='Marketing')
+    modul8 = Modul(name='Kriminalistik')
+    modul9 = Modul(name='Strafrecht')
+    modul10 = Modul(name='Elektrotechnik')
+    modul11 = Modul(name='Elektrische Energietechnik')
+    modul12 = Modul(name='Allgemeines Verwaltungsrecht')
+    modul13 = Modul(name='Öffentliche Betriebswirtschaftslehre')
+    modul14 = Modul(name='Technische Mechanik')
+    modul15 = Modul(name='Konstruktion und Fertigung')
+    modul16 = Modul(name='Mikroökonomie')
+    modul17 = Modul(name='Makroökonomie')
+    modul18 = Modul(name='Betriebliche Informationssysteme')
+    modul19 = Modul(name='Bürgerliches Recht (BGB)')
+    modul20 = Modul(name='Handels- und Gesellschaftsrecht')
 
     #Demo-Benutzer zum Testen (E-Mail: demo@stud.hwr-berlin.de | Passwort:demo1234)
     benutzer1 = Benutzer(
@@ -27,9 +50,11 @@ def insert_base_data():
     #Demo-Benutzer dem Studiengang zuordnen
     studiengang1.benutzer.append(benutzer1)
 
-    db.session.add_all([studiengang1, studiengang2, studiengang3,
-                            modul1, modul2, modul3, modul4,
-                            benutzer1])      
+    db.session.add_all([studiengang1, studiengang2, studiengang3, studiengang4, studiengang5,
+                        studiengang6, studiengang7, studiengang8, studiengang9, studiengang10,
+                        modul1, modul2, modul3, modul4, modul5, modul6, modul7, modul8, modul9, modul10,
+                        modul11, modul12, modul13, modul14, modul15, modul16, modul17, modul18, modul19, modul20,
+                        benutzer1])      
 
 #Sophia: Beispieldaten für Kategorien, Beiträge, Antworten und Gruppenlinks
 def insert_community():
