@@ -41,8 +41,22 @@
 <div class="profil-box">
 
     <h2>Meine Angebote</h2>
+    {%if not aktueller_benutzer.angebote%}
     <p class="leerzustand">Du hast noch keine Angebote erstellt. Erstelle unter <a href="{{ url_for('nachhilfe.nachhilfe_anbieten') }}">Nachhilfe anbieten</a> dein erstes Angebot.</p>
-
+    {%endif%}
+    {% for angebot in aktueller_benutzer.angebote %}
+    <div class="angebot-eintrag">
+    <h3>{{angebot.titel}}</h3>
+    <p>{% if angebot.lernformat == 'praesenz'%} Präsenz{%endif%}
+        {%if angebot.lernformat == 'online'%} Online {%endif%}
+        {%if angebot.lernformat == 'both'%} Präsenz & Online {%endif%}
+    </p>
+    <p>{{angebot.preis}} € pro Stunde</p>
+    <p class="angebot-status">
+    {%if angebot.aktiv %} Aktiv {%endif%}
+    {% if not angebot.aktiv %} Ausgeblendet {%endif%}</p>    
+    </div>
+    {%endfor%}
 </div>
 
 <!-- Meine Beiträge Platzhalter für Sophia später-->
