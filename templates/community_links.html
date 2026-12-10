@@ -48,25 +48,18 @@
 </section>
 
 <section class="Links forum-box">
-    <div class="gruppe">
-        <h5>Wirtschaftsinformatik - Erstis</h5>
-        Link zur Gruppe: <a href="faq.html">Erstis</a>
-    </div>
+    {% for gruppe in gruppen %}
+        <div class="gruppe">
+            <h5>{{ gruppe.kategorie.name }}</h5>
 
-    <div class="gruppe">
-        <h5>Tausch von Kursen</h5>
-        Link zur Gruppe: <a href="faq.html">Kurse</a>
-    </div>
-
-    <div class="gruppe">
-        <h5>Lerngruppe - Statistik</h5>
-        Link zur Gruppe: <a href="faq.html">Lerngruppe</a>
-    </div>
-
-    <div class="gruppe">
-        <h5>Praktikumssuche</h5>
-        Link zur Gruppe: <a href="faq.html">Praktikum</a>
-    </div>
+            Link zur Gruppe:
+            <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
+                Gruppe beitreten
+            </a>
+        </div>
+    {% else %}
+        <p>Es sind noch keine Gruppen vorhanden.</p>
+    {% endfor %}
 </section>
             
 <form class="Gruppe-teilen">
