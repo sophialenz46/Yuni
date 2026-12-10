@@ -74,8 +74,8 @@
     <h3>Konto löschen</h3>
 
     <!-- Warnung -->
-    <p class="warnung">Dein Konto und alle deine Angebote, Beiträge und Favoriten werden endgültig gelöscht.</p>
-    <form action="{{ url_for('konto.einstellungen') }}" method="post">
+    <p class="warnung">Dein Konto und alle deine Angebote, Beiträge, Antworten, Gruppenlinks und Favoriten werden endgültig gelöscht.</p>
+    <form action="{{ url_for('konto.konto_loeschen') }}" method="post">
 
         <!-- Passwort zur Bestätigung -->
         <label for="passwort_bestaetigung">Passwort zur Bestätigung:</label>

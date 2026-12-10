@@ -140,7 +140,49 @@ def passwort_aendern():
             db.session.add(benutzer)
             db.session.commit()
             flash('Dein Passwort wurde geändert.', 'success')
-        return redirect(url_for('konto.einstellungen'))   
+        return redirect(url_for('konto.einstellungen'))
+
+
+#Formular "Konto löschen" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/loeschen', methods=['GET', 'POST'])
+@login_required
+def konto_loeschen():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite, also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        passwort = request.form.get('passwort_bestaetigung')
+
+        #Zur Sicherheit muss das Passwort eingegeben werden und stimmen
+        if not passwort:
+            flash('Bitte gib zur Bestätigung dein Passwort ein.', 'warning')
+            return redirect(url_for('konto.einstellungen'))
+        elif not check_password_hash(benutzer.passwort_hash, passwort):
+            flash('Das Passwort ist falsch. Dein Konto wurde nicht gelöscht.', 'warning')
+            return redirect(url_for('konto.einstellungen'))
+        else:
+            #Eigene Antworten löschen (auch unter Beiträgen von anderen)
+            for antwort in benutzer.antworten:
+                db.session.delete(antwort)
+
+            #Eigene Beiträge löschen (die Antworten darunter löscht cascade in db.py mit)
+            for beitrag in benutzer.beitraege:
+                db.session.delete(beitrag)
+
+            #Eigene Gruppenlinks und Angebote löschen (auch ausgeblendete Angebote)
+            for gruppenlink in benutzer.gruppenLinks:
+                db.session.delete(gruppenlink)
+            for angebot in benutzer.angebote:
+                db.session.delete(angebot)
+
+            #Zum Schluss den Benutzer löschen, speichern und abmelden
+            db.session.delete(benutzer)
+            db.session.commit()
+            session.pop('benutzer_id', None)
+            flash('Dein Konto und alle deine Daten wurden gelöscht.', 'success')
+            return redirect(url_for('konto.startseite'))      
 
 
 
