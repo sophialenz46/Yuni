@@ -1,7 +1,6 @@
 # Sophia
 from flask import Blueprint, render_template, request, redirect, url_for
-from db import db, Beitrag, Kategorie, Antwort, Benutzer
-
+from db import db, Beitrag, Kategorie, Antwort, Benutzer, Chatnachricht
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
 
@@ -70,3 +69,34 @@ def test_antwort(beitrag_id):
     db.session.commit()
 
     return redirect(url_for('community.test_forum'))
+#DD-05: Real-time Chat Experiment
+@bp.route('/community/test-chat', methods=['GET', 'POST'])
+def test_chat():
+
+    #Neue Nachricht erstellen
+    if request.method == 'POST':
+        nachricht = Chatnachricht(
+            text=request.form['text'],
+            benutzer_id=int(request.form['benutzer_id'])
+        )
+
+        db.session.add(nachricht)
+        db.session.commit()
+
+        return redirect(url_for('community.test_chat'))
+
+    #Nachrichten chronologisch abrufen
+    nachrichten = db.session.execute(
+        db.select(Chatnachricht).order_by(Chatnachricht.erstellt_am)
+    ).scalars().all()
+
+    #Benutzer abrufen
+    benutzer = db.session.execute(
+        db.select(Benutzer)
+    ).scalars().all()
+
+    return render_template(
+        'test_chat.html',
+        nachrichten=nachrichten,
+        benutzer=benutzer
+    )

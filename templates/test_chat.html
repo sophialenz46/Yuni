@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block TITLE %}DD-05 – Real-time Chat{% endblock %}
+
+{% block CSS %}
+    <meta http-equiv="refresh" content="20">
+{% endblock %}
+
+{% block HEADER %}
+    <h2>Real-time Chat – Experiment</h2>
+{% endblock %}
+
+{% block CONTENT %}
+
+<main>
+
+    <h2>Chatverlauf</h2>
+
+    <p>Die Seite wird automatisch alle 20 Sekunden aktualisiert.</p>
+
+    {% for nachricht in nachrichten %}
+
+        <p>
+            <strong>{{ nachricht.benutzer.benutzername }}</strong>
+            – {{ nachricht.erstellt_am }}
+        </p>
+
+        <p>{{ nachricht.text }}</p>
+
+        <hr>
+
+    {% endfor %}
+
+    <h2>Nachricht schreiben</h2>
+
+    <form method="post" action="{{ url_for('community.test_chat') }}">
+
+        <label>Benutzer:</label>
+
+        <select name="benutzer_id" required>
+            {% for b in benutzer %}
+                <option value="{{ b.id }}">
+                    {{ b.benutzername }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <p>
+            <textarea name="text"
+                      placeholder="Schreibe eine Nachricht"
+                      required></textarea>
+        </p>
+
+        <button type="submit">Nachricht senden</button>
+
+    </form>
+
+</main>
+
+{% endblock %}
