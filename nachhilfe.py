@@ -3,10 +3,10 @@ from konto import login_required, aktueller_benutzer # login
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_wtf import FlaskForm
 from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField, SubmitField, BooleanField
-from wtforms.validators import InputRequired, Length, NumberRange
+from wtforms.validators import InputRequired, Length, NumberRange, Optional
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
-from db import db, Angebot, Benutzer, Modul, Kategorie, Studiengang
+from db import db, Angebot, Benutzer, Modul, Kategorie, Studiengang, Gesuch
 
 
 # Blueprint für nachhilfe erstellen
@@ -57,6 +57,53 @@ def nachhilfe_suchen():
                            kategorien=kategorien, studiengaenge=studiengaenge, module=module, aktueller_benutzer=aktueller_benutzer())
 
 
+
+# ----- GESUCHE (Test DD-04: Option „Offers and requests“) ----------
+
+@bp.route('/nachhilfe/gesuch/erstellen', methods=['GET', 'POST'])
+@login_required
+def gesuch_erstellen():
+    benutzer = aktueller_benutzer()
+    form = GesuchForm()  # neues Formularobjekt erstellen
+    if request.method == 'GET':
+        return render_template('gesuch_erstellen.html', form=form, aktueller_benutzer=benutzer)
+    else:  # request.method == 'POST'
+        if form.validate():
+            gesuch = Gesuch(  # neues Datenbankobjekt erstellen
+                benutzer_id=benutzer.id,
+                studiengang_id=None if form.studiengang_ausblenden.data else benutzer.studiengang_id,
+                titel=form.titel.data,
+                beschreibung=form.beschreibung.data,
+                lernformat=form.lernformat.data,
+                # Höchstpreis ist freiwillig: leeres Feld → None
+                max_preis=float(form.max_preis.data) if form.max_preis.data is not None else None,
+                aktiv=True,
+            )
+            db.session.add(gesuch)
+            db.session.commit()
+            flash('Dein Gesuch wurde erstellt.', 'success')
+            return redirect(url_for('nachhilfe.gesuche_finden'))  # Erfolg → Liste der Gesuche
+        else:
+            # Seite neu anzeigen statt umleiten → Eingaben bleiben erhalten
+            flash('Gesuch nicht erstellt: Bitte prüfe deine Eingaben.', 'warning')
+    return render_template('gesuch_erstellen.html', form=form, aktueller_benutzer=benutzer)
+
+
+@bp.route('/nachhilfe/gesuche')
+@login_required
+def gesuche_finden():
+    # Aktive Gesuche zusammen mit der Person laden, die sie erstellt hat; neueste zuerst
+    gesuche = db.session.execute(
+        db.select(Gesuch, Benutzer)
+        .join(Benutzer, Gesuch.benutzer_id == Benutzer.id)
+        .where(Gesuch.aktiv == True)
+        .order_by(Gesuch.erstellt_am.desc())
+    ).all()
+    return render_template('gesuche_finden.html', gesuche=gesuche, anzahl=len(gesuche),
+                           aktueller_benutzer=aktueller_benutzer())
+
+
+
 # ----- NACHHILFE ANBIETEN -----------------------------------------
 
 # Formular zum Anbieten
@@ -68,6 +115,17 @@ class AngebotForm(FlaskForm):
     studiengang_ausblenden = BooleanField()
     submit = SubmitField('Angebot erstellen')
 
+
+# Formular zum Erstellen eines Gesuchs (Test DD-04)
+class GesuchForm(FlaskForm):
+    titel = StringField(validators=[InputRequired(), Length(max=200)])
+    beschreibung = TextAreaField(validators=[InputRequired(), Length(max=500)])
+    lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Beide')],
+                             validators=[InputRequired()])
+    # Optional(): Feld darf leer bleiben; wenn ausgefüllt, muss es zwischen 5 und 50 liegen
+    max_preis = DecimalField(places=2, validators=[Optional(), NumberRange(min=5, max=50)])
+    studiengang_ausblenden = BooleanField()
+    submit = SubmitField('Gesuch erstellen')
 
 
 
@@ -127,4 +185,7 @@ def filter_angebote(params):
     # Angebotanzeige: Neueste Angebote zuerst
     abfrage = abfrage.order_by(Angebot.erstellt_am.desc())
     return db.session.execute(abfrage).all()
+
+
+
 
