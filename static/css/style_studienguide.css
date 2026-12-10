@@ -9,17 +9,24 @@
     margin: 0rem auto;
 }
 
-.guide-detail-box ul {
-    list-style: none;
-    padding: 0;
-}
-
-.guide-detail-box li {
+.guide-abschnitt {
     background: var(--color-background);
     border-radius: 1.2rem;
     padding: 2rem;
     width: 70rem;
     margin: 1rem auto 0rem auto;
+}
+
+.guide-abschnitt h3 {
+    
+    color: var(--color-accent2);
+}
+.guide-abschnitt li {
+    margin-bottom: 0.6rem;
+    line-height: 1.6;
+}
+.guide-abschnitt li::marker {
+   color: var(--color-accent1);
 }
 
 .pdf-button { 
