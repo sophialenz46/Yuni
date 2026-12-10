@@ -1,18 +1,14 @@
-{# Verwendet base.html als übergeordnete Vorlage.
-   Gemeinsame Bestandteile der Webseite werden übernommen. #}
 {% extends 'base.html' %}
+{% block TITLE %}Suchangebote finden{% endblock %}
 
-{# Legt den Seitentitel fest. #}
-{% block TITLE %}Nachhilfe suchen{% endblock %}
-
-{# Bindet das CSS-Stylesheet für die Nachhilfesuche ein. #}
+{# das CSS-Stylesheet bleibt für die suchen seiten gleich, da das selbe design verwendet wird #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfe_suchen.css') }}">{% endblock %}  
 
 {# Definiert die Überschrift im Header-Bereich. #}
 {% block HEADER %}
 <div class="Seitenkopf">
     <p>Studis helfen Studis</p>
-    <h2>Finde die passende Nachhilfe</h2>
+    <h2>Suche als Tutor den passenden Studenten!</h2>
 </div>
 {% endblock %}
 
@@ -118,7 +114,7 @@
                                 {% endif %} 
                             </li>
                             {% else %}
-                            <li>Keine Nachhilfeangebote gefunden.</li>
+                            <li>Keine Suchangebote gefunden.</li>
                             {% endfor %}
                         </ul>
                     </div>

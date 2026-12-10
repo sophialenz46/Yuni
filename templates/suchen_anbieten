@@ -1,19 +1,14 @@
-
-{# Verwendet base.html als übergeordnete Vorlage.
-   Gemeinsame Bestandteile der Webseite werden übernommen. #}
 {% extends 'base.html' %}
 
-{# Legt den Seitentitel fest. #}
-{% block TITLE %}Nachhilfe anbieten{% endblock %}
+{% block TITLE %}Sucheabgebote erstellen{% endblock %}
 
-{# Bindet das CSS-Stylesheet für die Seite zum Anbieten
-   von Nachhilfe ein. #}
+{# das CSS-Stylesheet bleibt für die suchen seiten gleich, da das selbe design verwendet wird #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfe_anbieten.css') }}">{% endblock %}  
 
 {% block HEADER %}
 <div class="Seitenkopf">
     <p>Studis helfen Studis</p>
-    <h2>Nachhilfeangebot erstellen</h2>
+    <h2>Kein passendes Nachhilfeangebot gefunden? Suche erstellen!</h2>
 </div>
 {% endblock %}
 
