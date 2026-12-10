@@ -1,0 +1,131 @@
+{# Verwendet base.html als übergeordnete Vorlage.
+   Gemeinsame Bestandteile der Webseite werden übernommen. #}
+{% extends 'base.html' %}
+
+{# Legt den Seitentitel fest. #}
+{% block TITLE %}Nachhilfe suchen{% endblock %}
+
+{# Bindet das CSS-Stylesheet für die Nachhilfesuche ein. #}
+{% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_nachhilfe_suchen.css') }}">{% endblock %}  
+
+{# Definiert die Überschrift im Header-Bereich. #}
+{% block HEADER %}
+<div class="Seitenkopf">
+    <p>Studis helfen Studis</p>
+    <h2>Finde die passende Nachhilfe</h2>
+</div>
+{% endblock %}
+
+{# Beginn des Inhaltsbereichs der Seite. #}
+{% block CONTENT %} 
+        <main>
+            {# Suchformular:
+               Übermittelt die Suchkriterien per GET an die
+               Flask-Route nachhilfe_suchen.
+               Die Suchparameter werden über die URL übertragen. #}
+            <form action="{{ url_for('nachhilfe.nachhilfe_suchen') }}" method="get">
+            {# Filterbox #}
+            <div class="Filterbox">
+              
+                {# Kategorie #}
+                <label for="Kategorie">Kategorie:</label>
+                <select name="Kategorie" id="Kategorie">
+                    <option value="">Alle Kategorien</option>
+                    {% for kategorie in kategorien %}
+                    <option value="{{ kategorie.id }}" 
+                    {% if request.args.get('Kategorie') == kategorie.id|string %}
+                    selected{% endif %}>{{ kategorie.name }}</option>
+                    {% endfor %}
+                </select>
+
+                {# Studiengang #}
+                <label for="Studiengang">Studiengang:</label>
+                <select name="Studiengang" id="Studiengang">
+                    <option value="">Alle Studiengänge</option>
+                    {% for studiengang in studiengaenge %}
+                    <option value="{{ studiengang.id }}" 
+                    {% if request.args.get('Studiengang') == studiengang.id|string %}
+                    selected{% endif %}>{{ studiengang.name }}</option>
+                    {% endfor %}
+                </select>
+
+                {# Modul #}
+                <label for="Modul">Modul:</label>
+                <select name="Modul" id="Modul">
+                    <option value="">Alle Module</option>
+                    {% for modul in module %}
+                    <option value="{{ modul.id }}" 
+                    {% if request.args.get('Modul') == modul.id|string %}
+                    selected{% endif %}>{{ modul.name }}</option>
+                    {% endfor %}
+                </select>
+
+                {# Lernformat #}
+                <label for="Lernformat">Lernformat:</label>
+                <select name="Lernformat" id="Lernformat">
+                    <option value="">Alle Formate</option>
+                    <option value="online">Online</option>
+                    <option value="praesenz">In Präsenz</option>
+                </select>
+
+                {# Preis #}
+                <label for="Max. Preis">Preis:</label>
+                <select name="Preis" id="Preis">
+                    <option value="">Alle Preise</option>
+                    {% for preis in [10, 20, 30, 40, 50] %}
+                    <option value="{{ preis }}" {% if request.args.get('Preis') == preis|string %}selected{% endif %}>bis {{ preis }} €</option>
+                    {% endfor %}
+                </select>
+
+            {# Filter zurücksetzen #}
+            <div class="Filter-zurücksetzen">
+                <a href="{{ url_for('nachhilfe.nachhilfe_suchen') }}" class="zurücksetzen">Filter zurücksetzen</a>
+            </div>
+
+            {# Suchfeld #}
+            <div class="Suchfeld">
+                <button class="suchen" type="submit">Suchen</button>
+            </div>
+            </div>
+
+            {# Rechte Spalte: Suchleiste und Ergebnisse #}
+                <div class="Ergebnisspalte">
+
+                    {# Freie Suche nach einem Begriff #}
+                    <label for="site-search">Suchbegriff:</label>
+                    <input type="search" id="site-search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Suchbegriff eingeben...">
+
+                    {# Gefundene Angebote aus der Datenbank #}
+                    <div class="Suchergebnisse">
+                        <h3>Suchergebnisse:</h3>
+                        <p>{{ anzahl }} {{ 'Angebot' if anzahl == 1 else 'Angebote' }} gefunden</p>
+                        <ul>
+                            {% for angebot, tutor in angebote %}
+                            <li>
+                                <h4>{{ angebot.titel }}</h4>
+                                <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
+
+                                {# Kein Kontakt beim eigenen Angebot #}
+                                {% if  aktueller_benutzer and aktueller_benutzer.id == tutor.id %}
+                                    <p>Dies ist dein Angebot.</p>
+                                {% else %}
+                                
+                                <details>
+                                    <summary>Kontakt</summary>
+                                    <p>E-Mail: {{ tutor.email }}</p>
+                                    <a href="mailto:{{ tutor.email }}">E-Mail senden</a>
+                                </details>
+                                {% endif %} 
+                            </li>
+                            {% else %}
+                            <li>Keine Nachhilfeangebote gefunden.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </form>
+
+        </main>
+
+            
+{% endblock %}
