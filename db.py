@@ -4,7 +4,6 @@ from sqlalchemy import orm
 from datetime import datetime
 from flask.cli import with_appcontext
 
-from beispieldaten import insert_gesuche
 
 
 db = SQLAlchemy()
@@ -133,12 +132,6 @@ class Gesuch(db.Model):
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
 
-    benutzer = db.relationship('Benutzer', back_populates='gesuche')
-    modul = db.relationship('Modul', back_populates='gesuche')
-    studiengang = db.relationship('Studiengang', back_populates='gesuche')
-    kategorie = db.relationship('Kategorie', back_populates='gesuche')
-    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gesuch', back_populates='favoriten_gesuche')
-
 
 #Tabelle GuideAbschnitt in den Guides
 class GuideAbschnitt(db.Model):
@@ -248,6 +241,7 @@ def insert_sample():
     insert_base_data()
     insert_community()
     insert_guides()
+    from beispieldaten import insert_gesuche
     insert_gesuche()
     
     #Alle Änderungen speichern

@@ -17,7 +17,7 @@ def insert_gesuche():
         studiengang_id=benutzer1.studiengang_id,
         titel='Suche Nachhilfe in Datenbanken',
         beschreibung='Ich habe Schwierigkeiten mit dem Thema Datenbanken und suche jemanden, der mir helfen kann.',
-        lernformat='Online',
+        lernformat='online',
         max_preis=15.0,
         aktiv=True
     )
@@ -27,7 +27,7 @@ def insert_gesuche():
         studiengang_id=benutzer1.studiengang_id,
         titel='Suche Nachhilfe in Statistik',
         beschreibung='Statistik ist für mich ein schwieriges Fach. Ich suche jemanden, der mir die Grundlagen erklären kann.',
-        lernformat='Präsenz',
+        lernformat='praesenz',
         max_preis=20.0,
         aktiv=True
     )
