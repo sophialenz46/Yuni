@@ -18,7 +18,7 @@ class Beitrag(db.Model):
    
     kategorie = db.relationship('Kategorie', back_populates='beitraege')
     benutzer = db.relationship('Benutzer', back_populates='beitraege')
-    antworten = db.relationship('Antwort', back_populates='beitrag')
+    antworten = db.relationship('Antwort', back_populates='beitrag', cascade='all, delete')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_beitrag', back_populates='favoriten_beitraege')
 
 
