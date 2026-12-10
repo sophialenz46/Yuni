@@ -53,6 +53,17 @@ def gruppe_teilen():
     ]
 
     if request.method == 'POST' and form.validate():
+        
+        # Prüfen, ob der Gruppenlink bereits vorhanden ist
+        vorhandene_gruppe = db.session.execute(
+            db.select(GruppenLink).filter_by(link=form.gruppenlink.data)
+        ).scalar()
+
+        if vorhandene_gruppe is not None:
+            flash('Dieser WhatsApp-Gruppenlink wurde bereits geteilt.', 'warning')
+            return redirect(url_for('community.community_links'))
+
+
         gruppe = GruppenLink(
             name=form.gruppenname.data,
             link=form.gruppenlink.data,
@@ -64,5 +75,8 @@ def gruppe_teilen():
         db.session.commit()
 
         flash('Die Gruppe wurde erfolgreich geteilt.', 'success')
+    elif request.method == 'POST':
+        for fehler in form.gruppenlink.errors:
+            flash(fehler, 'warning')
 
     return redirect(url_for('community.community_links'))
