@@ -63,7 +63,7 @@
     {% endfor %}
 </section>
             
-<form class="Gruppe-teilen" method="post">
+<form class="Gruppe-teilen" method="post" action="{{ url_for('community.gruppe_teilen') }}">
     {{ form.csrf_token }}
 
     <h3>WhatsApp-Gruppe teilen</h3>
