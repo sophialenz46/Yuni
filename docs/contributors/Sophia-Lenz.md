@@ -49,7 +49,7 @@ In progress
 | :-- | :-- | :-- |
 | Implement Community page and navigation between WhatsApp Groups and Forum |[248de89](https://github.com/sophialenz46/Yuni/commit/248de89e21aa75c22a98c2eb94f63812552732b9), [9ac187f](https://github.com/sophialenz46/Yuni/commit/9ac187fabea8b1f14cef37ec776e6c1f6a29128a), [ae663d3](https://github.com/sophialenz46/Yuni/commit/ae663d38c7d3faa41cec0c3870f13ea422b28057) | HTML & CSS Documentation, [Quackit – CSS Colors](https://www.quackit.com/css/color/), [MDN – Structuring Content](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content), [HWR Berlin – HTML & CSS Notebook](https://hwrberlin.github.io/fswd/html-css.html) |
 | Implement WhatsApp group overview (`GET /community/gruppen`) |  | Flask Documentation |
-| Implement WhatsApp group sharing (`GET`, `POST /community/gruppen/teilen`) |  | Flask Documentation |
+| Implement WhatsApp group sharing (`GET`, `POST /community/gruppen/teilen`) | [f982ee0](https://github.com/sophialenz46/Yuni/commit/f982ee000250deaca4a907c05c9eb7e1af6270ff) | Flask Documentation, [HWR – User Interfaces Notebook](https://hwrberlin.github.io/fswd/user-interfaces.html) |
 | Implement validation of WhatsApp invitation links and prevent duplicates | | Flask Documentation |
 | Implement Forum overview (`GET /community/forum`) with categories and newest posts first | | Flask Documentation |
 | Implement reply counts and relative timestamps for forum posts |  | Python Documentation |
