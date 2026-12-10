@@ -1,4 +1,3 @@
-
 import click
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import orm
@@ -106,8 +105,6 @@ class Angebot(db.Model):
     lernformat = db.Column(db.String, nullable=False)
     preis = db.Column(db.Float, nullable=False)
     aktiv = db.Column(db.Boolean, nullable=False, default=True)
-    
-    # Nullable=True, da Angaben freiwillig:
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
     kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
@@ -118,6 +115,27 @@ class Angebot(db.Model):
     studiengang = db.relationship('Studiengang', back_populates='angebote')
     kategorie = db.relationship('Kategorie', back_populates='angebote')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
+
+
+#Tabelle Gesuch   
+class Gesuch(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+    titel = db.Column(db.String, nullable=False)
+    beschreibung = db.Column(db.Text, nullable=False)
+    lernformat = db.Column(db.String, nullable=False)
+    preis = db.Column(db.Float, nullable=False)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
+    modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
+    studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
+    kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
+    erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
+
+    benutzer = db.relationship('Benutzer', back_populates='gesuche')
+    modul = db.relationship('Modul', back_populates='gesuche')
+    studiengang = db.relationship('Studiengang', back_populates='gesuche')
+    kategorie = db.relationship('Kategorie', back_populates='gesuche')
+    favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gesuch', back_populates='favoriten_gesuche')
 
 
 #Tabelle GuideAbschnitt in den Guides
