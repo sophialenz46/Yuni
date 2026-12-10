@@ -41,13 +41,10 @@
 
                      <input type="checkbox" name="studiengang_ausblenden" value="1"
                         {% if form.studiengang_ausblenden.data %}checked{% endif %}>
-                        
-                    <label>
-                        <input type="checkbox"
-                            name="studiengang_ausblenden"
-                            value="1">
-                            {% if form.studiengang_ausblenden.data %}checked{% endif %}
-                        Studiengang ausblenden</label>
+                        Studiengang ausblenden
+
+                        <label>    
+                                        
                 </div>
 
                 {# Modul:
@@ -72,7 +69,7 @@
                 {# Preis #}
                 <div class="preis">
                     <label for="max_preis">Maximaler Preis pro Stunde (€, optional):</label>
-                    <input type="number" id="preis" name="preis" value="{{ form.preis.data or '' }}" min="5" max="50" step="0.01" placeholder="z. B. 15">
+                    <input type="number" id="max_preis" name="max_preis" value="{{ form.max_preis.data or '' }}" min="5" max="50" step="0.01" placeholder="z. B. 15">
                 </div>
 
                 {# Beschreibung #}
