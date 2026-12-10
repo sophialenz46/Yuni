@@ -70,6 +70,7 @@ def insert_community():
     link='https://chat.whatsapp.com/KCET4XurBas4MDSX8wrISl',
     kategorie=kategorie1,
     benutzer=benutzer1
+    name='Wirtschaftsinformatik - Lerngruppe',
     )
 
 

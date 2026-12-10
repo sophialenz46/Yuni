@@ -46,7 +46,7 @@ class GruppenLink(db.Model):
     kategorie = db.relationship('Kategorie', back_populates='gruppenLinks')
     benutzer = db.relationship('Benutzer', back_populates='gruppenLinks')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_gruppenLink', back_populates='favoriten_gruppenLinks')
-
+    name = db.Column(db.String, nullable=False)
 
 #Tabelle Kategorie
 class Kategorie(db.Model):
