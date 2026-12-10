@@ -1,5 +1,5 @@
 # Seynabou
-from konto import login_required, aktueller_benutzer # login
+from konto import login_required, aktueller_benutzer 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_wtf import FlaskForm
 from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField, SubmitField, BooleanField
@@ -19,6 +19,12 @@ bp = Blueprint('nachhilfe', __name__)
 def nachhilfe_anbieten(): 
     benutzer = aktueller_benutzer()
     form = AngebotForm() # neues Formularobjekt erstellen
+    module = db.session.execute(db.select(Modul).order_by(Modul.name)).scalars().all()
+    kategorien = db.session.execute(db.select(Kategorie).order_by(Kategorie.name)).scalars().all()
+    form.modul.choices = [(0, 'Kein Modul')] + [(modul.id, modul.name) for modul in module]
+    form.kategorie.choices = [(0, 'Keine Kategorie')] + [
+        (kategorie.id, kategorie.name) for kategorie in kategorien
+    ]
     if request.method == 'GET':
         return render_template('nachhilfe_anbieten.html', form=form, aktueller_benutzer=benutzer)
         # Formularobjekt an die HTML-Datei übergeben, damit die Felder angezeigt werden
@@ -28,6 +34,8 @@ def nachhilfe_anbieten():
             angebot = Angebot( # neues Datenbankobjekt erstellen
                 benutzer_id=benutzer.id,
                 studiengang_id=None if form.studiengang_ausblenden.data else benutzer.studiengang_id,
+                modul_id=form.modul.data or None,
+                kategorie_id=form.kategorie.data or None,
                 titel=form.titel.data,
                 beschreibung=form.beschreibung.data,
                 lernformat=form.lernformat.data,
@@ -64,6 +72,8 @@ class AngebotForm(FlaskForm):
     titel = StringField(validators=[InputRequired(), Length(max=200)])
     beschreibung = TextAreaField(validators=[InputRequired(), Length(max=500)])
     lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Beide')], validators=[InputRequired()])
+    modul = SelectField(coerce=int, choices=[])    
+    kategorie = SelectField(coerce=int, choices=[]) 
     preis = DecimalField(places=2, validators=[InputRequired(), NumberRange(min=5, max=50)])
     studiengang_ausblenden = BooleanField()
     submit = SubmitField('Angebot erstellen')

@@ -57,12 +57,23 @@
                         Studiengang ausblenden</label>
                 </div>
 
-                {# Modul:
-                   Auswahl des Moduls (Optionen fehlen noch - Stammdaten). #}
+                {# Kategorie (freiwillig): Optionen kommen aus der Datenbank. #}
+                <div class="kategorie">
+                    <label for="kategorie">Kategorie:</label>
+                    <select id="kategorie" name="kategorie">
+                        {% for wert, name in form.kategorie.choices %}
+                        <option value="{{ wert }}" {% if form.kategorie.data == wert %}selected{% endif %}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# Modul (freiwillig, DD-03): Optionen kommen aus der Datenbank. #}
                 <div class="modul">
                     <label for="modul">Modul:</label>
-                    <select id="modul" name="modul" disabled>
-                        <option>folgt nach DD-03</option> 
+                    <select id="modul" name="modul">
+                        {% for wert, name in form.modul.choices %}
+                        <option value="{{ wert }}" {% if form.modul.data == wert %}selected{% endif %}>{{ name }}</option>
+                        {% endfor %}
                     </select>
                 </div>
 
