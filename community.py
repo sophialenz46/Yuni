@@ -64,5 +64,8 @@ def gruppe_teilen():
         db.session.commit()
 
         flash('Die Gruppe wurde erfolgreich geteilt.', 'success')
+    elif request.method == 'POST':
+        for fehler in form.gruppenlink.errors:
+            flash(fehler, 'warning')
 
     return redirect(url_for('community.community_links'))

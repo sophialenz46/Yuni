@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms.fields import HiddenField, StringField, SelectField
-from wtforms.validators import InputRequired
+from wtforms.validators import InputRequired, Regexp
 
 
 # Gizem
@@ -14,4 +14,16 @@ class AngebotVerwaltenForm(FlaskForm):
 class GruppenTeilenForm(FlaskForm):
     gruppenname = StringField(validators=[InputRequired()])
     kategorie = SelectField(coerce=int, choices=[])
-    gruppenlink = StringField(validators=[InputRequired()])
+    gruppenlink = StringField(validators=[
+        InputRequired(),
+        Regexp(r'^https://chat\.whatsapp\.com/[A-Za-z0-9]+$')
+    ])
+
+#Fehlermeldung bei inkorrekten Gruppenlinks
+    gruppenlink = StringField(validators=[
+        InputRequired(),
+        Regexp(
+            r'^https://chat\.whatsapp\.com/[A-Za-z0-9]+$',
+            message='Bitte gib einen gültigen WhatsApp-Einladungslink ein.'
+        )
+    ])
