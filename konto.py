@@ -1,10 +1,10 @@
-# Amine
+#Amine
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from werkzeug.security import check_password_hash, generate_password_hash
 from db import db, Benutzer, Studiengang
 from functools import wraps
 
-# Blueprint für konto erstellen
+#Blueprint für konto erstellen
 bp = Blueprint('konto', __name__)
 
 
@@ -32,18 +32,18 @@ def login_required(view):
 #Routen für die Konto-Seiten
 @bp.route('/')
 def startseite():
-     #Gäste sehen die Startseite, angemeldete Benutzer die Willkommensseite
+    #Gäste sehen die Startseite, angemeldete Benutzer die Willkommensseite
     if aktueller_benutzer() is None:
         return render_template('startseite.html')
     else:
         return redirect(url_for('konto.willkommen'))
 
-        
 
 @bp.route('/willkommen')
 @login_required
 def willkommen():
     return render_template('willkommensseite.html', aktueller_benutzer=aktueller_benutzer())
+
 
 @bp.route('/profil')
 @login_required
@@ -81,7 +81,6 @@ def name_aendern():
             db.session.commit()
             flash('Dein Name wurde geändert.', 'success')
         return redirect(url_for('konto.einstellungen'))
-
 
 
 #Formular "Benutzername ändern" auf der Einstellungsseite schickt hierher
@@ -185,7 +184,6 @@ def konto_loeschen():
             return redirect(url_for('konto.startseite'))      
 
 
-
 @bp.route('/registrieren', methods=['GET', 'POST'])
 def registrieren():
     if request.method == 'GET':
@@ -234,20 +232,18 @@ def registrieren():
         return redirect(url_for('konto.registrieren'))
 
 
-
-
 @bp.route('/anmelden', methods=['GET', 'POST'])
 def anmelden():
     if request.method == 'GET':
         return render_template('anmelden.html')
     else:
+        #request.method == 'POST'
         #Eingabe aus dem Formular abrufen
         email = request.form.get('email').lower()
         passwort = request.form.get('passwort')
 
         #Benutzer mit dieser E-Mail-Adresse suchen
         benutzer = db.session.execute(db.select(Benutzer).filter_by(email=email)).scalar()
-
 
         #Gibt es den Benutzer und stimmt das Passwort?
         if benutzer is None or not check_password_hash(benutzer.passwort_hash, passwort):

@@ -7,3 +7,17 @@ from wtforms.fields import HiddenField
 
 # Blueprint für meine Angebote erstellen
 bp = Blueprint('angebote', __name__)
+
+
+# Routen für die meine Angebote Seite
+
+@bp.route('/angebote/<int:id>', methods=['POST'])
+@login_required
+def angebot(id):
+    benutzer = aktueller_benutzer()
+    form = AngebotVerwaltenForm()
+    angebot = db.session.get(Angebot, id)
+
+# Formular 
+class AngebotVerwaltenForm(FlaskForm):
+    method = HiddenField()
