@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block TITLE %}DD-05 – Internal Forum{% endblock %}
+
+{% block HEADER %}
+    <h2>Internal Forum – Experiment</h2>
+{% endblock %}
+
+{% block CONTENT %}
+
+<main>
+
+    <h2>Aktuelle Diskussionen</h2>
+
+    {% for beitrag in beitraege %}
+
+        <h3>{{ beitrag.text }}</h3>
+
+        <p>Kategorie: {{ beitrag.kategorie.name }}</p>
+
+        <p>Verfasser: {{ beitrag.benutzer.benutzername }}</p>
+
+        <p>Erstellt am: {{ beitrag.erstellt_am }}</p>
+
+        <h4>Antworten</h4>
+
+        {% for antwort in beitrag.antworten %}
+
+            <p>{{ antwort.text }}</p>
+
+            <p>Verfasser: {{ antwort.benutzer.benutzername }}</p>
+
+            <p>Erstellt am: {{ antwort.erstellt_am }}</p>
+
+        {% endfor %}
+
+        <hr>
+
+    {% endfor %}
+
+</main>
+
+{% endblock %}
