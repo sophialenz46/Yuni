@@ -38,6 +38,13 @@ def insert_base_data():
     modul19 = Modul(name='Bürgerliches Recht (BGB)')
     modul20 = Modul(name='Handels- und Gesellschaftsrecht')
 
+    # Seynabou: Kategoreib für die Studiengänge
+    kategorie1 = Kategorie(name='Informatik und Wirtschaftsinformatik')
+    kategorie2 = Kategorie(name='Wirtschaft und Finanzen')
+    kategorie3 = Kategorie(name='Ingenieurwesen und Bau')
+    kategorie4 = Kategorie(name='Recht und Verwaltung')
+    kategorie5 = Kategorie(name='Kriminalistik und Sicherheit')
+
     #Demo-Benutzer zum Testen (E-Mail: demo@stud.hwr-berlin.de | Passwort:demo1234)
     benutzer1 = Benutzer(
         benutzername='demo',
