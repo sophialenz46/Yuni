@@ -16,9 +16,18 @@ def community_forum():
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')
 def community_links():
-    gruppen = db.session.scalars(
-        db.select(GruppenLink)
-    ).all()
+    # Ausgewählte Kategorie abrufen
+    kategorie_id = request.args.get('kategorie', type=int)
+
+    # Gruppen nach Kategorie filtern
+    if kategorie_id is not None:
+        gruppen = db.session.scalars(
+            db.select(GruppenLink).filter_by(kategorie_id=kategorie_id)
+        ).all()
+    else:
+        gruppen = db.session.scalars(
+            db.select(GruppenLink)
+        ).all()
 
     kategorien = db.session.scalars(
         db.select(Kategorie)
@@ -30,12 +39,12 @@ def community_links():
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
-
     return render_template(
         'community_links.html',
         gruppen=gruppen,
         kategorien=kategorien,
-        form=form
+        form=form,
+        kategorie_id=kategorie_id
     )
 
 # WhatsApp-Gruppe teilen
@@ -53,7 +62,7 @@ def gruppe_teilen():
     ]
 
     if request.method == 'POST' and form.validate():
-        
+
         # Prüfen, ob der Gruppenlink bereits vorhanden ist
         vorhandene_gruppe = db.session.execute(
             db.select(GruppenLink).filter_by(link=form.gruppenlink.data)
