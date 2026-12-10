@@ -81,9 +81,9 @@ button:hover {
 }
 
 /* Formularfelder mit halber Breite:
-   Hochschule, Titel, Studiengang, Modul, Lernformat
+   Hochschule, Titel, Studiengang, Kategorie, Modul, Lernformat
    und Preis belegen jeweils sechs von zwölf Spalten. */
-.hochschule, .titel, .studiengang, .modul, .lernformat, .preis {
+.hochschule, .titel, .studiengang, .kategorie, .modul, .lernformat, .preis {
     grid-column: span 6;
 }
 
