@@ -32,6 +32,14 @@ class Antwort(db.Model):
     beitrag = db.relationship('Beitrag', back_populates='antworten')
     benutzer = db.relationship('Benutzer', back_populates='antworten')
 
+#Tabelle Chatnachricht – DD-05 Experiment
+class Chatnachricht(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    text = db.Column(db.Text, nullable=False)
+    erstellt_am = db.Column(db.DateTime, default=datetime.now, nullable=False)
+    benutzer_id = db.Column(db.Integer, db.ForeignKey('benutzer.id'), nullable=False)
+
+    benutzer = db.relationship('Benutzer', back_populates='chatnachrichten')
 
 #Tabelle GruppenLink
 class GruppenLink(db.Model):
@@ -94,7 +102,7 @@ class Benutzer(db.Model):
     favoriten_gruppenLinks = db.relationship('GruppenLink', secondary='benutzer_gruppenLink', back_populates='favoriten_benutzer')
     favoriten_angebote = db.relationship('Angebot', secondary='benutzer_angebot', back_populates='favoriten_benutzer')
     favoriten_beitraege = db.relationship('Beitrag', secondary='benutzer_beitrag', back_populates='favoriten_benutzer')
-
+chatnachrichten = db.relationship('Chatnachricht', back_populates='benutzer')
 
 #Tabelle Angebot   
 class Angebot(db.Model):
@@ -206,11 +214,12 @@ def insert_sample():
     db.session.execute(db.delete(benutzer_angebot))
     db.session.execute(db.delete(benutzer_beitrag))
 
-    #Abhängige Tabellen löschen
-    db.session.execute(db.delete(Antwort))
-    db.session.execute(db.delete(Beitrag))
-    db.session.execute(db.delete(GruppenLink))
-    db.session.execute(db.delete(Angebot))
+   #Abhängige Tabellen löschen
+db.session.execute(db.delete(Chatnachricht))
+db.session.execute(db.delete(Antwort))
+db.session.execute(db.delete(Beitrag))
+db.session.execute(db.delete(GruppenLink))
+db.session.execute(db.delete(Angebot))
 
     #Grundtabellen löschen
     db.session.execute(db.delete(GuidePunkt))
