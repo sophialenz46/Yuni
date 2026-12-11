@@ -64,7 +64,11 @@
 
     {% for beitrag in beitraege %}
         <div class="faq">
-            <h3>{{ beitrag.text }}</h3>
+            <h3>
+    <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
+        {{ beitrag.text }}
+    </a>
+</h3>
             <p class="beitrag-info">
     {{ beitrag.antworten | length }}
     {% if beitrag.antworten | length == 1 %}

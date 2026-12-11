@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block TITLE %}Forum-Beitrag{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_community.css') }}">
+{% endblock %}
+
+{% block HEADER %}
+<h2>Forum-Beitrag</h2>
+{% endblock %}
+
+{% block CONTENT %}
+<main>
+
+    <a href="{{ url_for('community.community_forum') }}">
+        Zurück zum Forum
+    </a>
+
+    <div class="forum-box beitrag-detail">
+        <h2>{{ beitrag.text }}</h2>
+
+        <span class="kategorie">{{ beitrag.kategorie.name }}</span>
+
+        <p>{{ beitrag.benutzer.benutzername }}
+            · {{ relative_zeit(beitrag.erstellt_am) }}
+        </p>
+
+        <h2>Antworten</h2>
+
+        {% for antwort in beitrag.antworten %}
+            <div class="faq">
+                <h3>{{ antwort.benutzer.benutzername }}</h3>
+                <p>{{ antwort.text }}</p>
+                <p>{{ relative_zeit(antwort.erstellt_am) }}</p>
+            </div>
+        {% else %}
+            <p>Es sind noch keine Antworten vorhanden.</p>
+        {% endfor %}
+    </div>
+
+</main>
+{% endblock %}

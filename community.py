@@ -1,5 +1,5 @@
 # Sophia
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
 from db import db, GruppenLink, Kategorie, Beitrag
 from konto import aktueller_benutzer, login_required
 from forms import GruppenTeilenForm, FrageErstellenForm
@@ -98,6 +98,20 @@ def frage_erstellen():
 
     return redirect(url_for('community.community_forum'))
 
+
+# Detailansicht eines Forum-Beitrags
+@bp.route('/community/forum/<int:id>')
+def forum_beitrag(id):
+    beitrag = db.session.get(Beitrag, id)
+
+    if beitrag is not None:
+        return render_template(
+            'community_beitrag.html',
+            beitrag=beitrag,
+            relative_zeit=relative_zeit
+        )
+    else:
+        abort(404)
 
 
 
