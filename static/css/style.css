@@ -100,20 +100,27 @@ header p {
 
 /*Meldungen*/
 .meldung {
+    text-align: center;
     font-weight: bold;
     font-size: 1.3rem;
-    text-decoration: underline;
-    margin: 1rem 0;
+    max-width: 35rem;
+    margin: 1rem auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
 }
 
 /*Warnung: Schrift in Rot*/
 .warning {
     color: var(--color-error);
+    border: 2px solid var(--color-error);
+    background-color: var(--color-accent1-extralight);
 }
 
 /*Erfolg: Schrift in Petrol*/
 .success {
     color: var(--color-accent2);
+    border: 2px solid var(--color-accent2);
+    background-color: var(--color-highlight);
 }
 
 /*Footer*/
