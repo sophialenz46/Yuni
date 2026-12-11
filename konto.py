@@ -164,12 +164,25 @@ def konto_loeschen():
             flash('Das Passwort ist falsch. Dein Konto wurde nicht gelöscht.', 'warning')
             return redirect(url_for('konto.einstellungen'))
         else:
-            #Konto deaktivieren
-            benutzer.aktiv = False
-            db.session.add(benutzer)
+            #Eigene Antworten löschen (auch unter Beiträgen von anderen)
+            for antwort in benutzer.antworten:
+                db.session.delete(antwort)
+
+            #Eigene Beiträge löschen (die Antworten darunter löscht cascade in db.py mit)
+            for beitrag in benutzer.beitraege:
+                db.session.delete(beitrag)
+
+            #Eigene Gruppenlinks und Angebote löschen (auch ausgeblendete Angebote)
+            for gruppenlink in benutzer.gruppenLinks:
+                db.session.delete(gruppenlink)
+            for angebot in benutzer.angebote:
+                db.session.delete(angebot)
+
+            #Zum Schluss den Benutzer löschen, speichern und abmelden
+            db.session.delete(benutzer)
             db.session.commit()
             session.pop('benutzer_id', None)
-            flash('Dein Konto wurde deaktiviert.', 'success')
+            flash('Dein Konto und alle deine Daten wurden gelöscht.', 'success')
             return redirect(url_for('konto.startseite'))      
 
 
