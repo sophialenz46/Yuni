@@ -11,14 +11,14 @@ with app.app_context():
     db.create_all()
 
 # Dateien importieren
-import konto, nachhilfe, community, guides, angebote
+import konto, nachhilfe, community, guides
 
 # Blueprints registrieren
 app.register_blueprint(konto.bp)
 app.register_blueprint(nachhilfe.bp)
 app.register_blueprint(community.bp)
 app.register_blueprint(guides.bp)
-app.register_blueprint(angebote.bp)
+
 
 
 #Aufruf: /insert/sample

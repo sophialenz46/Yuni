@@ -1,7 +1,7 @@
 # Seynabou
 from konto import login_required, aktueller_benutzer 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from forms import AngebotForm
+from forms import AngebotForm, AngebotVerwaltenForm
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
 from db import db, Angebot, Benutzer, Modul, Fachbereich , Studiengang
@@ -118,3 +118,36 @@ def filter_angebote(params):
     # Angebotanzeige: Neueste Angebote zuerst
     abfrage = abfrage.order_by(Angebot.erstellt_am.desc())
     return db.session.execute(abfrage).all()
+
+# Gizem 
+# Routen für die meine Angebote Seite
+
+@bp.route('/angebote/<int:id>', methods=['POST'])
+@login_required
+def angebot(id):
+    benutzer = aktueller_benutzer()
+    form = AngebotVerwaltenForm()
+    angebot = db.session.get(Angebot, id)
+    if angebot is None: 
+        flash('Dieses Angebot gibt es nicht.', 'warning')
+        return redirect(url_for('konto.profil'))
+
+    if form.method.data == 'PATCH':
+        if form.ausblenden.data:
+            angebot.aktiv = False
+            flash ('Dein Angebot wurde ausgeblendet.', 'success')
+        elif form.einblenden.data:
+            angebot.aktiv = True
+            flash('Dein Angebot ist wieder sichtbar.', 'success')
+
+        db.session.add(angebot)
+        db.session.commit()
+        return redirect(url_for('konto.profil'))
+    elif form.method.data == 'DELETE':
+        db.session.delete(angebot)
+        db.session.commit()
+        flash('Dein Angebot wurde gelöscht.', 'success')
+        return redirect(url_for('konto.profil'), 303)
+    else: 
+        flash('Es ist nichts passiert.', 'info')
+        return redirect(url_for('konto.profil'))
