@@ -178,11 +178,12 @@ def konto_loeschen():
             for angebot in benutzer.angebote:
                 db.session.delete(angebot)
 
-            #Zum Schluss den Benutzer löschen, speichern und abmelden
-            db.session.delete(benutzer)
+            #Konto deaktivieren
+            benutzer.aktiv = False
+            db.session.add(benutzer)
             db.session.commit()
             session.pop('benutzer_id', None)
-            flash('Dein Konto und alle deine Daten wurden gelöscht.', 'success')
+            flash('Dein Konto wurde deaktiviert.', 'success')
             return redirect(url_for('konto.startseite'))      
 
 
