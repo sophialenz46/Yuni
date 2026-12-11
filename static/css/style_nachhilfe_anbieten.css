@@ -97,7 +97,7 @@ button:hover {
 
 /* Fehlermeldungen unter einem Formularfeld */
 .fehler {
-    color: #c0392b;
+    color: var(--color-error);;
     font-size: 0.9em;
     margin-top: 4px;
 }
