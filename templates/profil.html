@@ -54,9 +54,13 @@
     <p>{{ "%.2f" | format(angebot.preis) | replace('.', ',') }} € pro Stunde</p>
     <p class="angebot-status">
     {%if angebot.aktiv %} Aktiv {%endif%}
-    {% if not angebot.aktiv %} Ausgeblendet {%endif%}</p>    
+    {% if not angebot.aktiv %} Ausgeblendet {%endif%}</p> 
+    <form action="{{ url_for('angebote.angebot', id=angebot.id) }}" method="post">
+        {{form.method(value='DELETE')}}
+        <input type ="submit" value="Löschen">
+    </form>
     </div>
-    {%endfor%}
+    {%endfor%}    
 </div>
 
 <!-- Meine Beiträge Platzhalter für Sophia später-->
