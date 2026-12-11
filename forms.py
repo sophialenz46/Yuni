@@ -10,16 +10,14 @@ class AngebotVerwaltenForm(FlaskForm):
     ausblenden = SubmitField('Ausblenden')
     einblenden = SubmitField('Einblenden')
 
+
+
 # Sophia
 # Formular zum Teilen von WhatsApp-Gruppen
 class GruppenTeilenForm(FlaskForm):
     gruppenname = StringField(validators=[InputRequired()])
     kategorie = SelectField(coerce=int, choices=[])
-    gruppenlink = StringField(validators=[
-        InputRequired(),
-        Regexp(r'^https://chat\.whatsapp\.com/[A-Za-z0-9]+$')
-    ])
-
+    
 #Fehlermeldung bei inkorrekten Gruppenlinks
     gruppenlink = StringField(validators=[
         InputRequired(),
@@ -28,3 +26,9 @@ class GruppenTeilenForm(FlaskForm):
             message='Bitte gib einen gültigen WhatsApp-Einladungslink ein.'
         )
     ])
+
+# Formular zum Erstellen von Forum-Fragen
+class FrageErstellenForm(FlaskForm):
+    frage = StringField(validators=[InputRequired()])
+    kategorie = SelectField(coerce=int, choices=[])
+    absenden = SubmitField('Frage stellen')

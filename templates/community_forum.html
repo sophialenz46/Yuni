@@ -46,11 +46,17 @@
 </div>
 
 <div class="Frage-stellen">
-    <label for="neue-frage">Stelle deine Frage:</label>
-    <input type="text" id="neue-frage"
-           name="frage"
-           placeholder="Was möchtest du wissen?">
-    <button type="button">Frage stellen</button>
+    <form method="post" action="{{ url_for('community.frage_erstellen') }}">
+        {{ form.hidden_tag() }}
+
+        <label for="frage">Stelle deine Frage:</label>
+        {{ form.frage(placeholder="Was möchtest du wissen?") }}
+
+        <label for="kategorie">Kategorie:</label>
+        {{ form.kategorie() }}
+
+        {{ form.absenden() }}
+    </form>
 </div>
             
 <div class="forum-box">
