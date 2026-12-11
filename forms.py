@@ -11,16 +11,14 @@ class AngebotVerwaltenForm(FlaskForm):
     ausblenden = SubmitField('Ausblenden')
     einblenden = SubmitField('Einblenden')
 
+
+
 # Sophia
 # Formular zum Teilen von WhatsApp-Gruppen
 class GruppenTeilenForm(FlaskForm):
     gruppenname = StringField(validators=[InputRequired()])
     kategorie = SelectField(coerce=int, choices=[])
-    gruppenlink = StringField(validators=[
-        InputRequired(),
-        Regexp(r'^https://chat\.whatsapp\.com/[A-Za-z0-9]+$')
-    ])
-
+    
 #Fehlermeldung bei inkorrekten Gruppenlinks
     gruppenlink = StringField(validators=[
         InputRequired(),
@@ -29,21 +27,3 @@ class GruppenTeilenForm(FlaskForm):
             message='Bitte gib einen gültigen WhatsApp-Einladungslink ein.'
         )
     ])
-
-
-# Seynabou
-# Formular zum Anbieten von Nachhilfe
-class AngebotForm(FlaskForm):
-    titel = StringField(validators=[InputRequired(message='Bitte gib einen Titel ein.'),
-        Length(max=200, message='Der Titel darf höchstens 200 Zeichen lang sein.'),
-    ])
-    beschreibung = TextAreaField(validators=[InputRequired(message='Bitte beschreibe dein Angebot.'),
-        Length(max=500, message='Die Beschreibung darf höchstens 500 Zeichen lang sein.'),
-    ])
-    lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Beide')], validators=[InputRequired()])
-    modul = SelectField(coerce=int, choices=[])    
-    fachbereich = SelectField(coerce=int, choices=[]) 
-    preis = DecimalField(places=2, validators=[InputRequired(message='Bitte gib einen Preis ein.'), 
-                                               NumberRange(min=5, max=50, message='Der Preis muss zwischen 5 € und 50 € liegen.'),])
-    studiengang_ausblenden = BooleanField()
-    submit = SubmitField('Angebot erstellen')

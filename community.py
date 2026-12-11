@@ -1,17 +1,124 @@
 # Sophia
-from flask import Blueprint, render_template, redirect, url_for, flash, request
-from db import db, GruppenLink, Kategorie
+from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
+from db import db, GruppenLink, Kategorie, Beitrag
 from konto import aktueller_benutzer, login_required
-from forms import GruppenTeilenForm
+from forms import GruppenTeilenForm, FrageErstellenForm
+from datetime import datetime
 
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
 
-#Routen für die Community-Seiten
+# ===========
+# Forum
+# ===========
+
+# Relative Zeitangabe berechnen
+def relative_zeit(erstellt_am):
+    differenz = datetime.now() - erstellt_am
+    minuten = int(differenz.total_seconds() / 60)
+
+    if minuten < 1:
+        return 'Gerade eben'
+    elif minuten < 60:
+        return f'vor {minuten} Min.'
+    elif minuten < 1440:
+        return f'vor {minuten // 60} Std.'
+    else:
+        return f'vor {differenz.days} T.'
+
+# Forum-Beiträge und Kategorien aus der Datenbank abrufen
 @bp.route('/community/forum')
 def community_forum():
-    return render_template('community_forum.html')
 
+    # Ausgewählte Kategorie abrufen
+    kategorie_id = request.args.get('kategorie', type=int)
+
+    # Beiträge nach Kategorie filtern
+    if kategorie_id is not None:
+        beitraege = db.session.scalars(
+            db.select(Beitrag)
+            .filter_by(kategorie_id=kategorie_id)
+            .order_by(Beitrag.erstellt_am.desc())
+        ).all()
+    else:
+        beitraege = db.session.scalars(
+            db.select(Beitrag)
+            .order_by(Beitrag.erstellt_am.desc())
+        ).all()
+
+    # Kategorien abrufen
+    kategorien = db.session.scalars(
+        db.select(Kategorie)
+    ).all()
+
+    # Formular erstellen und Kategorien zuordnen
+    form = FrageErstellenForm()
+    form.kategorie.choices = [
+        (kategorie.id, kategorie.name)
+        for kategorie in kategorien
+    ]
+
+    return render_template(
+        'community_forum.html',
+        beitraege=beitraege,
+        kategorien=kategorien,
+        kategorie_id=kategorie_id, 
+        relative_zeit=relative_zeit,
+        form=form
+    )
+
+# Forum-Frage erstellen
+@bp.route('/community/forum/frage', methods=['GET', 'POST'])
+@login_required
+def frage_erstellen():
+    kategorien = db.session.scalars(
+        db.select(Kategorie)
+    ).all()
+
+    form = FrageErstellenForm()
+    form.kategorie.choices = [
+        (kategorie.id, kategorie.name)
+        for kategorie in kategorien
+    ]
+
+    if request.method == 'POST' and form.validate():
+        beitrag = Beitrag(
+            text=form.frage.data,
+            kategorie_id=form.kategorie.data,
+            benutzer_id=aktueller_benutzer().id
+        )
+
+        db.session.add(beitrag)
+        db.session.commit()
+
+        flash('Deine Frage wurde erfolgreich erstellt.', 'success')
+
+    elif request.method == 'POST':
+        flash('Bitte fülle alle Felder korrekt aus.', 'warning')
+
+    return redirect(url_for('community.community_forum'))
+
+
+# Detailansicht eines Forum-Beitrags
+@bp.route('/community/forum/<int:id>')
+def forum_beitrag(id):
+    beitrag = db.session.get(Beitrag, id)
+
+    if beitrag is not None:
+        return render_template(
+            'community_beitrag.html',
+            beitrag=beitrag,
+            relative_zeit=relative_zeit
+        )
+    else:
+        abort(404)
+
+
+
+
+# ===========
+# WhatsApp-Gruppen
+# ===========
 
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')

@@ -26,95 +26,69 @@
         <button class="suchen" type="submit">Suchen</button>
     </form>
 
-    <div class="Filtern">
+   <div class="Filtern">
+    <form method="get" action="{{ url_for('community.community_forum') }}">
         <label for="Kategorie">Kategorie:</label>
-        <select name="Kategorie" id="Kategorie">
-            <option>Alle Kategorien</option>
-            <option>Erstis</option>
-            <option>Kurse</option>
-            <option>Lerngruppen</option>
-            <option>Praktikum</option>
-            <option>Bachelorarbeit</option>
+
+        <select name="kategorie" id="Kategorie" onchange="this.form.submit()">
+            <option value="">Alle Kategorien</option>
+
+            {% for kategorie in kategorien %}
+                <option value="{{ kategorie.id }}"
+                    {% if kategorie_id == kategorie.id %}selected{% endif %}>
+                    {{ kategorie.name }}
+                </option>
+            {% endfor %}
         </select>
-    </div>
+    </form>
+</div>
 
 </div>
 
 <div class="Frage-stellen">
-    <label for="neue-frage">Stelle deine Frage:</label>
-    <input type="text" id="neue-frage"
-           name="frage"
-           placeholder="Was möchtest du wissen?">
-    <button type="button">Frage stellen</button>
+    <form method="post" action="{{ url_for('community.frage_erstellen') }}">
+        {{ form.hidden_tag() }}
+
+        <label for="frage">Stelle deine Frage:</label>
+        {{ form.frage(placeholder="Was möchtest du wissen?") }}
+
+        <label for="kategorie">Kategorie:</label>
+        {{ form.kategorie() }}
+
+        {{ form.absenden() }}
+    </form>
 </div>
             
-<div class="forum-box"> 
-<h2>Häufig gestellte Fragen (FAQ)</h2>
+<div class="forum-box">
+    <h2>Aktuelle Beiträge</h2>
 
-    <div class="faq">
-        <input type="checkbox">
-        <h3>Wie finde ich als Ersti Anschluss an andere Studierende?</h3>
-        <span class="kategorie">Erstis</span>
-        <div>
-            <p>In der Kategorie "Erstis" kannst du dich mit anderen
-            Studienanfängern austauschen, Fragen zum Studienstart
-            stellen und Kontakte knüpfen. Außerdem kannst du über
-            unsere Community passende WhatsApp-Gruppen finden.</p>
-        </div>
-    </div>
+    {% for beitrag in beitraege %}
+        <div class="faq">
+            <h3>
+    <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
+        {{ beitrag.text }}
+    </a>
+</h3>
+            <p class="beitrag-info">
+    {{ beitrag.antworten | length }}
+    {% if beitrag.antworten | length == 1 %}
+        Antwort
+    {% else %}
+        Antworten
+    {% endif %}
+    · Erstellt {{ relative_zeit(beitrag.erstellt_am) }}
+</p>
 
-    <div class="faq">
-        <input type="checkbox">
-        <h3>Wo kann ich Fragen zu meinen Kursen stellen?</h3>
-        <span class="kategorie">Kurse</span>
-        <div>
-            <p>In der Kategorie "Kurse" kannst du Fragen zu
-            Vorlesungen, Übungen und Prüfungen stellen.
-            Tausche dich mit anderen Studierenden über
-            Kursinhalte und hilfreiche Lernmaterialien aus.</p>
+            {% for kategorie in kategorien %}
+                {% if kategorie.id == beitrag.kategorie_id %}
+                    <span class="kategorie">{{ kategorie.name }}</span>
+                {% endif %}
+            {% endfor %}
         </div>
-    </div>
-
-    <div class="faq">
-        <input type="checkbox">
-        <h3>Wie finde ich eine passende Lerngruppe?</h3>
-        <span class="kategorie">Lerngruppen</span>
-        <div>
-            <p>In der Kategorie "Lerngruppen" kannst du nach
-            Studierenden suchen, die gemeinsam lernen möchten.
-            Du kannst bestehende Lerngruppen entdecken oder
-            eine Frage stellen, um selbst eine Gruppe zu gründen.</p>
-        </div>
-    </div>
-
-    <div class="faq">
-        <input type="checkbox">
-        <h3>Wo bekomme ich Tipps für meine Praktikumssuche?</h3>
-        <span class="kategorie">Praktikum</span>
-        <div>
-            <p>In der Kategorie "Praktikum" kannst du dich
-            über Praktikumserfahrungen, Bewerbungen und
-            Vorstellungsgespräche austauschen.
-            Andere Studierende können ihre Erfahrungen
-            und hilfreiche Tipps mit dir teilen.</p>
-        </div>
-    </div>
-
-    <div class="faq">
-        <input type="checkbox">
-        <h3>Wo finde ich Unterstützung bei meiner Bachelorarbeit?</h3>
-        <span class="kategorie">Bachelorarbeit</span>
-        <div>
-            <p>In der Kategorie "Bachelorarbeit" kannst du
-            Fragen zur Themenfindung, Literaturrecherche,
-            Gliederung und zum wissenschaftlichen Schreiben
-            stellen. Tausche dich mit Studierenden aus,
-            die bereits Erfahrungen gesammelt haben.</p>
-        </div>
-  
+    {% else %}
+        <p>Es sind noch keine Beiträge vorhanden.</p>
+    {% endfor %}
 </div>
-</div>
-<p></p>
         </main>
 {% endblock %}
 
