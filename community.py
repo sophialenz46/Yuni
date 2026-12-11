@@ -1,16 +1,59 @@
 # Sophia
 from flask import Blueprint, render_template, redirect, url_for, flash, request
-from db import db, GruppenLink, Kategorie
+from db import db, GruppenLink, Kategorie, Beitrag
 from konto import aktueller_benutzer, login_required
 from forms import GruppenTeilenForm
+from datetime import datetime
 
 # Blueprint für community erstellen
 bp = Blueprint('community', __name__)
 
-#Routen für die Community-Seiten
+# Relative Zeitangabe berechnen
+def relative_zeit(erstellt_am):
+    differenz = datetime.now() - erstellt_am
+    minuten = int(differenz.total_seconds() / 60)
+
+    if minuten < 1:
+        return 'Gerade eben'
+    elif minuten < 60:
+        return f'vor {minuten} Min.'
+    elif minuten < 1440:
+        return f'vor {minuten // 60} Std.'
+    else:
+        return f'vor {differenz.days} T.'
+
+# Forum-Beiträge und Kategorien aus der Datenbank abrufen
 @bp.route('/community/forum')
 def community_forum():
-    return render_template('community_forum.html')
+
+    # Ausgewählte Kategorie abrufen
+    kategorie_id = request.args.get('kategorie', type=int)
+
+    # Beiträge nach Kategorie filtern
+    if kategorie_id is not None:
+        beitraege = db.session.scalars(
+            db.select(Beitrag)
+            .filter_by(kategorie_id=kategorie_id)
+            .order_by(Beitrag.erstellt_am.desc())
+        ).all()
+    else:
+        beitraege = db.session.scalars(
+            db.select(Beitrag)
+            .order_by(Beitrag.erstellt_am.desc())
+        ).all()
+
+    # Kategorien abrufen
+    kategorien = db.session.scalars(
+        db.select(Kategorie)
+    ).all()
+
+    return render_template(
+        'community_forum.html',
+        beitraege=beitraege,
+        kategorien=kategorien,
+        kategorie_id=kategorie_id, 
+        relative_zeit=relative_zeit
+    )
 
 
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
