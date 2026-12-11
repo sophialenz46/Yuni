@@ -115,6 +115,7 @@ class Angebot(db.Model):
     # Nullable=True, da Angaben freiwillig:
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
+    studiengang_anzeigen = db.Column(db.Boolean, nullable=False, default=True)
     fachbereich_id = db.Column(db.Integer, db.ForeignKey('fachbereich.id'), nullable=True)
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
 

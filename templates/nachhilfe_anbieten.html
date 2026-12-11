@@ -52,8 +52,8 @@
                     <label>
                         <input type="checkbox"
                             name="studiengang_ausblenden"
-                            value="1">
-                            {% if form.studiengang_ausblenden.data %}checked{% endif %}
+                            value="1"
+                            {% if form.studiengang_ausblenden.data %}checked{% endif %}>
                         Studiengang ausblenden</label>
                 </div>
 
@@ -81,9 +81,9 @@
                 <div class="lernformat">
                     <label for="lernformat">Lernformat:</label>
                     <select id="lernformat" name="lernformat" required> 
-                        <option value="online">Online</option>
-                        <option value="praesenz">In Präsenz</option>
-                        <option value="both">Beide</option>
+                        <option value="online"{% if form.lernformat.data == 'online' %}selected{% endif %}>Online</option>
+                        <option value="praesenz"{% if form.lernformat.data == 'praesenz' %}selected{% endif %}>In Präsenz</option>
+                        <option value="both"{% if form.lernformat.data == 'both' %}selected{% endif %}>Beide</option>
                     </select>
                 </div>
 

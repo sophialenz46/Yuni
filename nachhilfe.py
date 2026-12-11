@@ -33,7 +33,8 @@ def nachhilfe_anbieten():
         if form.validate():
             angebot = Angebot( # neues Datenbankobjekt erstellen
                 benutzer_id=benutzer.id,
-                studiengang_id=None if form.studiengang_ausblenden.data else benutzer.studiengang_id,
+                studiengang_id=benutzer.studiengang_id,
+                studiengang_anzeigen=not form.studiengang_ausblenden.data,  # Häkchen gesetzt → nicht anzeigen
                 modul_id=form.modul.data or None,
                 fachbereich_id=form.fachbereich.data or None,
                 titel=form.titel.data,

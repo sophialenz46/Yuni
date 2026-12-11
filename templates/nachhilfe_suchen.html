@@ -64,8 +64,9 @@
                 <label for="Lernformat">Lernformat:</label>
                 <select name="Lernformat" id="Lernformat">
                     <option value="">Alle Formate</option>
-                    <option value="online">Online</option>
-                    <option value="praesenz">In Präsenz</option>
+                    <option value="online"{% if request.args.get('Lernformat') == 'online' %}selected{% endif %}>Online</option>
+                    <option value="praesenz"{% if request.args.get('Lernformat') == 'praesenz' %}selected{% endif %}>In Präsenz</option>
+                    <option value="both"{% if request.args.get('Lernformat') == 'both' %}selected{% endif %}>Beide</option>
                 </select>
 
                 {# Preis #}
