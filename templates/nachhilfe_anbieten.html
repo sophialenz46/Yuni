@@ -36,7 +36,7 @@
                 {# Angebotstitel #}
                 <div class="titel">
                     <label for="titel">Titel des Angebots:</label>
-                    <input type="text" id="titel" name="titel" value="{{ form.titel.data or '' }}" placeholder="z. B. Nachhilfe in Programmieren" required>
+                    <input type="text" id="titel" name="titel" value="{{ form.titel.data or '' }}" placeholder="z. B. Nachhilfe in Programmieren" maxlength="200" required>
                     {% for fehler in form.titel.errors %}<p class="fehler">{{ fehler }}</p>{% endfor %}
                 </div>
 
@@ -98,7 +98,7 @@
                 {# Beschreibung #}
                 <div class="beschreibung">
                     <label for="beschreibung">Beschreibung:</label>
-                    <textarea id="beschreibung" name="beschreibung" rows="5" required>{{ form.beschreibung.data or '' }}</textarea>
+                    <textarea id="beschreibung" name="beschreibung" rows="5" maxlength="500" required>{{ form.beschreibung.data or '' }}</textarea>
                     {% for fehler in form.beschreibung.errors %}<p class="fehler">{{ fehler }}</p>{% endfor %}
                 </div>
 
