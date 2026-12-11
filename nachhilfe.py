@@ -33,7 +33,7 @@ def nachhilfe_anbieten():
                 studiengang_id=benutzer.studiengang_id,
                 studiengang_anzeigen=not form.studiengang_ausblenden.data,  # Häkchen gesetzt → nicht anzeigen
                 modul_id=form.modul.data or None,
-                fachbereich_id=form.fachbereich.data or None,
+                fachbereich_id=None if form.modul.data else (form.fachbereich.data or None),
                 titel=form.titel.data,
                 beschreibung=form.beschreibung.data,
                 lernformat=form.lernformat.data,
@@ -90,11 +90,14 @@ def filter_angebote(params):
             Modul.name.ilike(muster),
         ))
 
-    # Kategorie, Studiengang, Modul: kommen als ID. type=int ergibt None,
+    # Fachbereich, Studiengang, Modul: kommen als ID. type=int ergibt None,
     # wenn nichts oder etwas anderes als eine Zahl gewählt ist; dann wird nicht gefiltert.
     fachbereich_id = params.get('Fachbereich', type=int)
     if fachbereich_id is not None:
-        abfrage = abfrage.where(Angebot.fachbereich_id == fachbereich_id)
+        abfrage = abfrage.where(or_(
+            Modul.fachbereich_id == fachbereich_id,
+            Angebot.fachbereich_id == fachbereich_id,
+        ))
 
     studiengang_id = params.get('Studiengang', type=int)
     if studiengang_id is not None:

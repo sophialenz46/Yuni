@@ -62,6 +62,7 @@ class Fachbereich(db.Model):
     name = db.Column(db.String, nullable=False, unique=True)
 
     angebote = db.relationship('Angebot', back_populates='fachbereich')
+    module = db.relationship('Modul', back_populates='fachbereich')
 
 #Tabelle Studiengang
 class Studiengang(db.Model):
@@ -76,9 +77,10 @@ class Studiengang(db.Model):
 class Modul(db.Model): 
     id = db.Column(db.Integer, primary_key=True, index=True)
     name = db.Column(db.String, nullable=False)
+    fachbereich_id = db.Column(db.Integer, db.ForeignKey('fachbereich.id'), nullable=True)  # Haupt-Fachbereich des Moduls
     
     angebote = db.relationship('Angebot', back_populates='modul')
-
+    fachbereich = db.relationship('Fachbereich', back_populates='module')
 
 #Tabelle Benutzer    
 class Benutzer(db.Model):
