@@ -106,7 +106,7 @@ header p {
     margin: 1rem 0;
 }
 
-/*Warnung: Schrift in Lachsrot*/
+/*Warnung: Schrift in Rot*/
 .warning {
     color: var(--color-error);
 }
