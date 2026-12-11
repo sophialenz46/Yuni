@@ -17,15 +17,14 @@
 
 
         <main>
-<search class="Suchbegriff">
-    <form action="/suche" method="get">
-    <label for="site-search">Suchbegriff</label>
-    <input type="search" id="site-search" name="q" placeholder="Suchen..." required>
-    <button class="suchen" type="submit">Suchen</button> </form> 
-</search>
+<form method="get" action="{{ url_for('community.community_links') }}">
+    <search class="Suchbegriff">
+        <label for="site-search">Suchbegriff:</label>
+        <input type="search" id="site-search" name="q"
+               placeholder="Suchen..." value="{{ suchbegriff }}">
+    </search>
 
-<section class="Filtern">
-    <form method="get" action="{{ url_for('community.community_links') }}">
+    <section class="Filtern">
         <label for="Kategorie">Kategorie:</label>
         <select name="kategorie" id="Kategorie">
             <option value="">Alle Kategorien</option>
@@ -37,9 +36,9 @@
             {% endfor %}
         </select>
 
-        <button type="submit">Filtern</button>
-    </form>
-</section>
+        <button class="suchen" type="submit">Suchen</button>
+    </section>
+</form>
 
 <section class="Links forum-box">
     {% for gruppe in gruppen %}

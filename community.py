@@ -29,6 +29,15 @@ def community_links():
             db.select(GruppenLink)
         ).all()
 
+    # Gruppen nach Suchbegriff filtern
+    suchbegriff = request.args.get('q', '').strip()
+
+    if suchbegriff:
+        gruppen = [
+            gruppe for gruppe in gruppen
+            if suchbegriff.lower() in gruppe.name.lower()
+        ]
+
     kategorien = db.session.scalars(
         db.select(Kategorie)
     ).all()
@@ -39,12 +48,14 @@ def community_links():
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
+
     return render_template(
         'community_links.html',
         gruppen=gruppen,
         kategorien=kategorien,
         form=form,
-        kategorie_id=kategorie_id
+        kategorie_id=kategorie_id,
+        suchbegriff=suchbegriff
     )
 
 # WhatsApp-Gruppe teilen
