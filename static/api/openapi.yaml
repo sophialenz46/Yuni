@@ -8,7 +8,10 @@ info:
 servers:
   - url: /api
 
-# Achtung: Noch nicht fertig
+# Gilt für alle Endpunkte: Anmeldung über die Session von Yuni
+security:
+  - sessionAuth: []
+
 paths:
 
   # ----- Nachhilfe (Seynabou) -----------------------------------------
@@ -21,3 +24,48 @@ paths:
 
   # ----- Profil (Amine) -----------------------------------------------
   # /profil: hier eintragen
+
+  components:
+
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session
+      description: Session-Cookie, das Flask nach dem Login auf der Website setzt
+
+  responses:
+    BadRequest:
+      description: Ungültige Anfrage, z. B. ein Parameter mit falschem Wert
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Nicht angemeldet
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Die angefragte Ressource existiert nicht
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    # Fehlerformat für alle Endpunkte
+    ErrorResponse:
+      type: object
+      required: [title, status]
+      properties:
+        title:
+          type: string
+          examples: ['Unauthorized']
+        status:
+          type: integer
+          examples: [401]
+        detail:
+          type: string
+          examples: ['Bitte melde dich an, um die API zu nutzen.']
