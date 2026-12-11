@@ -144,6 +144,35 @@ def passwort_aendern():
         return redirect(url_for('konto.einstellungen'))
 
 
+#Test DD_12
+#Formular "Konto deaktivieren" auf der Einstellungsseite schickt hierher
+@bp.route('/einstellungen/deaktivieren', methods=['GET', 'POST'])
+@login_required
+def konto_deaktivieren():
+    if request.method == 'GET':
+        #Adresse hat keine eigene Seite, also zurück zu den Einstellungen
+        return redirect(url_for('konto.einstellungen'))
+    else:
+        #request.method == 'POST'
+        benutzer = aktueller_benutzer()
+        passwort = request.form.get('passwort_deaktivieren')
+
+        #Zur Sicherheit muss das Passwort eingegeben werden und stimmen
+        if not passwort:
+            flash('Bitte gib zur Bestätigung dein Passwort ein.', 'warning')
+        elif not check_password_hash(benutzer.passwort_hash, passwort):
+            flash('Das Passwort ist falsch. Dein Konto wurde nicht deaktiviert.', 'warning')
+        else:
+            #Konto deaktivieren und abmelden
+            benutzer.aktiv = False
+            db.session.add(benutzer)
+            db.session.commit()
+            session.pop('benutzer_id', None)
+            flash('Dein Konto wurde deaktiviert. Melde dich wieder an, um es zu aktivieren.', 'success')
+            return redirect(url_for('konto.startseite'))
+        return redirect(url_for('konto.einstellungen'))   
+
+
 #Formular "Konto löschen" auf der Einstellungsseite schickt hierher
 @bp.route('/einstellungen/loeschen', methods=['GET', 'POST'])
 @login_required
