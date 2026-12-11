@@ -51,7 +51,7 @@ In progress
 | Implement WhatsApp group overview (`GET /community/gruppen`) | [6fe8939](https://github.com/sophialenz46/Yuni/commit/6fe8939), [7403a6f](https://github.com/sophialenz46/Yuni/commit/7403a6f)| Flask Documentation, [HWR – SQLAlchemy Notebook (Section 7)](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
 | Implement WhatsApp group sharing (`GET`, `POST /community/gruppen/teilen`) | [f982ee0](https://github.com/sophialenz46/Yuni/commit/f982ee0), [bf79df8](https://github.com/sophialenz46/Yuni/commit/bf79df8)| Flask Documentation, [HWR – User Interfaces Notebook](https://hwrberlin.github.io/fswd/user-interfaces.html), [HWR – SQLAlchemy Notebook](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
 | Implement validation of WhatsApp invitation links and prevent duplicates |[6eeb84a](https://github.com/sophialenz46/Yuni/commit/6eeb84a), [34e7c2c](https://github.com/sophialenz46/Yuni/commit/34e7c2c) | Flask Documentation, [HWR – User Interfaces Notebook](https://hwrberlin.github.io/fswd/user-interfaces.html), [HWR – SQLAlchemy Notebook](https://hwrberlin.github.io/fswd/sqlalchemy.html)|
-| Implement Forum overview (`GET /community/forum`) with categories and newest posts first | | Flask Documentation |
+| Implement Forum overview (`GET /community/forum`) with categories and newest posts first |[f917cc0](https://github.com/sophialenz46/Yuni/commit/f917cc0)| Flask Documentation |
 | Implement reply counts and relative timestamps for forum posts |  | Python Documentation |
 | Implement creating forum questions (`GET`, `POST /community/forum/frage`) | | Flask Documentation |
 | Implement individual forum post pages (`GET /community/forum/<id>`) | | Flask Documentation |
