@@ -33,6 +33,9 @@
 
 /*Für Linien, Rahmen, Trennstriche*/
 --color-border: rgb(207, 200, 200);
+
+/*Rot - für Fehlermeldungen in Formularen*/
+--color-error: rgb(192, 57, 43);
 }
 
 
