@@ -91,6 +91,7 @@ class Benutzer(db.Model):
     hochschule = db.Column(db.String, nullable=False, default='HWR Berlin')
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=False)
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    aktiv = db.Column(db.Boolean, nullable=False, default=True)
     
     studiengang = db.relationship('Studiengang', back_populates='benutzer')
     angebote = db.relationship('Angebot', back_populates='benutzer')
