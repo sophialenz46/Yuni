@@ -7,23 +7,25 @@
 {% endblock %}  
 
 {% block HEADER %}
-<a href="{{ url_for('guides.guides') }}">← Alle Guides</a>
+<div class="zurueck-link"><a href="{{ url_for('guides.guides') }}">← Alle Guides</a></div>
 
 <p class="etikett">{{ guide.phase }}</p>
 
 <h2>{{ guide.titel }}</h2>
 
 <p> {{guide.beschreibung}}</p>
+<div class="pdf-bereich">
+<a class="pdf-button" href="{{ url_for('static', filename=guide.pdf_datei) }}">PDF herunterladen</a>
+</div>
 {% endblock %}
 
 {% block CONTENT %}
-
 <div class ="guide-detail-box">
-<div class="guide-karte"> 
+<div class="guide-abschnitt"> 
+<h3>Worum geht's?</h3>
 <p>
 {{ guide.text }} 
 </p> 
-<a class="pdf-button" href="{{ url_for('static', filename=guide.pdf_datei) }}">PDF herunterladen</a>
 </div>
 {% for abschnitt in guide.abschnitte%}
 <div class="guide-abschnitt">

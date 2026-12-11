@@ -4,11 +4,6 @@
     background: var(--color-accent2);
 }
 
-.guide-detail-box .guide-karte {
-    width: 70rem;
-    margin: 0rem auto;
-}
-
 .guide-abschnitt {
     background: var(--color-background);
     border-radius: 1.2rem;
@@ -33,5 +28,14 @@
 color: var(--color-background);
 background: var(--color-accent1);
 padding: 0.7rem 1.2rem;
-border-radius: 0.5rem;  
+border-radius: 0.5rem; 
+}
+
+.pdf-bereich {
+    margin-top: 2rem;
+    margin-bottom: 2rem; 
+}
+
+.zurueck-link {
+    margin-bottom: 1rem;
 }
