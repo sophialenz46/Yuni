@@ -1,0 +1,9 @@
+openapi: 3.2.0
+info:
+  title: Yuni API
+  version: 1.0.0
+  description: >
+    Maschinenlesbare Schnittstelle von Yuni, der Plattform für Studierende der HWR Berlin.
+    Alle Endpunkte liefern JSON und sind nur für angemeldete Studierende nutzbar.
+servers:
+  - url: /api
