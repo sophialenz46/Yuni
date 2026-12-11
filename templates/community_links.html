@@ -17,35 +17,28 @@
 
 
         <main>
-<search class="Suchbegriff">
-    <form action="/suche" method="get">
-    <label for="site-search">Suchbegriff</label>
-    <input type="search" id="site-search" name="q" placeholder="Suchen..." required>
-    <button class="suchen" type="submit">Suchen</button> </form> 
-</search>
+<form method="get" action="{{ url_for('community.community_links') }}">
+    <search class="Suchbegriff">
+        <label for="site-search">Suchbegriff:</label>
+        <input type="search" id="site-search" name="q"
+               placeholder="Suchen..." value="{{ suchbegriff }}">
+    </search>
 
-<section class = "Filtern"> 
-<label for="Semester"> Semester:</label>
-<select name="Semester" id="Semester">
-    <option>Alle Semester</option>
-    <option>1. Semester</option>
-    <option>2. Semester</option>
-    <option>3. Semester</option>
-    <option>4. Semester</option>
-    <option>5. Semester</option>
-    <option>6. Semester</option>
-</select>
+    <section class="Filtern">
+        <label for="Kategorie">Kategorie:</label>
+        <select name="kategorie" id="Kategorie">
+            <option value="">Alle Kategorien</option>
 
-<label for="Kategorie">Kategorie:</label>
-<select name="Kategorie" id="Kategorie">
-    <option>Alle Kategorien</option>
-    <option>Erstis</option>
-    <option>Kurse</option>
-    <option>Lerngruppen</option>
-    <option>Praktikum</option>
-    <option>Bachelorarbeit</option>
-</select>
-</section>
+            {% for kategorie in kategorien %}
+                <option value="{{ kategorie.id }}" {% if kategorie.id == kategorie_id %}selected{% endif %}>
+                    {{ kategorie.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="suchen" type="submit">Suchen</button>
+    </section>
+</form>
 
 <section class="Links forum-box">
     {% for gruppe in gruppen %}
