@@ -24,7 +24,7 @@
             {# Formular zum Erstellen eines Nachhilfeangebots.
                Die eingegebenen Daten werden per POST an
                die Route /nachhilfe/anbieten übermittelt. #}
-            <form action="/nachhilfe/anbieten" method="POST" class="grid">
+            <form action="{{ url_for('nachhilfe.nachhilfe_anbieten') }}" method="POST" class="grid">
             {{ form.csrf_token }}
 
                 {# Hochschule: HWR Berlin #}
@@ -37,6 +37,7 @@
                 <div class="titel">
                     <label for="titel">Titel des Angebots:</label>
                     <input type="text" id="titel" name="titel" value="{{ form.titel.data or '' }}" placeholder="z. B. Nachhilfe in Programmieren" required>
+                    {% for fehler in form.titel.errors %}<p class="fehler">{{ fehler }}</p>{% endfor %}
                 </div>
 
             
@@ -81,9 +82,9 @@
                 <div class="lernformat">
                     <label for="lernformat">Lernformat:</label>
                     <select id="lernformat" name="lernformat" required> 
-                        <option value="online"{% if form.lernformat.data == 'online' %}selected{% endif %}>Online</option>
-                        <option value="praesenz"{% if form.lernformat.data == 'praesenz' %}selected{% endif %}>In Präsenz</option>
-                        <option value="both"{% if form.lernformat.data == 'both' %}selected{% endif %}>Beide</option>
+                        <option value="online" {% if form.lernformat.data == 'online' %}selected{% endif %}>Online</option>
+                        <option value="praesenz" {% if form.lernformat.data == 'praesenz' %}selected{% endif %}>In Präsenz</option>
+                        <option value="both" {% if form.lernformat.data == 'both' %}selected{% endif %}>Beide</option>
                     </select>
                 </div>
 
@@ -91,12 +92,14 @@
                 <div class="preis">
                     <label for="preis">Preis pro Stunde (€):</label>
                     <input type="number" id="preis" name="preis" value="{{ form.preis.data or '' }}" min="5" max="50" step="0.01" placeholder="z. B. 15" required>
+                    {% for fehler in form.preis.errors %}<p class="fehler">{{ fehler }}</p>{% endfor %}
                 </div>
 
                 {# Beschreibung #}
                 <div class="beschreibung">
                     <label for="beschreibung">Beschreibung:</label>
                     <textarea id="beschreibung" name="beschreibung" rows="5" required>{{ form.beschreibung.data or '' }}</textarea>
+                    {% for fehler in form.beschreibung.errors %}<p class="fehler">{{ fehler }}</p>{% endfor %}
                 </div>
 
                 {# Absenden: Schickt das Formular ab;

@@ -81,9 +81,9 @@ button:hover {
 }
 
 /* Formularfelder mit halber Breite:
-   Hochschule, Titel, Studiengang, Kategorie, Modul, Lernformat
+   Hochschule, Titel, Studiengang, Fachbereich, Modul, Lernformat
    und Preis belegen jeweils sechs von zwölf Spalten. */
-.hochschule, .titel, .studiengang, .kategorie, .modul, .lernformat, .preis {
+.hochschule, .titel, .studiengang, .fachbereich, .modul, .lernformat, .preis {
     grid-column: span 6;
 }
 
@@ -92,4 +92,12 @@ button:hover {
    vom Anfang bis zum Ende des Grid-Rasters. */
 .beschreibung, .button-container {
     grid-column: 1 / -1;
+}
+
+
+/* Fehlermeldungen unter einem Formularfeld */
+.fehler {
+    color: #c0392b;
+    font-size: 0.9em;
+    margin-top: 4px;
 }
