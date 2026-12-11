@@ -27,3 +27,14 @@ class GruppenTeilenForm(FlaskForm):
             message='Bitte gib einen gültigen WhatsApp-Einladungslink ein.'
         )
     ])
+
+# Formular zum Erstellen von Forum-Fragen
+class FrageErstellenForm(FlaskForm):
+    frage = StringField(validators=[InputRequired()])
+    kategorie = SelectField(coerce=int, choices=[])
+    absenden = SubmitField('Frage stellen')
+
+# Formular zum Antworten auf Forum-Beiträge
+class AntwortErstellenForm(FlaskForm):
+    antwort = StringField(validators=[InputRequired()])
+    absenden = SubmitField('Antworten')

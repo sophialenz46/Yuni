@@ -37,6 +37,14 @@
         {% else %}
             <p>Es sind noch keine Antworten vorhanden.</p>
         {% endfor %}
+        <form method="post" action="{{ url_for('community.antwort_erstellen', id=beitrag.id) }}">
+    {{ form.hidden_tag() }}
+
+    <label for="antwort">Deine Antwort:</label>
+    {{ form.antwort(placeholder="Schreibe deine Antwort...") }}
+
+    {{ form.absenden() }}
+    </form>
     </div>
 
 </main>

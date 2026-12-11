@@ -1,8 +1,8 @@
 # Sophia
 from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
-from db import db, GruppenLink, Kategorie, Beitrag
+from db import db, GruppenLink, Kategorie, Beitrag, Antwort
 from konto import aktueller_benutzer, login_required
-from forms import GruppenTeilenForm, FrageErstellenForm
+from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm
 from datetime import datetime
 
 # Blueprint für community erstellen
@@ -105,13 +105,45 @@ def forum_beitrag(id):
     beitrag = db.session.get(Beitrag, id)
 
     if beitrag is not None:
+        form = AntwortErstellenForm()
+
         return render_template(
             'community_beitrag.html',
             beitrag=beitrag,
-            relative_zeit=relative_zeit
+            relative_zeit=relative_zeit,
+            form=form
         )
     else:
         abort(404)
+
+
+
+# Antwort auf einen Forum-Beitrag erstellen
+@bp.route('/community/forum/<int:id>/antwort', methods=['POST'])
+@login_required
+def antwort_erstellen(id):
+    beitrag = db.session.get(Beitrag, id)
+
+    if beitrag is None:
+        abort(404)
+
+    form = AntwortErstellenForm()
+
+    if form.validate():
+        antwort = Antwort(
+            text=form.antwort.data,
+            beitrag_id=beitrag.id,
+            benutzer_id=aktueller_benutzer().id
+        )
+
+        db.session.add(antwort)
+        db.session.commit()
+
+        flash('Deine Antwort wurde erfolgreich erstellt.', 'success')
+    else:
+        flash('Bitte gib eine Antwort ein.', 'warning')
+
+    return redirect(url_for('community.forum_beitrag', id=id))
 
 
 
