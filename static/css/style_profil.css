@@ -100,3 +100,80 @@
     background-color: var(--color-accent1);
     color: var(--color-background);
 }
+/*Gizem - Bereich für Meine Angebote Einträge*/
+.angebot-eintrag {
+    background-color: var(--color-background);
+    border: 0.11rem solid var(--color-accent1-lighter);
+    display: flex; 
+    align-items: center;
+    border-radius: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1rem;
+}
+
+.angebot-infos {
+    flex: auto;
+}
+
+.angebot-infos h3 {
+    color: var(--color-text);
+    margin-top: 0;
+    margin-bottom: 0.3rem;
+}
+
+.angebot-infos p {
+   margin-top: 0;
+   margin-bottom: 0.4rem;
+}
+
+.angebot-status {
+    display: inline-block;
+    background-color: var(--color-highlight);
+    color: var(--color-accent2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 1.6rem;
+    font-size: 0.85rem;
+}
+.angebot-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem; 
+}
+
+.angebot-titelzeile {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+.button-ausblenden {
+    background-color: var(--color-background);
+    color: var(--color-accent2);
+    border: 0.1rem solid var(--color-accent2);
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.button-einblenden {
+    background-color: var(--color-background);
+    color: var(--color-accent2);
+    border: 0.1rem solid var(--color-accent2);
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.button-loeschen {
+    background-color: var(--color-background);
+    color: var(--color-accent1);
+    border: 0.1rem solid var(--color-accent1);
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
