@@ -7,3 +7,17 @@ info:
     Alle Endpunkte liefern JSON und sind nur für angemeldete Studierende nutzbar.
 servers:
   - url: /api
+
+# Achtung: Noch nicht fertig
+paths:
+
+  # ----- Nachhilfe (Seynabou) -----------------------------------------
+
+  # ----- Guides (Gizem) -----------------------------------------------
+  # /guides/: hier eintragen
+
+  # ----- Forum (Sophia) -----------------------------------------------
+  # /forum/: hier eintragen
+
+  # ----- Profil (Amine) -----------------------------------------------
+  # /profil: hier eintragen
