@@ -59,6 +59,15 @@
     {% for beitrag in beitraege %}
         <div class="faq">
             <h3>{{ beitrag.text }}</h3>
+            <p class="beitrag-info">
+    {{ beitrag.antworten | length }}
+    {% if beitrag.antworten | length == 1 %}
+        Antwort
+    {% else %}
+        Antworten
+    {% endif %}
+    · Erstellt {{ relative_zeit(beitrag.erstellt_am) }}
+</p>
 
             {% for kategorie in kategorien %}
                 {% if kategorie.id == beitrag.kategorie_id %}
