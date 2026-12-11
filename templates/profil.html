@@ -56,6 +56,12 @@
     {%if angebot.aktiv %} Aktiv {%endif%}
     {% if not angebot.aktiv %} Ausgeblendet {%endif%}</p> 
     <form action="{{ url_for('angebote.angebot', id=angebot.id) }}" method="post">
+        {{form.method(value='PATCH')}}
+        {{form.csrf_token}}
+        {%if angebot.aktiv %} {{form.ausblenden (class='button-ausblenden')}} {%endif%} 
+        {%if not angebot.aktiv%} {{form.einblenden (class='button-einblenden')}}{%endif%}  
+    </form>
+    <form action="{{ url_for('angebote.angebot', id=angebot.id) }}" method="post">
         {{form.method(value='DELETE')}}
         <input type ="submit" value="Löschen">
     </form>
