@@ -27,14 +27,14 @@
             {# Filterbox #}
             <div class="Filterbox">
               
-                {# Kategorie #}
-                <label for="Kategorie">Kategorie:</label>
-                <select name="Kategorie" id="Kategorie">
-                    <option value="">Alle Kategorien</option>
-                    {% for kategorie in kategorien %}
-                    <option value="{{ kategorie.id }}" 
-                    {% if request.args.get('Kategorie') == kategorie.id|string %}
-                    selected{% endif %}>{{ kategorie.name }}</option>
+                {# Fachbereich #}
+                <label for="Fachbereich">Fachbereich:</label>
+                <select name="Fachbereich" id="Fachbereich">
+                    <option value="">Alle Fachbereiche</option>
+                    {% for fachbereich in fachbereiche %}
+                    <option value="{{ fachbereich.id }}" 
+                    {% if request.args.get('Fachbereich') == fachbereich.id|string %}
+                    selected{% endif %}>{{ fachbereich.name }}</option>
                     {% endfor %}
                 </select>
 

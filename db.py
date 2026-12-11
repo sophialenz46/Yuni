@@ -55,8 +55,13 @@ class Kategorie(db.Model):
  
     beitraege = db.relationship('Beitrag', back_populates='kategorie')
     gruppenLinks = db.relationship('GruppenLink', back_populates='kategorie')
-    angebote = db.relationship('Angebot', back_populates='kategorie')
+    
+#Tabelle Fachbereich (Seynabou): Gruppen von Studiengängen für die Nachhilfe
+class Fachbereich(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String, nullable=False, unique=True)
 
+    angebote = db.relationship('Angebot', back_populates='fachbereich')
 
 #Tabelle Studiengang
 class Studiengang(db.Model):
@@ -110,13 +115,13 @@ class Angebot(db.Model):
     # Nullable=True, da Angaben freiwillig:
     modul_id = db.Column(db.Integer, db.ForeignKey('modul.id'), nullable=True)
     studiengang_id = db.Column(db.Integer, db.ForeignKey('studiengang.id'), nullable=True)
-    kategorie_id = db.Column(db.Integer, db.ForeignKey('kategorie.id'), nullable=True)
+    fachbereich_id = db.Column(db.Integer, db.ForeignKey('fachbereich.id'), nullable=True)
     erstellt_am = db.Column(db.DateTime, nullable=False, default=datetime.now)
 
     benutzer = db.relationship('Benutzer', back_populates='angebote')
     modul = db.relationship('Modul', back_populates='angebote')
     studiengang = db.relationship('Studiengang', back_populates='angebote')
-    kategorie = db.relationship('Kategorie', back_populates='angebote')
+    fachbereich = db.relationship('Fachbereich', back_populates='angebote')
     favoriten_benutzer = db.relationship('Benutzer', secondary='benutzer_angebot', back_populates='favoriten_angebote')
     
 #Tabelle GuideAbschnitt in den Guides
@@ -222,6 +227,7 @@ def insert_sample():
     db.session.execute(db.delete(Modul))
     db.session.execute(db.delete(Studiengang))
     db.session.execute(db.delete(Kategorie))
+    db.session.execute(db.delete(Fachbereich))
 
     #Beispieldaten hinzufügen
     insert_base_data()

@@ -6,7 +6,7 @@ from wtforms.fields import StringField, TextAreaField, DecimalField, SelectField
 from wtforms.validators import InputRequired, Length, NumberRange
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
-from db import db, Angebot, Benutzer, Modul, Kategorie, Studiengang
+from db import db, Angebot, Benutzer, Modul, Fachbereich , Studiengang
 
 
 # Blueprint für nachhilfe erstellen
@@ -20,10 +20,10 @@ def nachhilfe_anbieten():
     benutzer = aktueller_benutzer()
     form = AngebotForm() # neues Formularobjekt erstellen
     module = db.session.execute(db.select(Modul).order_by(Modul.name)).scalars().all()
-    kategorien = db.session.execute(db.select(Kategorie).order_by(Kategorie.name)).scalars().all()
+    fachbereiche = db.session.execute(db.select(Fachbereich).order_by(Fachbereich.name)).scalars().all()
     form.modul.choices = [(0, 'Kein Modul')] + [(modul.id, modul.name) for modul in module]
-    form.kategorie.choices = [(0, 'Keine Kategorie')] + [
-        (kategorie.id, kategorie.name) for kategorie in kategorien
+    form.fachbereich.choices = [(0, 'Kein Fachbereich')] + [
+        (fachbereich.id, fachbereich.name) for fachbereich in fachbereiche
     ]
     if request.method == 'GET':
         return render_template('nachhilfe_anbieten.html', form=form, aktueller_benutzer=benutzer)
@@ -35,7 +35,7 @@ def nachhilfe_anbieten():
                 benutzer_id=benutzer.id,
                 studiengang_id=None if form.studiengang_ausblenden.data else benutzer.studiengang_id,
                 modul_id=form.modul.data or None,
-                kategorie_id=form.kategorie.data or None,
+                fachbereich_id=form.fachbereich.data or None,
                 titel=form.titel.data,
                 beschreibung=form.beschreibung.data,
                 lernformat=form.lernformat.data,
@@ -58,11 +58,11 @@ def nachhilfe_suchen():
     # Gefilterte Angebote laden; request.args enthält die Werte aus der Adresszeile
     angebote = filter_angebote(request.args)
     # Auswahllisten für die Filter
-    kategorien = db.session.execute(db.select(Kategorie).order_by(Kategorie.name)).scalars().all()
+    fachbereiche = db.session.execute(db.select(Fachbereich).order_by(Fachbereich.name)).scalars().all()
     studiengaenge = db.session.execute(db.select(Studiengang).order_by(Studiengang.name)).scalars().all()
     module = db.session.execute(db.select(Modul).order_by(Modul.name)).scalars().all()
     return render_template('nachhilfe_suchen.html', angebote=angebote, anzahl=len(angebote),
-                           kategorien=kategorien, studiengaenge=studiengaenge, module=module, aktueller_benutzer=aktueller_benutzer())
+                           fachbereiche=fachbereiche, studiengaenge=studiengaenge, module=module, aktueller_benutzer=aktueller_benutzer())
 
 
 # ----- NACHHILFE ANBIETEN -----------------------------------------
@@ -73,7 +73,7 @@ class AngebotForm(FlaskForm):
     beschreibung = TextAreaField(validators=[InputRequired(), Length(max=500)])
     lernformat = SelectField(choices=[('online', 'Online'), ('praesenz', 'In Präsenz'), ('both', 'Beide')], validators=[InputRequired()])
     modul = SelectField(coerce=int, choices=[])    
-    kategorie = SelectField(coerce=int, choices=[]) 
+    fachbereich = SelectField(coerce=int, choices=[]) 
     preis = DecimalField(places=2, validators=[InputRequired(), NumberRange(min=5, max=50)])
     studiengang_ausblenden = BooleanField()
     submit = SubmitField('Angebot erstellen')
@@ -111,9 +111,9 @@ def filter_angebote(params):
 
     # Kategorie, Studiengang, Modul: kommen als ID. type=int ergibt None,
     # wenn nichts oder etwas anderes als eine Zahl gewählt ist; dann wird nicht gefiltert.
-    kategorie_id = params.get('Kategorie', type=int)
-    if kategorie_id is not None:
-        abfrage = abfrage.where(Angebot.kategorie_id == kategorie_id)
+    fachbereich_id = params.get('Fachbereich', type=int)
+    if fachbereich_id is not None:
+        abfrage = abfrage.where(Angebot.fachbereich_id == fachbereich_id)
 
     studiengang_id = params.get('Studiengang', type=int)
     if studiengang_id is not None:

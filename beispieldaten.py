@@ -1,4 +1,4 @@
-from db import db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt
+from db import db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt, Fachbereich
 from werkzeug.security import generate_password_hash
 from db import Kategorie, Beitrag, Antwort, GruppenLink
 
@@ -39,11 +39,11 @@ def insert_base_data():
     modul20 = Modul(name='Handels- und Gesellschaftsrecht')
 
     # Seynabou: Kategoreib für die Studiengänge
-    kategorie1 = Kategorie(name='Informatik und Wirtschaftsinformatik')
-    kategorie2 = Kategorie(name='Wirtschaft und Finanzen')
-    kategorie3 = Kategorie(name='Ingenieurwesen und Bau')
-    kategorie4 = Kategorie(name='Recht und Verwaltung')
-    kategorie5 = Kategorie(name='Kriminalistik und Sicherheit')
+    fachbereich1 = Fachbereich(name='Informatik und Wirtschaftsinformatik')
+    fachbereich2 = Fachbereich(name='Wirtschaft und Finanzen')
+    fachbereich3 = Fachbereich(name='Ingenieurwesen und Bau')
+    fachbereich4 = Fachbereich(name='Recht und Verwaltung')
+    fachbereich5 = Fachbereich(name='Kriminalistik und Sicherheit')
 
     #Demo-Benutzer zum Testen (E-Mail: demo@stud.hwr-berlin.de | Passwort:demo1234)
     benutzer1 = Benutzer(
@@ -61,6 +61,7 @@ def insert_base_data():
                         studiengang6, studiengang7, studiengang8, studiengang9, studiengang10,
                         modul1, modul2, modul3, modul4, modul5, modul6, modul7, modul8, modul9, modul10,
                         modul11, modul12, modul13, modul14, modul15, modul16, modul17, modul18, modul19, modul20,
+                        fachbereich1, fachbereich2, fachbereich3, fachbereich4, fachbereich5,
                         benutzer1])      
 
 #Sophia: Beispieldaten für Kategorien, Beiträge, Antworten und Gruppenlinks

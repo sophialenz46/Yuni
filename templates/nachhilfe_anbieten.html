@@ -57,12 +57,12 @@
                         Studiengang ausblenden</label>
                 </div>
 
-                {# Kategorie (freiwillig): Optionen kommen aus der Datenbank. #}
-                <div class="kategorie">
-                    <label for="kategorie">Kategorie:</label>
-                    <select id="kategorie" name="kategorie">
-                        {% for wert, name in form.kategorie.choices %}
-                        <option value="{{ wert }}" {% if form.kategorie.data == wert %}selected{% endif %}>{{ name }}</option>
+                {# Fachbereich (freiwillig): Optionen kommen aus der Datenbank. #}
+                <div class="fachbereich">
+                    <label for="fachbereich">Fachbereich:</label>
+                    <select id="fachbereich" name="fachbereich">
+                        {% for wert, name in form.fachbereich.choices %}
+                        <option value="{{ wert }}" {% if form.fachbereich.data == wert %}selected{% endif %}>{{ name }}</option>
                         {% endfor %}
                     </select>
                 </div>
