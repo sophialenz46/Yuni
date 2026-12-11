@@ -19,7 +19,18 @@ def angebot(id):
         flash('Dieses Angebot gibt es nicht.', 'warning')
         return redirect(url_for('konto.profil'))
 
-    if form.method.data == 'DELETE':
+    if form.method.data == 'PATCH':
+        if form.ausblenden.data:
+            angebot.aktiv = False
+            flash ('Dein Angebot wurde ausgeblendet.', 'success')
+        elif form.einblenden.data:
+            angebot.aktiv = True
+            flash('Dein Angebot ist wieder sichtbar.', 'success')
+
+        db.session.add(angebot)
+        db.session.commit()
+        return redirect(url_for('konto.profil'))
+    elif form.method.data == 'DELETE':
         db.session.delete(angebot)
         db.session.commit()
         flash('Dein Angebot wurde gelöscht.', 'success')

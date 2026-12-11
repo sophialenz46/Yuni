@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms.fields import HiddenField, StringField, SelectField
+from wtforms.fields import HiddenField, StringField, SelectField, SubmitField
 from wtforms.validators import InputRequired, Regexp
 
 
@@ -7,7 +7,8 @@ from wtforms.validators import InputRequired, Regexp
 #Formular
 class AngebotVerwaltenForm(FlaskForm):
     method = HiddenField()
-
+    ausblenden = SubmitField('Ausblenden')
+    einblenden = SubmitField('Einblenden')
 
 # Sophia
 # Formular zum Teilen von WhatsApp-Gruppen
