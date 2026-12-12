@@ -50,7 +50,8 @@ def willkommen():
 @login_required
 def profil():
     form = forms.AngebotVerwaltenForm()
-    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer(), form=form)
+    favorit_form = forms.FavoritForm()
+    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer(), form=form, favorit_form=favorit_form)
 
 
 @bp.route('/einstellungen')
