@@ -5,13 +5,16 @@ from wtforms.validators import InputRequired, Length, NumberRange, Regexp
 
 
 # Gizem
-#Formular
+# Formular für das Verwalten eigener Angebote
 class AngebotVerwaltenForm(FlaskForm):
     method = HiddenField()
     ausblenden = SubmitField('Ausblenden')
     einblenden = SubmitField('Einblenden')
 
-
+# Gizem
+# Formular für das Favorisieren von Angeboten, Beiträgen und Gruppenlinks
+class FavoritForm(FlaskForm):
+    submit = SubmitField('Submit')
 
 # Sophia
 # Formular zum Teilen von WhatsApp-Gruppen
