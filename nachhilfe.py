@@ -1,6 +1,7 @@
 # Seynabou
 from konto import login_required, aktueller_benutzer 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
+from api import api_error, api_login_required
 from forms import AngebotForm, AngebotVerwaltenForm, FavoritForm
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
@@ -121,6 +122,59 @@ def filter_angebote(params):
     # Angebotanzeige: Neueste Angebote zuerst
     abfrage = abfrage.order_by(Angebot.erstellt_am.desc())
     return db.session.execute(abfrage).all()
+
+
+
+# ----- API: /api/angebote/ (Seynabou) --------------------------------
+# Beschreibung des Endpunkts
+
+# Wandelt ein Angebot in ein Dict für die JSON-Antwort um
+def angebot_to_dict(angebot, benutzer):
+    fachbereich = angebot.fachbereich or (angebot.modul.fachbereich if angebot.modul else None)
+    return {
+        'id': angebot.id,
+        'titel': angebot.titel,
+        'beschreibung': angebot.beschreibung,
+        'lernformat': angebot.lernformat,
+        'preis': angebot.preis,
+        'modul': angebot.modul.name if angebot.modul else None,
+        'fachbereich': fachbereich.name if fachbereich else None,
+        # Ausgeblendeter Studiengang wird auch in der API nicht angezeigt
+        'studiengang': angebot.studiengang.name
+            if angebot.studiengang and angebot.studiengang_anzeigen else None,
+        'tutor': {
+            'vorname': benutzer.vorname,
+            'nachname': benutzer.nachname,
+            'email': benutzer.email,
+        },
+        'erstellt_am': angebot.erstellt_am.isoformat(),
+    }
+
+
+# Prüft die Filter der API. Gibt den Namen des ersten ungültigen Parameters
+# zurück oder None, wenn alle gültig sind
+def ungueltiger_filter(params):
+    for name in ('Fachbereich', 'Studiengang', 'Modul'):
+        if params.get(name) and params.get(name, type=int) is None:
+            return name
+    if params.get('Preis') and params.get('Preis', type=float) is None:
+        return 'Preis'
+    if params.get('Lernformat') and params.get('Lernformat') not in ('online', 'praesenz'):
+        return 'Lernformat'
+    return None
+
+
+# GET /api/angebote/: dieselben aktiven Angebote und Filter wie die Suchseite
+@bp.route('/api/angebote/')
+@api_login_required
+def list_angebote():
+    fehler = ungueltiger_filter(request.args)
+    if fehler is not None:
+        return api_error('Ungültiger Parameter', 400, f'Der Wert für "{fehler}" ist ungültig.')
+
+    ergebnisse = filter_angebote(request.args)  # gemeinsame Funktion mit der Suchseite
+    eintraege = [angebot_to_dict(angebot, benutzer) for angebot, benutzer in ergebnisse]
+    return {'anzahl': len(eintraege), 'eintraege': eintraege}
 
 # Gizem 
 # Routen für die meine Angebote Seite
