@@ -69,7 +69,26 @@
 </section>
 
 
-<!-- Kasten 4 Konto löschen -->
+<!-- Kasten 4 Konto deaktivieren -->
+<section class="einstellungen-box">
+    <h3>Konto deaktivieren</h3>
+
+    <!-- Hinweis -->
+    <p>Dein Konto wird pausiert. Wenn du dich wieder anmeldest, wird es automatisch reaktiviert.</p>
+    <form action="{{ url_for('konto.konto_deaktivieren') }}" method="post">
+
+        <!-- Passwort zur Bestätigung -->
+        <label for="passwort_deaktivieren">Passwort zur Bestätigung:</label>
+        <input type="password" id="passwort_deaktivieren" name="passwort_deaktivieren">
+
+        <!-- Absenden -->
+        <button type="submit" class="button">KONTO DEAKTIVIEREN</button>
+
+    </form>
+</section>
+
+
+<!-- Kasten 5 Konto löschen -->
 <section class="loeschen-box">
     <h3>Konto löschen</h3>
 
