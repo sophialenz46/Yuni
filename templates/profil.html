@@ -140,6 +140,12 @@
     <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
         Beitrag ansehen
     </a>
+    <form method="post"
+      action="{{ url_for('community.beitrag_loeschen', id=beitrag.id) }}"
+      onsubmit="return confirm('Möchtest du diesen Beitrag und alle zugehörigen Antworten wirklich dauerhaft löschen?');">
+    {{ community_loeschen_form.hidden_tag() }}
+    <button type="submit" class="button-loeschen">Löschen</button>
+</form>
 </div>
     {% endfor %}
 </div>
@@ -163,6 +169,12 @@
         <a href="{{ url_for('community.forum_beitrag', id=antwort.beitrag_id) }}">
             Beitrag ansehen
         </a>
+<form method="post"
+      action="{{ url_for('community.antwort_loeschen', id=antwort.id) }}"
+      onsubmit="return confirm('Möchtest du diese Antwort wirklich dauerhaft löschen?');">
+    {{ community_loeschen_form.hidden_tag() }}
+    <button type="submit" class="button-loeschen">Löschen</button>
+</form>
     </div>
     {% endfor %}
 
@@ -189,6 +201,12 @@
         <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
             Gruppe öffnen
         </a>
+<form method="post"
+      action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}"
+      onsubmit="return confirm('Möchtest du diesen Gruppenlink wirklich dauerhaft löschen?');">
+    {{ community_loeschen_form.hidden_tag() }}
+    <button type="submit" class="button-loeschen">Löschen</button>
+</form>
     </div>
     {% endfor %}
 

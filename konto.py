@@ -51,7 +51,8 @@ def willkommen():
 def profil():
     form = forms.AngebotVerwaltenForm()
     favorit_form = forms.FavoritForm()
-    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer(), form=form, favorit_form=favorit_form)
+    community_loeschen_form = forms.CommunityLoeschenForm()
+    return render_template('profil.html', aktueller_benutzer=aktueller_benutzer(), form=form, favorit_form=favorit_form,  community_loeschen_form=community_loeschen_form)
 
 
 @bp.route('/einstellungen')

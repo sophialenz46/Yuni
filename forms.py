@@ -42,6 +42,10 @@ class AntwortErstellenForm(FlaskForm):
     antwort = StringField(validators=[InputRequired()])
     absenden = SubmitField('Antworten')
 
+# Formular zum Löschen eigener Community-Inhalte
+class CommunityLoeschenForm(FlaskForm):
+    loeschen = SubmitField('Löschen')
+
 # Seynabou
 # Formular zum Anbieten von Nachhilfe
 class AngebotForm(FlaskForm):

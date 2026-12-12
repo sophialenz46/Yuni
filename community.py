@@ -2,7 +2,7 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
 from db import db, GruppenLink, Kategorie, Beitrag, Antwort
 from konto import aktueller_benutzer, login_required
-from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm
+from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm, CommunityLoeschenForm
 from datetime import datetime
 
 # Blueprint
@@ -165,6 +165,53 @@ def antwort_erstellen(id):
 
     return redirect(url_for('community.forum_beitrag', id=id))
 
+# Eigenen Forum-Beitrag löschen
+@bp.route('/community/forum/<int:id>/loeschen', methods=['POST'])
+@login_required
+def beitrag_loeschen(id):
+    beitrag = db.session.get(Beitrag, id)
+
+    if beitrag is None:
+        abort(404)
+
+    # Prüfen, ob der Beitrag dem angemeldeten Benutzer gehört
+    if beitrag.benutzer_id != aktueller_benutzer().id:
+        abort(403)
+
+    form = CommunityLoeschenForm()
+
+    if form.validate():
+        db.session.delete(beitrag)
+        db.session.commit()
+        flash('Dein Beitrag wurde erfolgreich gelöscht.', 'success')
+    else:
+        flash('Der Beitrag konnte nicht gelöscht werden.', 'warning')
+
+    return redirect(url_for('konto.profil'))
+
+# Eigene Antwort löschen
+@bp.route('/community/antwort/<int:id>/loeschen', methods=['POST'])
+@login_required
+def antwort_loeschen(id):
+    antwort = db.session.get(Antwort, id)
+
+    if antwort is None:
+        abort(404)
+
+    # Prüfen, ob die Antwort dem angemeldeten Benutzer gehört
+    if antwort.benutzer_id != aktueller_benutzer().id:
+        abort(403)
+
+    form = CommunityLoeschenForm()
+
+    if form.validate():
+        db.session.delete(antwort)
+        db.session.commit()
+        flash('Deine Antwort wurde erfolgreich gelöscht.', 'success')
+    else:
+        flash('Die Antwort konnte nicht gelöscht werden.', 'warning')
+
+    return redirect(url_for('konto.profil'))
 
 #====
 # Forum-Favoriten -- Gizem
@@ -317,6 +364,29 @@ def gruppe_teilen():
 
     return redirect(url_for('community.community_links'))
 
+# Eigenen WhatsApp-Gruppenlink löschen
+@bp.route('/community/gruppen/<int:id>/loeschen', methods=['POST'])
+@login_required
+def gruppenLink_loeschen(id):
+    gruppe = db.session.get(GruppenLink, id)
+
+    if gruppe is None:
+        abort(404)
+
+    # Prüfen, ob der Gruppenlink dem angemeldeten Benutzer gehört
+    if gruppe.benutzer_id != aktueller_benutzer().id:
+        abort(403)
+
+    form = CommunityLoeschenForm()
+
+    if form.validate():
+        db.session.delete(gruppe)
+        db.session.commit()
+        flash('Dein Gruppenlink wurde erfolgreich gelöscht.', 'success')
+    else:
+        flash('Der Gruppenlink konnte nicht gelöscht werden.', 'warning')
+
+    return redirect(url_for('konto.profil'))
 
 #======
 # WhatsApp-Gruppen-Favoriten -- Gizem
