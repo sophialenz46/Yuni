@@ -17,29 +17,36 @@
 
 
         <main>
-<form method="get" action="{{ url_for('community.community_links') }}">
-    <search class="Suchbegriff">
-        <label for="site-search">Suchbegriff:</label>
+    
+    <form method="get" action="{{ url_for('community.community_links') }}">
+    <div class="Suchbegriff">
         <input type="search" id="site-search" name="q"
-               placeholder="Suchen..." value="{{ suchbegriff }}">
-    </search>
+               placeholder="Gruppen suchen..."
+               aria-label="Gruppen suchen"
+               value="{{ suchbegriff }}">
 
-    <section class="Filtern">
-        <label for="Kategorie">Kategorie:</label>
-        <select name="kategorie" id="Kategorie">
+        <button class="suchen" type="submit">Suchen</button>
+    </div>
+
+    <div class="Filtern">
+        <label for="Kategorie">Nach Kategorie filtern:</label>
+
+        <select name="kategorie" id="Kategorie"
+                onchange="this.form.submit()">
+
             <option value="">Alle Kategorien</option>
 
             {% for kategorie in kategorien %}
-                <option value="{{ kategorie.id }}" {% if kategorie.id == kategorie_id %}selected{% endif %}>
+                <option value="{{ kategorie.id }}"
+                    {% if kategorie.id == kategorie_id %}selected{% endif %}>
                     {{ kategorie.name }}
                 </option>
             {% endfor %}
+
         </select>
+    </div>
 
-        <button class="suchen" type="submit">Suchen</button>
-    </section>
 </form>
-
 <section class="Links forum-box">
     {% for gruppe in gruppen %}
         <div class="gruppe">
@@ -55,22 +62,25 @@
         <p>Es sind noch keine Gruppen vorhanden.</p>
     {% endfor %}
 </section>
-            
-<form class="Gruppe-teilen" method="post" action="{{ url_for('community.gruppe_teilen') }}">
+
+<form class="Gruppe-teilen Frage-stellen" method="post"
+      action="{{ url_for('community.gruppe_teilen') }}">
+
     {{ form.csrf_token }}
 
     <h3>WhatsApp-Gruppe teilen</h3>
 
-    <label for="gruppenname">Gruppenname:</label>
-    {{ form.gruppenname(placeholder="Name der Gruppe") }}
+    {{ form.gruppenname(placeholder="Name der Gruppe", aria_label="Gruppenname") }}
 
-    <label for="kategorie">Kategorie:</label>
-    {{ form.kategorie }}
+    {{ form.gruppenlink(placeholder="WhatsApp-Einladungslink einfügen...", type="url", aria_label="Gruppenlink") }}
 
-    <label for="gruppenlink">Gruppenlink:</label>
-    {{ form.gruppenlink(placeholder="Link einfügen...", type="url") }}
+    <div class="Frage-optionen">
+        <label for="kategorie">Kategorie:</label>
+        {{ form.kategorie() }}
 
-    <button type="submit">Gruppe teilen</button>
+        <button type="submit">Gruppe teilen</button>
+    </div>
+
 </form>
 
         </main>

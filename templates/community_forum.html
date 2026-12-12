@@ -17,20 +17,23 @@
     </a>
 </div>
 
-<div class="Suchbegriff">
+<form method="get" action="{{ url_for('community.community_forum') }}">
 
-    <form action="/suche" method="get">
-        <label for="site-search">Suchbegriff:</label>
-        <input type="search" id="site-search"
-               name="q" placeholder="Suchen...">
+    <div class="Suchbegriff">
+        <input type="search" id="site-search" name="q"
+               placeholder="Beiträge suchen..."
+               aria-label="Beiträge suchen"
+               value="{{ suchbegriff }}">
+
         <button class="suchen" type="submit">Suchen</button>
-    </form>
+    </div>
 
-   <div class="Filtern">
-    <form method="get" action="{{ url_for('community.community_forum') }}">
-        <label for="Kategorie">Kategorie:</label>
+    <div class="Filtern">
+        <label for="Kategorie">Nach Kategorie filtern:</label>
 
-        <select name="kategorie" id="Kategorie" onchange="this.form.submit()">
+        <select name="kategorie" id="Kategorie"
+                onchange="this.form.submit()">
+
             <option value="">Alle Kategorien</option>
 
             {% for kategorie in kategorien %}
@@ -39,23 +42,26 @@
                     {{ kategorie.name }}
                 </option>
             {% endfor %}
-        </select>
-    </form>
-</div>
 
-</div>
+        </select>
+    </div>
+
+</form>
 
 <div class="Frage-stellen">
+    <h3>Stelle deine Frage</h3>
+
     <form method="post" action="{{ url_for('community.frage_erstellen') }}">
         {{ form.hidden_tag() }}
 
-        <label for="frage">Stelle deine Frage:</label>
-        {{ form.frage(placeholder="Was möchtest du wissen?") }}
+        {{ form.frage(placeholder="Was möchtest du wissen?", aria_label="Deine Frage") }}
 
-        <label for="kategorie">Kategorie:</label>
-        {{ form.kategorie() }}
+        <div class="Frage-optionen">
+            <label for="kategorie">Kategorie:</label>
+            {{ form.kategorie() }}
 
-        {{ form.absenden() }}
+            {{ form.absenden() }}
+        </div>
     </form>
 </div>
             
