@@ -15,6 +15,7 @@
     <h3>Name ändern</h3>
 
     <form action="{{ url_for('konto.name_aendern') }}" method="post">
+        {{ name_form.csrf_token }}
 
         <!-- Vorname -->
         <label for="vorname">Vorname:</label>
@@ -36,6 +37,7 @@
     <h3>Benutzername ändern</h3>
 
     <form action="{{ url_for('konto.benutzername_aendern') }}" method="post">
+        {{ benutzername_form.csrf_token }}
 
         <!-- Benutzername -->
         <label for="benutzername">Benutzername:</label>
@@ -53,6 +55,7 @@
     <h3>Passwort ändern</h3>
 
     <form action="{{ url_for('konto.passwort_aendern') }}" method="post">
+        {{ passwort_form.csrf_token }}
 
         <!-- Aktuelles Passwort -->
         <label for="passwort_alt">Aktuelles Passwort:</label>
@@ -76,6 +79,7 @@
     <!-- Warnung -->
     <p class="warnung">Dein Konto und alle deine Angebote, Beiträge, Antworten, Gruppenlinks und Favoriten werden endgültig gelöscht.</p>
     <form action="{{ url_for('konto.konto_loeschen') }}" method="post">
+        {{ loeschen_form.csrf_token }}
 
         <!-- Passwort zur Bestätigung -->
         <label for="passwort_bestaetigung">Passwort zur Bestätigung:</label>
