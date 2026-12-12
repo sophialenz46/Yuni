@@ -29,13 +29,34 @@
 
 <!-- Gizem -->
 <!-- Meine Favoriten-->
-<div class="profil-box">
 
-    <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
+    {%if not aktueller_benutzer.favoriten_angebote %}
     <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf
-        das Herz-Symbol, um sie hier zu speichern.</p>
-
-</div>
+        das Herz-Symbol, um sie hier zu speichern.
+    </p>
+    {%endif%}
+<!--Schleife für Angebote-->
+    {%for angebot in aktueller_benutzer.favoriten_angebote%}
+    <div class="angebot-eintrag">
+    <div class="angebot-infos">
+    <h3>{{angebot.titel}}</h3>
+    </div>
+    <form action="{{url_for('nachhilfe.angebot_entfavorisieren', id=angebot.id )}}" method="post">
+        {{favorit_form.csrf_token}}
+        <input type="submit" value="♥︎" class="button-herz">
+    </form>
+    </div>{%endfor%}
+<!--Schleife für Beiträge-->
+    {%for beitrag in aktueller_benutzer.favoriten_beitraege%}
+    <div class="angebot-eintrag">
+    <div class="angebot-infos">
+    <h3>{{beitrag.text}}</h3>
+    </div>
+    <form action="{{url_for('community.beitrag_entfavorisieren', id=beitrag.id )}}" method="post">
+        {{favorit_form.csrf_token}}
+        <input type="submit" value="♥︎" class="button-herz">
+    </form>
+    </div> {%endfor%}
 
 <!-- Meine Angebote -->
 <div class="profil-box">
