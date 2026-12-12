@@ -29,7 +29,8 @@
 
 <!-- Gizem -->
 <!-- Meine Favoriten-->
-
+<div class="profil-box">
+    <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
     {%if not aktueller_benutzer.favoriten_angebote %}
     <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf
         das Herz-Symbol, um sie hier zu speichern.
@@ -57,6 +58,7 @@
         <input type="submit" value="♥︎" class="button-herz">
     </form>
     </div> 
+    {%endfor%}
 <!--Schleife für Gruppenlinks-->
     {%for gruppenLink in aktueller_benutzer.favoriten_gruppenLinks%}
     <div class="angebot-eintrag">
@@ -69,6 +71,7 @@
     </form>
     </div>     
     {%endfor%}
+</div>
 
 <!-- Meine Angebote -->
 <div class="profil-box">
