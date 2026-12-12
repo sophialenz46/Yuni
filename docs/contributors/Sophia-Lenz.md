@@ -62,6 +62,7 @@ In progress
 | Implement display of own forum posts, replies and WhatsApp group links in the user profile (`GET /profil`) | [527a107](https://github.com/sophialenz46/Yuni/commit/527a107), [408f57e](https://github.com/sophialenz46/Yuni/commit/408f57e), [a346f52](https://github.com/sophialenz46/Yuni/commit/a346f52) | HTML & CSS Documentation, Flask Documentation, HWR – SQLAlchemy Notebook |
 | Add login protection to all community routes using `@login_required` | [c5ef4ab](../../commit/c5ef4ab421354875eb704c03c36bc01cb981a296) | Flask Documentation, internal team documentation [DD-08](../design-decisions/dd-08.md) |
 | Implement keyword search for forum posts and extend WhatsApp group search to support multiple keywords | [c18120c](https://github.com/sophialenz46/Yuni/commit/c18120c593cefb526513f34f13071faa78f213de) | Python Documentation, Flask Documentation |
+| Extend the existing favorite functionality implemented by [Gizem Söylemez](../contributors/Gizem-Söylemez.md) by adding favorite buttons to the community pages and improving favorite management in the user profile | [b11ed35](https://github.com/sophialenz46/Yuni/commit/b11ed35e0aed5ce3e27fd8dde2f39e42944f6ac0) | Flask Documentation, Jinja Documentation |
 
 ---
 
