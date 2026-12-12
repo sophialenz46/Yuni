@@ -185,8 +185,6 @@ def beitrag_entfavorisieren(id):
     else:
         return redirect(url_for('community.community_forum'))
 
-
-
 # ===========
 # WhatsApp-Gruppen
 # ===========
@@ -278,3 +276,43 @@ def gruppe_teilen():
             flash(fehler, 'warning')
 
     return redirect(url_for('community.community_links'))
+
+# Gizem
+# Route für das Favorisieren von Gruppenlinks
+@bp.route('/gruppenlinks/<int:id>/favorisieren', methods=['POST'])
+@login_required
+def gruppenLink_favorisieren(id):
+    benutzer = aktueller_benutzer()
+    form = FavoritForm()
+    if form.validate():
+        gruppenLink = db.session.get(GruppenLink, id)
+        if gruppenLink is None:
+            flash('Diesen Gruppenlink gibt es nicht.', 'warning')
+            return redirect(url_for('community.community_links'))
+        if gruppenLink.benutzer_id == benutzer.id:
+            flash('Du kannst deinen eigenen Gruppenlink nicht favorisieren. Du findest eigene Gruppenlinks bereits in deinem Profil.', 'warning')
+            return redirect (url_for('community.community_links'))
+        benutzer.gruppenLink_favorisieren(gruppenLink)
+        db.session.commit()
+        flash('Gruppenlink gemerkt.','success')
+        return redirect(url_for('community.community_links'))
+    else:
+        return redirect(url_for('community.community_links'))
+
+# Route für das Entfavorisieren von Gruppenlinks
+@bp.route('/gruppenlinks/<int:id>/entfavorisieren', methods=['POST'])
+@login_required
+def gruppenLink_entfavorisieren(id):
+    benutzer = aktueller_benutzer()
+    form = FavoritForm()
+    if form.validate():
+        gruppenLink = db.session.get(GruppenLink, id)
+        if gruppenLink is None:
+            flash('Diesen Gruppenlink gibt es nicht.', 'warning')
+            return redirect(url_for('community.community_links'))
+        benutzer.gruppenLink_entfavorisieren(gruppenLink)
+        db.session.commit()
+        flash('Gruppenlink aus deinen Favoriten entfernt.','success')
+        return redirect(url_for('community.community_links'))
+    else:
+        return redirect(url_for('community.community_links'))
