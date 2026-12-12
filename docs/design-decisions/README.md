@@ -14,3 +14,4 @@
 - [10: Page after login - welcome page or feature overview](../design-decisions/dd-10.md) (Amine Özdemir)
 - [11: CSS organization – centralized, page-based or feature-based stylesheets](dd-11.md) (Sophia Lenz)
 - [12: Account deactivation in addition to account deletion](../design-decisions/dd-12.md) (Amine Özdemir)
+- [13: Shared design rules - central variables and rules or values per page](../design-decisions/dd-13.md) (Gizem Söylemez)
