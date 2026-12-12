@@ -58,3 +58,38 @@ class AngebotForm(FlaskForm):
                                                NumberRange(min=5, max=50, message='Der Preis muss zwischen 5 € und 50 € liegen.'),])
     studiengang_ausblenden = BooleanField()
     submit = SubmitField('Angebot erstellen')
+
+
+# Amine
+# Formular zum Registrieren eines neuen Kontos
+class RegistrierenForm(FlaskForm):
+    vorname = StringField(validators=[InputRequired()])
+    nachname = StringField(validators=[InputRequired()])
+    benutzername = StringField(validators=[InputRequired()])
+    email = StringField(validators=[InputRequired()])
+    # Studiengang-ID als Zahl, die Auswahlliste kommt im Template aus der Datenbank
+    studiengang = SelectField(coerce=int, choices=[], validate_choice=False)
+    passwort = StringField(validators=[InputRequired()])
+
+# Formular zum Anmelden
+class AnmeldenForm(FlaskForm):
+    email = StringField(validators=[InputRequired()])
+    passwort = StringField(validators=[InputRequired()])
+
+# Formular zum Ändern des Namens auf der Einstellungsseite
+class NameAendernForm(FlaskForm):
+    vorname = StringField(validators=[InputRequired()])
+    nachname = StringField(validators=[InputRequired()])
+
+# Formular zum Ändern des Benutzernamens auf der Einstellungsseite
+class BenutzernameAendernForm(FlaskForm):
+    benutzername = StringField(validators=[InputRequired()])
+
+# Formular zum Ändern des Passworts auf der Einstellungsseite
+class PasswortAendernForm(FlaskForm):
+    passwort_alt = StringField(validators=[InputRequired()])
+    passwort_neu = StringField(validators=[InputRequired()])
+
+# Formular zum Löschen des Kontos (Passwort zur Bestätigung)
+class KontoLoeschenForm(FlaskForm):
+    passwort_bestaetigung = StringField(validators=[InputRequired()])
