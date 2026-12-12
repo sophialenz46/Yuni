@@ -71,6 +71,8 @@ def community_forum():
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
+    # Gizem - Formular für Favoriten 
+    favorit_form = FavoritForm()
 
     return render_template(
         'community_forum.html',
@@ -79,7 +81,8 @@ def community_forum():
         kategorie_id=kategorie_id, 
         relative_zeit=relative_zeit,
         form=form,
-        suchbegriff=suchbegriff
+        suchbegriff=suchbegriff,
+        favorit_form=favorit_form
     )
 
 # Forum-Frage erstellen
@@ -249,14 +252,17 @@ def community_links():
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
-
+    # Gizem - Formular für Favoriten
+    favorit_form = FavoritForm()
+    
     return render_template(
         'community_links.html',
         gruppen=gruppen,
         kategorien=kategorien,
         form=form,
         kategorie_id=kategorie_id,
-        suchbegriff=suchbegriff
+        suchbegriff=suchbegriff,
+        favorit_form = favorit_form
     )
 
 # WhatsApp-Gruppe teilen
