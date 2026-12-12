@@ -47,6 +47,17 @@ def community_forum():
             .order_by(Beitrag.erstellt_am.desc())
         ).all()
 
+    # Beiträge nach Suchbegriffen filtern
+    suchbegriff = request.args.get('q', '').strip()
+
+    if suchbegriff:
+        suchwoerter = suchbegriff.lower().split()
+
+        beitraege = [
+            beitrag for beitrag in beitraege
+            if all(wort in beitrag.text.lower() for wort in suchwoerter)
+        ]
+
     # Kategorien abrufen
     kategorien = db.session.scalars(
         db.select(Kategorie)
@@ -65,7 +76,8 @@ def community_forum():
         kategorien=kategorien,
         kategorie_id=kategorie_id, 
         relative_zeit=relative_zeit,
-        form=form
+        form=form,
+        suchbegriff=suchbegriff
     )
 
 # Forum-Frage erstellen
@@ -187,6 +199,8 @@ def beitrag_entfavorisieren(id):
     else:
         return redirect(url_for('community.community_forum'))
 
+
+
 # ===========
 # WhatsApp-Gruppen
 # ===========
@@ -208,13 +222,15 @@ def community_links():
             db.select(GruppenLink)
         ).all()
 
-    # Gruppen nach Suchbegriff filtern
+    # Gruppen nach Suchbegriffen filtern
     suchbegriff = request.args.get('q', '').strip()
 
     if suchbegriff:
+        suchwoerter = suchbegriff.lower().split()
+
         gruppen = [
             gruppe for gruppe in gruppen
-            if suchbegriff.lower() in gruppe.name.lower()
+            if all(wort in gruppe.name.lower() for wort in suchwoerter)
         ]
 
     kategorien = db.session.scalars(
