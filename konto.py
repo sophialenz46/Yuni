@@ -57,7 +57,12 @@ def profil():
 @bp.route('/einstellungen')
 @login_required
 def einstellungen():
-    return render_template('einstellungen.html', aktueller_benutzer=aktueller_benutzer())
+    #Ein Formular pro Kasten auf der Einstellungsseite
+    name_form = forms.NameAendernForm()
+    benutzername_form = forms.BenutzernameAendernForm()
+    passwort_form = forms.PasswortAendernForm()
+    loeschen_form = forms.KontoLoeschenForm()
+    return render_template('einstellungen.html', aktueller_benutzer=aktueller_benutzer(), name_form=name_form, benutzername_form=benutzername_form, passwort_form=passwort_form, loeschen_form=loeschen_form)
 
 
 #Formular "Name ändern" auf der Einstellungsseite schickt hierher
@@ -70,16 +75,15 @@ def name_aendern():
     else:
         #request.method == 'POST'
         benutzer = aktueller_benutzer()
-        vorname = request.form.get('vorname')
-        nachname = request.form.get('nachname')
+        form = forms.NameAendernForm()
 
-        #Beide Felder müssen ausgefüllt sein
-        if not vorname or not nachname:
+        #Beide Felder müssen ausgefüllt sein (prüft das Formular aus forms.py)
+        if not form.validate():
             flash('Bitte gib Vor- und Nachnamen ein.', 'warning')
         else:
             #Neue Werte am Benutzer setzen und in der Datenbank speichern
-            benutzer.vorname = vorname
-            benutzer.nachname = nachname
+            benutzer.vorname = form.vorname.data
+            benutzer.nachname = form.nachname.data
             db.session.add(benutzer)
             db.session.commit()
             flash('Dein Name wurde geändert.', 'success')
@@ -96,10 +100,11 @@ def benutzername_aendern():
     else:
         #request.method == 'POST'
         benutzer = aktueller_benutzer()
-        benutzername = request.form.get('benutzername')
+        form = forms.BenutzernameAendernForm()
+        benutzername = form.benutzername.data
 
         #Feld muss ausgefüllt sein, der Name muss neu und noch frei sein
-        if not benutzername:
+        if not form.validate():
             flash('Bitte gib einen Benutzernamen ein.', 'warning')
         elif benutzername == benutzer.benutzername:
             flash('Das ist schon dein Benutzername.', 'warning')
@@ -124,11 +129,12 @@ def passwort_aendern():
     else:
         #request.method == 'POST'
         benutzer = aktueller_benutzer()
-        passwort_alt = request.form.get('passwort_alt')
-        passwort_neu = request.form.get('passwort_neu')
+        form = forms.PasswortAendernForm()
+        passwort_alt = form.passwort_alt.data
+        passwort_neu = form.passwort_neu.data
 
         #Beide Felder ausgefüllt, altes Passwort richtig, neues mind. 8 Zeichen und anders als das alte
-        if not passwort_alt or not passwort_neu:
+        if not form.validate():
             flash('Bitte fülle beide Felder aus.', 'warning')
         elif not check_password_hash(benutzer.passwort_hash, passwort_alt):
             flash('Das aktuelle Passwort ist falsch.', 'warning')
@@ -155,10 +161,11 @@ def konto_loeschen():
     else:
         #request.method == 'POST'
         benutzer = aktueller_benutzer()
-        passwort = request.form.get('passwort_bestaetigung')
+        form = forms.KontoLoeschenForm()
+        passwort = form.passwort_bestaetigung.data
 
         #Zur Sicherheit muss das Passwort eingegeben werden und stimmen
-        if not passwort:
+        if not form.validate():
             flash('Bitte gib zur Bestätigung dein Passwort ein.', 'warning')
             return redirect(url_for('konto.einstellungen'))
         elif not check_password_hash(benutzer.passwort_hash, passwort):
