@@ -82,8 +82,9 @@ def community_forum():
         relative_zeit=relative_zeit,
         form=form,
         suchbegriff=suchbegriff,
-        favorit_form=favorit_form
-    )
+        favorit_form=favorit_form,
+        aktueller_benutzer=aktueller_benutzer() 
+        )
 
 # Forum-Frage erstellen
 @bp.route('/community/forum/frage', methods=['GET', 'POST'])
@@ -196,17 +197,24 @@ def beitrag_favorisieren(id):
 def beitrag_entfavorisieren(id):
     benutzer = aktueller_benutzer()
     form = FavoritForm()
+    # Weiterleitung abhängig davon, wo der Favorit entfernt wurde
+    if request.form.get('quelle') == 'profil':
+        zielseite = 'konto.profil'
+    else:
+        zielseite = 'community.community_forum'
+
     if form.validate():
         beitrag = db.session.get(Beitrag, id)
         if beitrag is None:
             flash('Diesen Beitrag gibt es nicht.', 'warning')
-            return redirect(url_for('community.community_forum'))
+            return redirect(url_for(zielseite))
+
         benutzer.beitrag_entfavorisieren(beitrag)
         db.session.commit()
-        flash('Beitrag aus deinen Favoriten entfernt.','success')
-        return redirect(url_for('community.community_forum'))
+        flash('Beitrag aus deinen Favoriten entfernt.', 'success')
+        return redirect(url_for(zielseite))
     else:
-        return redirect(url_for('community.community_forum'))
+        return redirect(url_for(zielseite))
 
 
 
@@ -262,8 +270,9 @@ def community_links():
         form=form,
         kategorie_id=kategorie_id,
         suchbegriff=suchbegriff,
-        favorit_form = favorit_form
-    )
+        favorit_form=favorit_form,
+        aktueller_benutzer=aktueller_benutzer()  
+        )
 
 # WhatsApp-Gruppe teilen
 @bp.route('/community/gruppen/teilen', methods=['GET', 'POST'])
@@ -340,14 +349,23 @@ def gruppenLink_favorisieren(id):
 def gruppenLink_entfavorisieren(id):
     benutzer = aktueller_benutzer()
     form = FavoritForm()
+
+    # Weiterleitung abhängig davon, wo der Favorit entfernt wurde
+    if request.form.get('quelle') == 'profil':
+        zielseite = 'konto.profil'
+    else:
+        zielseite = 'community.community_links'
+
     if form.validate():
         gruppenLink = db.session.get(GruppenLink, id)
+
         if gruppenLink is None:
             flash('Diesen Gruppenlink gibt es nicht.', 'warning')
-            return redirect(url_for('community.community_links'))
+            return redirect(url_for(zielseite))
+
         benutzer.gruppenLink_entfavorisieren(gruppenLink)
         db.session.commit()
-        flash('Gruppenlink aus deinen Favoriten entfernt.','success')
-        return redirect(url_for('community.community_links'))
+        flash('Gruppenlink aus deinen Favoriten entfernt.', 'success')
+        return redirect(url_for(zielseite))
     else:
-        return redirect(url_for('community.community_links'))
+        return redirect(url_for(zielseite))
