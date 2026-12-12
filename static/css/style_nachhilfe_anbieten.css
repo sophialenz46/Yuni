@@ -97,7 +97,23 @@ button:hover {
 
 /* Fehlermeldungen unter einem Formularfeld */
 .fehler {
-    color: var(--color-error);;
+    color: var(--color-error);
     font-size: 0.9em;
     margin-top: 4px;
+}
+
+
+/* Checkbox "Studiengang ausblenden":
+   Kästchen und Text in einer Zeile. width: auto hebt die
+   100 % Breite auf, die oben für alle Eingabefelder gilt. */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.checkbox-label input {
+    width: auto;
+    margin: 0;
 }
