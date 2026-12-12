@@ -196,24 +196,29 @@ def konto_loeschen():
 
 @bp.route('/registrieren', methods=['GET', 'POST'])
 def registrieren():
+    form = forms.RegistrierenForm()
+
     if request.method == 'GET':
         #Alle Studiengänge für die Auswahlliste holen (alphabetisch sortiert)
         studiengaenge = db.session.execute(db.select(Studiengang).order_by(Studiengang.name)).scalars()
-        return render_template('registrieren.html', studiengaenge=studiengaenge)
+        return render_template('registrieren.html', studiengaenge=studiengaenge, form=form)
     else:
         #request.method == 'POST'
+        #Formular prüfen: alle Felder ausgefüllt, Studiengang gewählt und CSRF-Token gültig
+        if not form.validate():
+            flash('Bitte fülle alle Felder aus.', 'warning')
+            return redirect(url_for('konto.registrieren'))
+
         #Eingaben aus dem Formular abrufen
-        vorname = request.form.get('vorname')
-        nachname = request.form.get('nachname')
-        benutzername = request.form.get('benutzername')
-        email = request.form.get('email').lower()
-        studiengang_id = request.form.get('studiengang')
-        passwort = request.form.get('passwort')
+        vorname = form.vorname.data
+        nachname = form.nachname.data
+        benutzername = form.benutzername.data
+        email = form.email.data.lower()
+        studiengang_id = form.studiengang.data
+        passwort = form.passwort.data
 
         #Eingaben prüfen (bei einem Fehler: Meldung und zurück zum Formular)
-        if not vorname or not nachname or not benutzername or not email or not studiengang_id or not passwort:
-            flash('Bitte fülle alle Felder aus.', 'warning')
-        elif not email.endswith('@stud.hwr-berlin.de'):
+        if not email.endswith('@stud.hwr-berlin.de'):
             flash('Bitte verwende deine HWR-Mail (@stud.hwr-berlin.de).', 'warning')
         elif len(passwort) < 8:
             flash('Das Passwort muss mindestens 8 Zeichen haben.', 'warning')
@@ -229,7 +234,7 @@ def registrieren():
                 benutzername=benutzername,
                 email=email,
                 passwort_hash=generate_password_hash(passwort),
-                studiengang_id=int(studiengang_id)
+                studiengang_id=studiengang_id
             )
             db.session.add(benutzer)
             db.session.commit()
