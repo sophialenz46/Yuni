@@ -24,6 +24,8 @@ Yuni bündelt 3 Bereiche auf einer Plattform:
 - [Value Proposition](01-value-proposition.md)
 - [Data Model](02-data-model.md)
 - [Product Rules](03-product-rules.md)
+- [Feedback](04-feedback.md)
+- [API](05-api.md)
 - [Design Decisions](design-decisions/README.md)
 - [Product Discovery](product-discovery/README.md)
 - [Contributors](contributors/README.md)
