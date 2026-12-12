@@ -181,7 +181,7 @@ def angebot_favorisieren(id):
 # Route für das Entfavorisieren von Angeboten
 @bp.route('/angebote/<int:id>/entfavorisieren', methods=['POST'])
 @login_required
-def angebot_favorisieren(id):
+def angebot_entfavorisieren(id):
     benutzer = aktueller_benutzer()
     form = FavoritForm()
     if form.validate():
