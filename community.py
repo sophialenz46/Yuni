@@ -2,7 +2,7 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
 from db import db, GruppenLink, Kategorie, Beitrag, Antwort
 from konto import aktueller_benutzer, login_required
-from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm
+from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm
 from datetime import datetime
 
 # Blueprint für community erstellen
@@ -145,6 +145,45 @@ def antwort_erstellen(id):
 
     return redirect(url_for('community.forum_beitrag', id=id))
 
+# Gizem
+# Route für das Favorisieren von Beiträgen
+@bp.route('/beitraege/<int:id>/favorisieren', methods=['POST'])
+@login_required
+def beitrag_favorisieren(id):
+    benutzer = aktueller_benutzer()
+    form = FavoritForm()
+    if form.validate():
+        beitrag = db.session.get(Beitrag, id)
+        if beitrag is None:
+            flash('Diesen Beitrag gibt es nicht.', 'warning')
+            return redirect(url_for('community.community_forum'))
+        if beitrag.benutzer_id == benutzer.id:
+            flash('Du kannst deinen eigenen Beitrag nicht favorisieren. Du findest eigene Beiträge bereits in deinem Profil.', 'warning')
+            return redirect (url_for('community.community_forum'))
+        benutzer.beitrag_favorisieren(beitrag)
+        db.session.commit()
+        flash('Beitrag gemerkt.','success')
+        return redirect(url_for('community.community_forum'))
+    else:
+        return redirect(url_for('community.community_forum'))
+
+# Route für das Entfavorisieren von Beiträgen
+@bp.route('/beitraege/<int:id>/entfavorisieren', methods=['POST'])
+@login_required
+def beitrag_entfavorisieren(id):
+    benutzer = aktueller_benutzer()
+    form = FavoritForm()
+    if form.validate():
+        beitrag = db.session.get(Beitrag, id)
+        if beitrag is None:
+            flash('Diesen Beitrag gibt es nicht.', 'warning')
+            return redirect(url_for('community.community_forum'))
+        benutzer.beitrag_entfavorisieren(beitrag)
+        db.session.commit()
+        flash('Beitrag aus deinen Favoriten entfernt.','success')
+        return redirect(url_for('community.community_forum'))
+    else:
+        return redirect(url_for('community.community_forum'))
 
 
 
