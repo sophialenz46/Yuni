@@ -103,8 +103,20 @@
                         <ul>
                             {% for angebot, tutor in angebote %}
                             <li>
+                                {# Angebotskarte #}
                                 <h4>{{ angebot.titel }}</h4>
                                 <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
+                                {% set fachbereich = angebot.fachbereich or (angebot.modul.fachbereich if angebot.modul else none) %}
+                                <ul class="eckdaten">
+                                    <li>{{ '%.2f'|format(angebot.preis)|replace('.', ',') }} € / Std.</li>
+                                    <li>{{ {'online': 'Online', 'praesenz': 'In Präsenz', 'both': 'Online & in Präsenz'}.get(angebot.lernformat, angebot.lernformat) }}</li>
+                                    {% if angebot.modul %}<li>{{ angebot.modul.name }}</li>{% endif %}
+                                    {% if fachbereich %}<li>{{ fachbereich.name }}</li>{% endif %}
+                                </ul>
+
+                                {# Beschreibung des Angebots #}
+                                <p class="beschreibung">{{ angebot.beschreibung }}</p>
+
 
                                 {# Kein Kontakt beim eigenen Angebot #}
                                 {% if  aktueller_benutzer and aktueller_benutzer.id == tutor.id %}

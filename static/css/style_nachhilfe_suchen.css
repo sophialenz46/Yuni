@@ -142,9 +142,9 @@ button:hover {
 }
 
 /* Jedes Angebot als eigene Karte */
-.Suchergebnisse li {
-    background-color: var(--color-accent1-extralight);
-    border: 1px solid var(--color-accent1-lighter);
+.Suchergebnisse > ul > li {
+    background-color: var(--color-accent1-light);
+    border: 1px solid var(--color-accent1);
     border-radius: 15px;
     padding: 20px;
     margin-bottom: 15px;
@@ -153,4 +153,34 @@ button:hover {
 .Suchergebnisse h4 {
     margin-top: 0;
     color: var(--color-text);
+}
+
+
+/* Name und Studiengang unter dem Titel */
+.Suchergebnisse .tutor {
+    color: var(--color-text-secondary);
+    margin: 0 0 10px;
+}
+
+/* Eckdaten (Preis, Lernformat, Modul, Fachbereich):
+   kleine weiße Kästchen nebeneinander, bei Platzmangel in die nächste Zeile */
+.Suchergebnisse .eckdaten {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+
+.Suchergebnisse .eckdaten li {
+    background-color: var(--color-background);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.9em;
+    color: var(--color-text-body);
+}
+
+/* Beschreibung: Zeilenumbrüche aus dem Formular bleiben erhalten */
+.Suchergebnisse .beschreibung {
+    color: var(--color-text-body);
+    white-space: pre-line;
 }
