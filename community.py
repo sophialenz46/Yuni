@@ -5,14 +5,12 @@ from konto import aktueller_benutzer, login_required
 from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm
 from datetime import datetime
 
-# Blueprint für community erstellen
+# Blueprint
 bp = Blueprint('community', __name__)
 
-# ===========
-# Forum
-# ===========
-
-# Relative Zeitangabe berechnen
+#=====
+#Hilfsfunktion: Relative Zeitangabe
+#=====
 def relative_zeit(erstellt_am):
     differenz = datetime.now() - erstellt_am
     minuten = int(differenz.total_seconds() / 60)
@@ -25,6 +23,10 @@ def relative_zeit(erstellt_am):
         return f'vor {minuten // 60} Std.'
     else:
         return f'vor {differenz.days} T.'
+
+#======
+#Forum
+#=====
 
 # Forum-Beiträge und Kategorien aus der Datenbank abrufen
 @bp.route('/community/forum')
@@ -159,7 +161,11 @@ def antwort_erstellen(id):
 
     return redirect(url_for('community.forum_beitrag', id=id))
 
-# Gizem
+
+#====
+# Forum-Favoriten -- Gizem
+#====
+
 # Route für das Favorisieren von Beiträgen
 @bp.route('/beitraege/<int:id>/favorisieren', methods=['POST'])
 @login_required
@@ -296,7 +302,11 @@ def gruppe_teilen():
 
     return redirect(url_for('community.community_links'))
 
-# Gizem
+
+#======
+# WhatsApp-Gruppen-Favoriten -- Gizem
+#======
+
 # Route für das Favorisieren von Gruppenlinks
 @bp.route('/gruppenlinks/<int:id>/favorisieren', methods=['POST'])
 @login_required
