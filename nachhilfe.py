@@ -156,6 +156,8 @@ def angebot(id):
         return redirect(url_for('konto.profil'))
 # Gizem 
 # Routen für die Favoriten Funktion
+
+# Route für das Favorisieren von Angeboten
 @bp.route('/angebote/<int:id>/favorisieren', methods=['POST'])
 @login_required
 def angebot_favorisieren(id):
@@ -172,6 +174,24 @@ def angebot_favorisieren(id):
         benutzer.angebot_favorisieren(angebot)
         db.session.commit()
         flash('Angebot gemerkt.','success')
+        return redirect(url_for('nachhilfe.nachhilfe_suchen'))
+    else:
+        return redirect(url_for('nachhilfe.nachhilfe_suchen'))
+
+# Route für das Entfavorisieren von Angeboten
+@bp.route('/angebote/<int:id>/entfavorisieren', methods=['POST'])
+@login_required
+def angebot_favorisieren(id):
+    benutzer = aktueller_benutzer()
+    form = FavoritForm()
+    if form.validate():
+        angebot = db.session.get(Angebot, id)
+        if angebot is None:
+            flash('Dieses Angebot gibt es nicht.', 'warning')
+            return redirect(url_for('nachhilfe.nachhilfe_suchen'))
+        benutzer.angebot_entfavorisieren(angebot)
+        db.session.commit()
+        flash('Angebot aus deinen Favoriten entfernt.','success')
         return redirect(url_for('nachhilfe.nachhilfe_suchen'))
     else:
         return redirect(url_for('nachhilfe.nachhilfe_suchen'))
