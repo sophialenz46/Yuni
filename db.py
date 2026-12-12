@@ -103,7 +103,8 @@ class Benutzer(db.Model):
     favoriten_angebote = db.relationship('Angebot', secondary='benutzer_angebot', back_populates='favoriten_benutzer')
     favoriten_beitraege = db.relationship('Beitrag', secondary='benutzer_beitrag', back_populates='favoriten_benutzer')
 
- # Gizem    
+ # Gizem 
+ # Methoden für Angebote favorisieren   
     def angebot_favorisieren(self, angebot):
         if not self.hat_angebot_favorisiert(angebot):
             self.favoriten_angebote.append(angebot)
@@ -114,6 +115,30 @@ class Benutzer(db.Model):
 
     def hat_angebot_favorisiert(self, angebot):
         return angebot in self.favoriten_angebote 
+
+# Methoden für Beiträge favorisieren    
+    def beitrag_favorisieren(self, beitrag):
+        if not self.hat_beitrag_favorisiert(beitrag):
+            self.favoriten_beitraege.append(beitrag)
+
+    def beitrag_entfavorisieren(self, beitrag):
+            if self.hat_beitrag_favorisiert(beitrag):
+                self.favoriten_beitraege.remove(beitrag)
+
+    def hat_beitrag_favorisiert(self, beitrag):
+            return beitrag in self.favoriten_beitraege
+
+# Methoden für Gruppenlinks favorisieren    
+    def gruppenLink_favorisieren(self, gruppenLink):
+        if not self.hat_gruppenLink_favorisiert(gruppenLink):
+            self.favoriten_gruppenLinks.append(gruppenLink)
+
+    def gruppenLink_entfavorisieren(self, gruppenLink):
+            if self.hat_gruppenLink_favorisiert(gruppenLink):
+                self.favoriten_gruppenLinks.remove(gruppenLink)
+
+    def hat_gruppenLink_favorisiert(self, gruppenLink):
+            return gruppenLink in self.favoriten_gruppenLinks  
 
 #Tabelle Angebot   
 class Angebot(db.Model):

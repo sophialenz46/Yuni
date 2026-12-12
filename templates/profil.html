@@ -75,7 +75,60 @@
     {%endfor%}    
 </div>
 
-<!-- Meine Beiträge Platzhalter für Sophia später-->
+
+<!-- Meine Beiträge (Sophia) -->
+<div class="profil-box">
+
+    <h2>Meine Beiträge</h2>
+    {% if not aktueller_benutzer.beitraege %}
+    <p class="leerzustand">Du hast noch keine Beiträge erstellt.
+        Erstelle im <a href="{{ url_for('community.community_forum') }}">Forum</a>
+        deinen ersten Beitrag.
+    </p>
+    {% endif %}
+
+    {% for beitrag in aktueller_benutzer.beitraege %}
+   <div class="community-eintrag">
+    <h3>{{ beitrag.text }}</h3>
+    <p>{{ beitrag.kategorie.name }} · {{ beitrag.erstellt_am.strftime('%d.%m.%Y') }}</p>
+
+    <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
+        Beitrag ansehen
+    </a>
+</div>
+    {% endfor %}
+</div>
+
+
+<!-- Meine Antworten (Sophia) -->
+<div class="profil-box">
+
+    <h2>Meine Antworten</h2>
+
+    {% if not aktueller_benutzer.antworten %}
+    <p class="leerzustand">Du hast noch keine Antworten geschrieben.</p>
+    {% endif %}
+
+    {% for antwort in aktueller_benutzer.antworten %}
+    <div class="community-eintrag">
+        <h3>{{ antwort.text }}</h3>
+        <p>Antwort auf: {{ antwort.beitrag.text }}</p>
+        <p>{{ antwort.erstellt_am.strftime('%d.%m.%Y') }}</p>
+
+        <a href="{{ url_for('community.forum_beitrag', id=antwort.beitrag_id) }}">
+            Beitrag ansehen
+        </a>
+    </div>
+    {% endfor %}
+
+</div>
+
+
+
+
+
+
+
 
 <!-- Meine Gruppenlinks Platzhalter für Sophia später-->
 

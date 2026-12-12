@@ -177,3 +177,24 @@
     cursor: pointer;
     font-size: 0.85rem;
 }
+
+/* Sophia - Community-Einträge im Profil */
+.community-eintrag {
+    background-color: var(--color-background);
+    border: 0.11rem solid var(--color-accent1-lighter);
+    border-radius: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1rem;
+}
+
+.community-eintrag h3 {
+    color: var(--color-text);
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+}
+
+.community-eintrag p {
+    color: var(--color-text-secondary);
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+}
