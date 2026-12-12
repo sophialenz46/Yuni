@@ -165,6 +165,12 @@ def konto_deaktivieren():
         else:
             #Konto deaktivieren und abmelden
             benutzer.aktiv = False
+
+            #Test DD_12
+            #Eigene Angebote ebenfalls ausblenden (Spalte aktiv gibt es schon)
+            for angebot in benutzer.angebote:
+                angebot.aktiv = False
+
             db.session.add(benutzer)
             db.session.commit()
             session.pop('benutzer_id', None)
