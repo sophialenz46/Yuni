@@ -61,6 +61,8 @@ In progress
 | Create and integrate example data for community categories, forum posts, replies, and WhatsApp group links using a shared demo user |[2783d76](https://github.com/sophialenz46/Yuni/commit/2783d76a69e2520e5029ebfbe11b3fddc4ed5906), [59691f4](https://github.com/sophialenz46/Yuni/commit/59691f43ff97cb96db0c3f592707f435da1e1e2b) | SQLAlchemy Documentation, [HWR – SQLAlchemy Notebook](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
 | Implement display of own forum posts, replies and WhatsApp group links in the user profile (`GET /profil`) | [527a107](https://github.com/sophialenz46/Yuni/commit/527a107), [408f57e](https://github.com/sophialenz46/Yuni/commit/408f57e), [a346f52](https://github.com/sophialenz46/Yuni/commit/a346f52) | HTML & CSS Documentation, Flask Documentation, HWR – SQLAlchemy Notebook |
 | Add login protection to all community routes using `@login_required` | [c5ef4ab](../../commit/c5ef4ab421354875eb704c03c36bc01cb981a296) | Flask Documentation, internal team documentation [DD-08](../design-decisions/dd-08.md) |
+| Implement keyword search for forum posts and extend WhatsApp group search to support multiple keywords | [c18120c](https://github.com/sophialenz46/Yuni/commit/c18120c593cefb526513f34f13071faa78f213de) | Python Documentation, Flask Documentation |
+
 ---
 
 ## Portfolio Ownership
