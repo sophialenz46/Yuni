@@ -1,7 +1,7 @@
 # Seynabou
 from konto import login_required, aktueller_benutzer 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from forms import AngebotForm, AngebotVerwaltenForm
+from forms import AngebotForm, AngebotVerwaltenForm, FavoritForm
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
 from sqlalchemy import or_
 from db import db, Angebot, Benutzer, Modul, Fachbereich , Studiengang
@@ -154,3 +154,24 @@ def angebot(id):
     else: 
         flash('Es ist nichts passiert.', 'info')
         return redirect(url_for('konto.profil'))
+# Gizem 
+# Routen für die Favoriten Funktion
+@bp.route('/angebote/<int:id>/favorisieren', methods=['POST'])
+@login_required
+def angebot_favorisieren(id):
+    benutzer = aktueller_benutzer()
+    form = FavoritForm()
+    if form.validate():
+        angebot = db.session.get(Angebot, id)
+        if angebot is None:
+            flash('Dieses Angebot gibt es nicht.', 'warning')
+            return redirect(url_for('nachhilfe.nachhilfe_suchen'))
+        if angebot.benutzer_id == benutzer.id:
+            flash('Du kannst nicht dein eigenes Angebot favorisieren.', 'warning')
+            return redirect (url_for('nachhilfe.nachhilfe_suchen'))
+        benutzer.angebot_favorisieren(angebot)
+        db.session.commit()
+        flash('Angebot gemerkt.','success')
+        return redirect(url_for('nachhilfe.nachhilfe_suchen'))
+    else:
+        return redirect(url_for('nachhilfe.nachhilfe_suchen'))
