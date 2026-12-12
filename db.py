@@ -103,6 +103,17 @@ class Benutzer(db.Model):
     favoriten_angebote = db.relationship('Angebot', secondary='benutzer_angebot', back_populates='favoriten_benutzer')
     favoriten_beitraege = db.relationship('Beitrag', secondary='benutzer_beitrag', back_populates='favoriten_benutzer')
 
+ # Gizem    
+    def angebot_favorisieren(self, angebot):
+        if not self.hat_angebot_favorisiert(angebot):
+            self.favoriten_angebote.append(angebot)
+
+    def angebot_entfavorisieren(self, angebot):
+        if self.hat_angebot_favorisiert(angebot):
+            self.favoriten_angebote.remove(angebot)
+
+    def hat_angebot_favorisiert(self, angebot):
+        return angebot in self.favoriten_angebote 
 
 #Tabelle Angebot   
 class Angebot(db.Model):
