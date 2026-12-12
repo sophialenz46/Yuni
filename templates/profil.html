@@ -29,8 +29,11 @@
 
 <!-- Gizem -->
 <!-- Meine Favoriten-->
-
-    {%if not aktueller_benutzer.favoriten_angebote %}
+<div class="profil-box">
+    <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
+    {% if not aktueller_benutzer.favoriten_angebote
+    and not aktueller_benutzer.favoriten_beitraege
+    and not aktueller_benutzer.favoriten_gruppenLinks %}
     <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf
         das Herz-Symbol, um sie hier zu speichern.
     </p>
@@ -51,12 +54,33 @@
     <div class="angebot-eintrag">
     <div class="angebot-infos">
     <h3>{{beitrag.text}}</h3>
-    </div>
+    <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
+        Beitrag ansehen
+    </a>
+</div>
     <form action="{{url_for('community.beitrag_entfavorisieren', id=beitrag.id )}}" method="post">
+        {{favorit_form.csrf_token}}
+        <input type="hidden" name="quelle" value="profil">
+        <input type="submit" value="♥︎" class="button-herz">
+    </form>
+    </div> 
+    {%endfor%}
+<!--Schleife für Gruppenlinks-->
+    {%for gruppenLink in aktueller_benutzer.favoriten_gruppenLinks%}
+    <div class="angebot-eintrag">
+    <div class="angebot-infos">
+    <h3>{{gruppenLink.name}}</h3>
+    <a href="{{ gruppenLink.link }}" target="_blank" rel="noopener noreferrer">
+        Gruppe öffnen
+    </a>
+</div>
+    <form action="{{url_for('community.gruppenLink_entfavorisieren', id=gruppenLink.id )}}" method="post">
         {{favorit_form.csrf_token}}
         <input type="submit" value="♥︎" class="button-herz">
     </form>
-    </div> {%endfor%}
+    </div>     
+    {%endfor%}
+</div>
 
 <!-- Meine Angebote -->
 <div class="profil-box">

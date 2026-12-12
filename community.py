@@ -5,14 +5,12 @@ from konto import aktueller_benutzer, login_required
 from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm
 from datetime import datetime
 
-# Blueprint für community erstellen
+# Blueprint
 bp = Blueprint('community', __name__)
 
-# ===========
-# Forum
-# ===========
-
-# Relative Zeitangabe berechnen
+#=====
+#Hilfsfunktion: Relative Zeitangabe
+#=====
 def relative_zeit(erstellt_am):
     differenz = datetime.now() - erstellt_am
     minuten = int(differenz.total_seconds() / 60)
@@ -26,8 +24,13 @@ def relative_zeit(erstellt_am):
     else:
         return f'vor {differenz.days} T.'
 
+#======
+#Forum
+#=====
+
 # Forum-Beiträge und Kategorien aus der Datenbank abrufen
 @bp.route('/community/forum')
+@login_required
 def community_forum():
 
     # Ausgewählte Kategorie abrufen
@@ -46,6 +49,17 @@ def community_forum():
             .order_by(Beitrag.erstellt_am.desc())
         ).all()
 
+    # Beiträge nach Suchbegriffen filtern
+    suchbegriff = request.args.get('q', '').strip()
+
+    if suchbegriff:
+        suchwoerter = suchbegriff.lower().split()
+
+        beitraege = [
+            beitrag for beitrag in beitraege
+            if all(wort in beitrag.text.lower() for wort in suchwoerter)
+        ]
+
     # Kategorien abrufen
     kategorien = db.session.scalars(
         db.select(Kategorie)
@@ -57,6 +71,8 @@ def community_forum():
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
+    # Gizem - Formular für Favoriten 
+    favorit_form = FavoritForm()
 
     return render_template(
         'community_forum.html',
@@ -64,8 +80,11 @@ def community_forum():
         kategorien=kategorien,
         kategorie_id=kategorie_id, 
         relative_zeit=relative_zeit,
-        form=form
-    )
+        form=form,
+        suchbegriff=suchbegriff,
+        favorit_form=favorit_form,
+        aktueller_benutzer=aktueller_benutzer() 
+        )
 
 # Forum-Frage erstellen
 @bp.route('/community/forum/frage', methods=['GET', 'POST'])
@@ -101,6 +120,7 @@ def frage_erstellen():
 
 # Detailansicht eines Forum-Beitrags
 @bp.route('/community/forum/<int:id>')
+@login_required
 def forum_beitrag(id):
     beitrag = db.session.get(Beitrag, id)
 
@@ -145,7 +165,11 @@ def antwort_erstellen(id):
 
     return redirect(url_for('community.forum_beitrag', id=id))
 
-# Gizem
+
+#====
+# Forum-Favoriten -- Gizem
+#====
+
 # Route für das Favorisieren von Beiträgen
 @bp.route('/beitraege/<int:id>/favorisieren', methods=['POST'])
 @login_required
@@ -173,17 +197,26 @@ def beitrag_favorisieren(id):
 def beitrag_entfavorisieren(id):
     benutzer = aktueller_benutzer()
     form = FavoritForm()
+    # Weiterleitung abhängig davon, wo der Favorit entfernt wurde
+    if request.form.get('quelle') == 'profil':
+        zielseite = 'konto.profil'
+    else:
+        zielseite = 'community.community_forum'
+
     if form.validate():
         beitrag = db.session.get(Beitrag, id)
         if beitrag is None:
             flash('Diesen Beitrag gibt es nicht.', 'warning')
-            return redirect(url_for('community.community_forum'))
+            return redirect(url_for(zielseite))
+
         benutzer.beitrag_entfavorisieren(beitrag)
         db.session.commit()
-        flash('Beitrag aus deinen Favoriten entfernt.','success')
-        return redirect(url_for('community.community_forum'))
+        flash('Beitrag aus deinen Favoriten entfernt.', 'success')
+        return redirect(url_for(zielseite))
     else:
-        return redirect(url_for('community.community_forum'))
+        return redirect(url_for(zielseite))
+
+
 
 # ===========
 # WhatsApp-Gruppen
@@ -191,6 +224,7 @@ def beitrag_entfavorisieren(id):
 
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')
+@login_required
 def community_links():
     # Ausgewählte Kategorie abrufen
     kategorie_id = request.args.get('kategorie', type=int)
@@ -205,13 +239,15 @@ def community_links():
             db.select(GruppenLink)
         ).all()
 
-    # Gruppen nach Suchbegriff filtern
+    # Gruppen nach Suchbegriffen filtern
     suchbegriff = request.args.get('q', '').strip()
 
     if suchbegriff:
+        suchwoerter = suchbegriff.lower().split()
+
         gruppen = [
             gruppe for gruppe in gruppen
-            if suchbegriff.lower() in gruppe.name.lower()
+            if all(wort in gruppe.name.lower() for wort in suchwoerter)
         ]
 
     kategorien = db.session.scalars(
@@ -224,15 +260,19 @@ def community_links():
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
-
+    # Gizem - Formular für Favoriten
+    favorit_form = FavoritForm()
+    
     return render_template(
         'community_links.html',
         gruppen=gruppen,
         kategorien=kategorien,
         form=form,
         kategorie_id=kategorie_id,
-        suchbegriff=suchbegriff
-    )
+        suchbegriff=suchbegriff,
+        favorit_form=favorit_form,
+        aktueller_benutzer=aktueller_benutzer()  
+        )
 
 # WhatsApp-Gruppe teilen
 @bp.route('/community/gruppen/teilen', methods=['GET', 'POST'])
@@ -277,7 +317,11 @@ def gruppe_teilen():
 
     return redirect(url_for('community.community_links'))
 
-# Gizem
+
+#======
+# WhatsApp-Gruppen-Favoriten -- Gizem
+#======
+
 # Route für das Favorisieren von Gruppenlinks
 @bp.route('/gruppenlinks/<int:id>/favorisieren', methods=['POST'])
 @login_required
@@ -305,14 +349,23 @@ def gruppenLink_favorisieren(id):
 def gruppenLink_entfavorisieren(id):
     benutzer = aktueller_benutzer()
     form = FavoritForm()
+
+    # Weiterleitung abhängig davon, wo der Favorit entfernt wurde
+    if request.form.get('quelle') == 'profil':
+        zielseite = 'konto.profil'
+    else:
+        zielseite = 'community.community_links'
+
     if form.validate():
         gruppenLink = db.session.get(GruppenLink, id)
+
         if gruppenLink is None:
             flash('Diesen Gruppenlink gibt es nicht.', 'warning')
-            return redirect(url_for('community.community_links'))
+            return redirect(url_for(zielseite))
+
         benutzer.gruppenLink_entfavorisieren(gruppenLink)
         db.session.commit()
-        flash('Gruppenlink aus deinen Favoriten entfernt.','success')
-        return redirect(url_for('community.community_links'))
+        flash('Gruppenlink aus deinen Favoriten entfernt.', 'success')
+        return redirect(url_for(zielseite))
     else:
-        return redirect(url_for('community.community_links'))
+        return redirect(url_for(zielseite))

@@ -57,6 +57,19 @@
             <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
                 Gruppe beitreten
             </a>
+            {% if gruppe.benutzer_id != aktueller_benutzer.id %}
+    {% if aktueller_benutzer.hat_gruppenLink_favorisiert(gruppe) %}
+        <form action="{{ url_for('community.gruppenLink_entfavorisieren', id=gruppe.id) }}" method="post">
+            {{ favorit_form.csrf_token }}
+            <button type="submit" class="button-herz" title="Favorit entfernen">♥</button>
+        </form>
+    {% else %}
+        <form action="{{ url_for('community.gruppenLink_favorisieren', id=gruppe.id) }}" method="post">
+            {{ favorit_form.csrf_token }}
+            <button type="submit" class="button-herz" title="Gruppe merken">♡</button>
+        </form>
+    {% endif %}
+{% endif %}
         </div>
     {% else %}
         <p>Es sind noch keine Gruppen vorhanden.</p>

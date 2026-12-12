@@ -90,6 +90,19 @@
                     <span class="kategorie">{{ kategorie.name }}</span>
                 {% endif %}
             {% endfor %}
+            {% if beitrag.benutzer_id != aktueller_benutzer.id %}
+    {% if aktueller_benutzer.hat_beitrag_favorisiert(beitrag) %}
+        <form action="{{ url_for('community.beitrag_entfavorisieren', id=beitrag.id) }}" method="post">
+            {{ favorit_form.csrf_token }}
+            <button type="submit" class="button-herz" title="Favorit entfernen">♥</button>
+        </form>
+    {% else %}
+        <form action="{{ url_for('community.beitrag_favorisieren', id=beitrag.id) }}" method="post">
+            {{ favorit_form.csrf_token }}
+            <button type="submit" class="button-herz" title="Beitrag merken">♡</button>
+        </form>
+    {% endif %}
+{% endif %}
         </div>
     {% else %}
         <p>Es sind noch keine Beiträge vorhanden.</p>

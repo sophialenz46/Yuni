@@ -23,6 +23,7 @@ Yuni/
 ├── static/           # CSS-Dateien und Bilder
 ├── templates/        # HTML-Vorlagen
 ├── app.py            # Hauptanwendung
+├── api.py            # Hilfsfunktionen für API
 ├── beispieldaten.py  # Beispieldaten für die Datenbank
 ├── community.py      # Community-Bereich
 ├── db.py             # Datenbankanbindung

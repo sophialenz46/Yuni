@@ -83,8 +83,8 @@ I owned Portfolio A in our 4-person team.
 | | | *05.12.:* Contact between students limited to email outside of Yuni instead of an internal chat, to keep the project scope manageable. see [DD-02](../design-decisions/dd-02.md). |
 | Maintain feedback response | Document and evaluate feedback from peer reviews and the lecturer, including feedback about the guest role. Record whether feedback was accepted or rejected and explain the decisions. | Feedback log maintained in [Feedback](../04-feedback.md): [f9b3f71](https://github.com/sophialenz46/Yuni/commit/f9b3f71), [c2d925b](https://github.com/sophialenz46/Yuni/commit/c2d925b), [8f3e507](https://github.com/sophialenz46/Yuni/commit/8f3e507), [172c5c4](https://github.com/sophialenz46/Yuni/commit/172c5c4), [aaf7240](https://github.com/sophialenz46/Yuni/commit/aaf7240), [d3624bd](https://github.com/sophialenz46/Yuni/commit/d3624bd)<br>Earlier entries in this page: [e0b6bc6](https://github.com/sophialenz46/Yuni/commit/e0b6bc6), [ebcdc6e](https://github.com/sophialenz46/Yuni/commit/ebcdc6e), [58855cd](https://github.com/sophialenz46/Yuni/commit/58855cd), [9dac364](https://github.com/sophialenz46/Yuni/commit/9dac364) |
 | **API** | | |
-| Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | *open* |
-| Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | *open – no API endpoints exist yet* |
+| Define the API purpose | Justify for /api/angebote, /api/forum, /api/guides, and /api/profil who would use each endpoint in a machine-facing way. | - [API](05-api.md) |
+| Integrate API behavior | Ensure a uniform JSON format, status codes (200, 401, 404), and error responses across all four endpoints. | Regeln in 05-api.md + openapi.yaml + api.py: 499e4ef, 0f2a7ef |
 | Verify API readiness | Document example calls for success and failure cases and test them in the submission version. | *open – depends on endpoints* |
 
 
