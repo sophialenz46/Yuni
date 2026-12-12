@@ -56,7 +56,19 @@
         {{favorit_form.csrf_token}}
         <input type="submit" value="♥︎" class="button-herz">
     </form>
-    </div> {%endfor%}
+    </div> 
+<!--Schleife für Gruppenlinks-->
+    {%for gruppenLink in aktueller_benutzer.favoriten_gruppenLinks%}
+    <div class="angebot-eintrag">
+    <div class="angebot-infos">
+    <h3>{{gruppenLink.name}}</h3>
+    </div>
+    <form action="{{url_for('community.gruppenLink_entfavorisieren', id=gruppenLink.id )}}" method="post">
+        {{favorit_form.csrf_token}}
+        <input type="submit" value="♥︎" class="button-herz">
+    </form>
+    </div>     
+    {%endfor%}
 
 <!-- Meine Angebote -->
 <div class="profil-box">
