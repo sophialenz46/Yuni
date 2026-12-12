@@ -281,6 +281,14 @@ def anmelden():
             flash('E-Mail oder Passwort ist falsch.', 'warning')
             return redirect(url_for('konto.anmelden'))
         else:
+            #Test DD_12
+            #Deaktiviertes Konto beim Anmelden wieder aktivieren
+            if not benutzer.aktiv:
+                benutzer.aktiv = True
+                db.session.add(benutzer)
+                db.session.commit()
+                flash('Willkommen zurück! Dein Konto ist wieder aktiv.', 'success')
+
             #Anmelden: Benutzer-ID in der Session speichern
             session['benutzer_id'] = benutzer.id
             return redirect(url_for('konto.willkommen'))
