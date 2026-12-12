@@ -169,7 +169,7 @@ def angebot_favorisieren(id):
             flash('Dieses Angebot gibt es nicht.', 'warning')
             return redirect(url_for('nachhilfe.nachhilfe_suchen'))
         if angebot.benutzer_id == benutzer.id:
-            flash('Du kannst nicht dein eigenes Angebot favorisieren.', 'warning')
+            flash('Du kannst dein eigenes Angebot nicht favorisieren. Du findest eigene Angebote bereits in deinem Profil.', 'warning')
             return redirect (url_for('nachhilfe.nachhilfe_suchen'))
         benutzer.angebot_favorisieren(angebot)
         db.session.commit()

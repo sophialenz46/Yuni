@@ -124,13 +124,30 @@
 </div>
 
 
+<!-- Meine Gruppenlinks (Sophia) -->
+<div class="profil-box">
 
+    <h2>Meine Gruppenlinks</h2>
 
+    {% if not aktueller_benutzer.gruppenLinks %}
+    <p class="leerzustand">Du hast noch keine Gruppenlinks geteilt.
+        Teile unter <a href="{{ url_for('community.community_links') }}">Community-Links</a>
+        deine erste Gruppe.
+    </p>
+    {% endif %}
 
+    {% for gruppe in aktueller_benutzer.gruppenLinks %}
+    <div class="community-eintrag">
+        <h3>{{ gruppe.name }}</h3>
+        <p>{{ gruppe.kategorie.name }}</p>
 
+        <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
+            Gruppe öffnen
+        </a>
+    </div>
+    {% endfor %}
 
-
-<!-- Meine Gruppenlinks Platzhalter für Sophia später-->
+</div>
 
 
 
