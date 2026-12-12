@@ -28,6 +28,7 @@ def relative_zeit(erstellt_am):
 
 # Forum-Beiträge und Kategorien aus der Datenbank abrufen
 @bp.route('/community/forum')
+@login_required
 def community_forum():
 
     # Ausgewählte Kategorie abrufen
@@ -101,6 +102,7 @@ def frage_erstellen():
 
 # Detailansicht eines Forum-Beitrags
 @bp.route('/community/forum/<int:id>')
+@login_required
 def forum_beitrag(id):
     beitrag = db.session.get(Beitrag, id)
 
@@ -191,6 +193,7 @@ def beitrag_entfavorisieren(id):
 
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')
+@login_required
 def community_links():
     # Ausgewählte Kategorie abrufen
     kategorie_id = request.args.get('kategorie', type=int)
