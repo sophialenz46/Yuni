@@ -13,3 +13,4 @@
 - [09: Unit for sizes in CSS - px, em or rem](../design-decisions/dd-09.md) (Amine Özdemir)
 - [10: Page after login - welcome page or feature overview](../design-decisions/dd-10.md) (Amine Özdemir)
 - [11: CSS organization – centralized, page-based or feature-based stylesheets](dd-11.md) (Sophia Lenz)
+- [12: Account deactivation in addition to account deletion](../design-decisions/dd-12.md) (Amine Özdemir)
