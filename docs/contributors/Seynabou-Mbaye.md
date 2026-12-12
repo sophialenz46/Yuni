@@ -38,7 +38,33 @@ My responsibilities included implementing the creation of tutoring offers, the s
 
 ### Step-by-step walkthrough
 
-Will be added once the feature is fully implemented.
+**Preparation**
+
+1. Start the app with `flask run` and open `http://127.0.0.1:5000/insert/sample` to load the sample data.
+2. Log in with the demo account: `demo@stud.hwr-berlin.de` / `demo1234`.
+
+**1. Create a tutoring offer**
+
+1. Click "Nachhilfe anbieten" in the navigation.
+2. University ("Hochschule") is fixed at HWR and degree program ("Studiengang") is filled in automatically from the logged-in account. Optionally tick "Studiengang ausblenden" to hide the degree program on the offer card.
+3. Enter a title ("Titel des Angebots"), choose a subject area ("Fachbereich") and/or a module ("Modul"), a learning format ("Lernformat") and a price per hour between 5 € and 50 € ("Preis pro Stunde (€)"), and add a description ("Beschreibung").
+4. Click "Angebot erstellen". You are redirected to the search page and see the message "Dein Nachhilfeangebot wurde erstellt."
+   - Invalid input (e.g., an empty title or a price above 50 €) is rejected; the form keeps all entries and shows an error message below the affected field.
+
+**2. Search and filter tutoring offers**
+
+1. Click "Nachhilfe suchen". Only active offers are listed, newest first. Each card shows the title, the tutor's name, the degree program (unless hidden), price, learning format, module, subject area and description.
+2. Combine the filters on the left ("Fachbereich", "Studiengang", "Modul", "Lernformat", "Preis") with a search term ("Suchbegriff") and click "Suchen". The number of results is updated, and the chosen filters stay selected.
+3. Click "Filter zurücksetzen" to show all offers again.
+4. Search for a term without results (e.g., "xyz"). Instead of an empty page, a link to the WhatsApp groups of the community is shown.
+
+**3. Contact a tutor via email**
+
+1. On your own offer, no contact option is shown, only "Dies ist dein Angebot."
+2. To see the contact option, log out and register a second account with another `@stud.hwr-berlin.de` email address, then open "Nachhilfe suchen" again.
+3. On the demo account's offer, open "Kontakt": the tutor's email address and the link "E-Mail senden" are shown. The link opens the email program; contact and payment take place outside of Yuni.
+
+
 
 ### Proof of ownership
 
