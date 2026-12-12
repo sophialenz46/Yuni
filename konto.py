@@ -237,13 +237,20 @@ def registrieren():
 
 @bp.route('/anmelden', methods=['GET', 'POST'])
 def anmelden():
+    form = forms.AnmeldenForm()
+
     if request.method == 'GET':
-        return render_template('anmelden.html')
+        return render_template('anmelden.html', form=form)
     else:
         #request.method == 'POST'
+        #Formular prüfen: beide Felder ausgefüllt und CSRF-Token gültig
+        if not form.validate():
+            flash('Bitte gib E-Mail und Passwort ein.', 'warning')
+            return redirect(url_for('konto.anmelden'))
+
         #Eingabe aus dem Formular abrufen
-        email = request.form.get('email').lower()
-        passwort = request.form.get('passwort')
+        email = form.email.data.lower()
+        passwort = form.passwort.data
 
         #Benutzer mit dieser E-Mail-Adresse suchen
         benutzer = db.session.execute(db.select(Benutzer).filter_by(email=email)).scalar()

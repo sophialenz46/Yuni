@@ -19,6 +19,7 @@
     </div>
 
     <form action="{{ url_for('konto.anmelden') }}" method="post">
+        {{ form.csrf_token }}
 
         <!-- Hochschul-Mail -->
         <label for="email">Hochschul-Email:</label>
