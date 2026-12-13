@@ -64,6 +64,7 @@ In progress
 | Extend the existing favorite functionality implemented by [Gizem Söylemez](../contributors/Gizem-Söylemez.md) by adding favorite buttons to the community pages and improving favorite management in the user profile | [b11ed35](https://github.com/sophialenz46/Yuni/commit/b11ed35e0aed5ce3e27fd8dde2f39e42944f6ac0) | Flask Documentation, Jinja Documentation |
 | Implement deletion of own forum posts, replies and WhatsApp group links, including ownership checks and confirmation dialogs | [7fcd99f](https://github.com/sophialenz46/Yuni/commit/7fcd99fd315df191bf2539b34b977c7a6fc1f2a4) | HWR – Flask Notebook, HWR – SQLAlchemy Notebook, [MDN – Window confirm()](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) |
 | Implement Forum API (`GET /api/forum`) with JSON responses and authentication | [9a7b0c3](https://github.com/sophialenz46/Yuni/commit/9a7b0c39e9f55d8202ae4bcbee27f4c1dc1570c9), [488e8f9](https://github.com/sophialenz46/Yuni/commit/488e8f944dac422050b68b9d8cd277297ec3710d), [1b67fa2](https://github.com/sophialenz46/Yuni/commit/1b67fa2837827af52d3ddd5ac546f8aad386718a) | Flask Documentation |
+| Implement WhatsApp group links API (`GET /api/gruppenlinks`) with JSON responses and authentication | [ab96a55](https://github.com/sophialenz46/Yuni/commit/ab96a5574b3561268acf8c2162285856a9b516c5), [4e94939](https://github.com/sophialenz46/Yuni/commit/4e9493933cc9cfb3c70a34e22e8bf56b4949e628), [51bf283](https://github.com/sophialenz46/Yuni/commit/51bf283145058496003bedca890875dcaf18be79) | Flask Documentation |
 
 ---
 
