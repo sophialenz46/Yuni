@@ -30,6 +30,10 @@ def login_required(view):
     return geschuetzte_view
 
 
+#NICHT NACH OBEN VERSCHIEBEN, weil api.py aktueller_benutzer() braucht
+from api import api_error, api_login_required
+
+
 #Routen für die Konto-Seiten
 @bp.route('/')
 def startseite():
@@ -284,4 +288,27 @@ def abmelden():
     session.pop('benutzer_id', None)
     flash('Du wurdest abgemeldet.', 'success')
     return redirect(url_for('konto.startseite'))
+
+
+#API
+#Wandelt den Benutzer in ein Dict für die JSON-Antwort um
+#Enthält dieselben Angaben wie der Kopf der Profilseite, aber nie den passwort_hash
+def benutzer_to_dict(benutzer):
+    return {
+        'id': benutzer.id,
+        'benutzername': benutzer.benutzername,
+        'vorname': benutzer.vorname,
+        'nachname': benutzer.nachname,
+        'email': benutzer.email,
+        'hochschule': benutzer.hochschule,
+        'studiengang': benutzer.studiengang.name,
+    }
+
+
+#GET /api/profil: Profil der angemeldeten Person als JSON
+#Gäste bekommen 401 als JSON statt einer Weiterleitung zur Anmeldeseite
+@bp.route('/api/profil')
+@api_login_required
+def api_profil():
+    return benutzer_to_dict(aktueller_benutzer())
 
