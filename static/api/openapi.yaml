@@ -72,11 +72,72 @@ paths:
             $ref: '#/components/responses/BadRequest'
 
 
-      # ----- Guides (Gizem) -----------------------------------------------
-      # /guides/: hier eintragen
+  # ----- Forum (Sophia) -----------------------------------------------
+  /forum:
+    get:
+      operationId: listForumBeitraege
+      summary: Forum-Beiträge auflisten
+      description: >
+        Liefert dieselben Beiträge wie die Forum-Seite.
+        Die Filter entsprechen den Filtern der Forum-Seite
+        (gemeinsame Funktion filter_beitraege()).
+      parameters:
+        - name: q
+          in: query
+          description: Freitextsuche im Beitragstext
+          schema:
+            type: string
+        - name: kategorie
+          in: query
+          description: ID der Kategorie
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Liste der passenden Forum-Beiträge (neueste zuerst)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BeitragListe'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '400':
+          $ref: '#/components/responses/BadRequest'
 
-      # ----- Forum (Sophia) -----------------------------------------------
-      # /forum/: hier eintragen
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  # ----- Guides (Gizem) -----------------------------------------------
+  # /guides/: hier eintragen
+
 
   # ----- Profil (Amine) -----------------------------------------------
   /profil:
