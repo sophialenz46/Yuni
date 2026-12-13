@@ -5,13 +5,13 @@
 
 # Yuni
 
-**Yuni** ist eine Web-App von Studierenden für Studierende der HWR Berlin. Sie verbindet Studierende, die Unterstützung im Studium suchen mit anderen Studierenden, die ihr Wissen und ihre Erfahrungen weitergeben möchten. 
+**Yuni** is a web app developed by students for students at HWR Berlin. It connects students seeking academic support with other students who want to share their knowledge and experiences.
 
-Yuni bündelt 3 Bereiche auf einer Plattform:
+Yuni combines three areas on a single platform:
 
-- **Nachhilfe**: Studierende können Nachhilfeangebote veröffentlichen oder passende Angebote finden.
-- **Studien-Guides**: Orientierungshilfen für verschiedene Studienphasen (Praktikum, Klausurphasen, Bachelorarbeit etc.)
-- **Community**: Ein Forum für Erfahrungsaustausch und Fragen sowie eine Übersicht von Einladungslinks für relevante WhatsApp-Gruppen. 
+- **Tutoring:** Students can publish tutoring offers or find suitable offers.
+- **Study Guides:** Guidance for different stages of academic life (internships, exam periods, bachelor's thesis, etc.).
+- **Community:** A forum for sharing experiences and asking questions, as well as an overview of invitation links to relevant WhatsApp groups.
 
 [Include a short project description. Below, include a representative, attractive screenshot of your final web app.]
 
