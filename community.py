@@ -4,6 +4,7 @@ from db import db, GruppenLink, Kategorie, Beitrag, Antwort
 from konto import aktueller_benutzer, login_required
 from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm, CommunityLoeschenForm
 from datetime import datetime
+from api import api_login_required, api_error
 
 # Blueprint
 bp = Blueprint('community', __name__)
@@ -24,17 +25,11 @@ def relative_zeit(erstellt_am):
     else:
         return f'vor {differenz.days} T.'
 
-#======
-#Forum
+
 #=====
-
-# Forum-Beiträge und Kategorien aus der Datenbank abrufen
-@bp.route('/community/forum')
-@login_required
-def community_forum():
-
-    # Ausgewählte Kategorie abrufen
-    kategorie_id = request.args.get('kategorie', type=int)
+# Hilfsfunktion: Forum-Beiträge filtern
+#=====
+def filter_beitraege(kategorie_id=None, suchbegriff=''):
 
     # Beiträge nach Kategorie filtern
     if kategorie_id is not None:
@@ -50,8 +45,6 @@ def community_forum():
         ).all()
 
     # Beiträge nach Suchbegriffen filtern
-    suchbegriff = request.args.get('q', '').strip()
-
     if suchbegriff:
         suchwoerter = suchbegriff.lower().split()
 
@@ -60,12 +53,33 @@ def community_forum():
             if all(wort in beitrag.text.lower() for wort in suchwoerter)
         ]
 
+    return beitraege
+
+    
+
+#======
+#Forum
+#=====
+
+
+# Forum-Beiträge und Kategorien aus der Datenbank abrufen
+@bp.route('/community/forum')
+@login_required
+def community_forum():
+
+    # Ausgewählte Kategorie und Suchbegriff abrufen
+    kategorie_id = request.args.get('kategorie', type=int)
+    suchbegriff = request.args.get('q', '').strip()
+
+    # Beiträge filtern
+    beitraege = filter_beitraege(kategorie_id, suchbegriff)
+
     # Kategorien abrufen
     kategorien = db.session.scalars(
         db.select(Kategorie)
     ).all()
-
-    # Formular erstellen und Kategorien zuordnen
+   
+  # Formular erstellen und Kategorien zuordnen
     form = FrageErstellenForm()
     form.kategorie.choices = [
         (kategorie.id, kategorie.name)
