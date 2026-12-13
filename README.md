@@ -1,39 +1,34 @@
 
 
-Yuni ist eine Webplattform für Studierende, die den
-Studienalltag erleichtert und den Austausch zwischen
-Studierenden fördert.
+Yuni is a web platform for students that simplifies everyday academic life and promotes interaction between students.
+The platform provides a community area, tutoring offers and study guides for students.
 
-Die Plattform bietet einen Community-Bereich,
-Nachhilfeangebote und Guides für Studierende.
-
-## Installation und Start der Webanwendung
+## Installation and Launch of the Web Application
 
 
 
-
-## Projektstruktur
+## Project Structure
 
 ```
 Yuni/
-├── docs/             # Projektdokumentation
-├── instance/         # SQLite-Datenbank
-├── static/           # CSS-Dateien und Bilder
-├── templates/        # HTML-Vorlagen
-├── app.py            # Hauptanwendung
-├── api.py            # Hilfsfunktionen für API
-├── beispieldaten.py  # Beispieldaten für die Datenbank
-├── community.py      # Community-Bereich
-├── db.py             # Datenbankanbindung
-├── guides.py         # Guides-Bereich
-├── konto.py          # Benutzerkontoverwaltung
-├── nachhilfe.py      # Nachhilfe-Bereich
-├── requirements.txt  # Benötigte Python-Pakete
-├── .gitignore        # Von Git ausgeschlossene Dateien
-├── LICENSE           # MIT-Lizenz
-└── README.md         # Projektübersicht und Startanleitung
+├── docs/             # Project documentation
+├── instance/         # SQLite database
+├── static/           # CSS files and images
+├── templates/        # HTML templates
+├── app.py            # Main application
+├── api.py            # API helper functions
+├── beispieldaten.py  # Sample data for the database
+├── community.py      # Community area
+├── db.py             # Database integration
+├── guides.py         # Study guides area
+├── konto.py          # User account management
+├── nachhilfe.py      # Tutoring area
+├── requirements.txt  # Required Python packages
+├── .gitignore        # Files excluded from Git
+├── LICENSE           # MIT license
+└── README.md         # Project overview and setup instructions
 ```
 
 ## Documentation
 
-Die ausführliche Projektdokumentation befindet sich im Ordner [docs](./docs).
+The detailed project documentation is available in the [docs](./docs) directory.
