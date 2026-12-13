@@ -355,6 +355,48 @@ def beitrag_entfavorisieren(id):
 # WhatsApp-Gruppen
 # ===========
 
+# API für WhatsApp-Gruppenlinks
+@bp.route('/api/gruppenlinks', methods=['GET'])
+@api_login_required
+def api_gruppenlinks():
+
+    kategorie = request.args.get('kategorie')
+    suchbegriff = request.args.get('q', '').strip()
+    kategorie_id = None
+
+    # Kategorieparameter überprüfen
+    if kategorie is not None:
+        try:
+            kategorie_id = int(kategorie)
+            if kategorie_id < 1:
+                raise ValueError
+        except ValueError:
+            return api_error(
+                'Ungültiger Parameter',
+                400,
+                'Die Kategorie muss eine positive Ganzzahl sein.'
+            )
+
+    # Gruppenlinks filtern
+    gruppen = filter_gruppenlinks(kategorie_id, suchbegriff)
+
+    # Gruppenlinks als JSON ausgeben
+    eintraege = [
+        {
+            'id': gruppe.id,
+            'name': gruppe.name,
+            'link': gruppe.link,
+            'kategorie': gruppe.kategorie.name
+        }
+        for gruppe in gruppen
+    ]
+
+    return {
+        'anzahl': len(eintraege),
+        'eintraege': eintraege
+    }, 200
+
+
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')
 @login_required
