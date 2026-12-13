@@ -55,12 +55,38 @@ def filter_beitraege(kategorie_id=None, suchbegriff=''):
 
     return beitraege
 
+
+#=====
+# Hilfsfunktion: WhatsApp-Gruppenlinks filtern
+#=====
+def filter_gruppenlinks(kategorie_id=None, suchbegriff=''):
+
+    # Gruppen nach Kategorie filtern
+    if kategorie_id is not None:
+        gruppen = db.session.scalars(
+            db.select(GruppenLink).filter_by(kategorie_id=kategorie_id)
+        ).all()
+    else:
+        gruppen = db.session.scalars(
+            db.select(GruppenLink)
+        ).all()
+
+    # Gruppen nach Suchbegriffen filtern
+    if suchbegriff:
+        suchwoerter = suchbegriff.lower().split()
+
+        gruppen = [
+            gruppe for gruppe in gruppen
+            if all(wort in gruppe.name.lower() for wort in suchwoerter)
+        ]
+
+    return gruppen
+
     
 
 #======
 #Forum
 #=====
-
 
 # Forum-Beiträge und Kategorien aus der Datenbank abrufen
 @bp.route('/community/forum')
@@ -332,30 +358,14 @@ def beitrag_entfavorisieren(id):
 # WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
 @bp.route('/community/gruppen')
 @login_required
-def community_links():
-    # Ausgewählte Kategorie abrufen
+def community_links():    
+    
+    # Ausgewählte Kategorie und Suchbegriff abrufen
     kategorie_id = request.args.get('kategorie', type=int)
-
-    # Gruppen nach Kategorie filtern
-    if kategorie_id is not None:
-        gruppen = db.session.scalars(
-            db.select(GruppenLink).filter_by(kategorie_id=kategorie_id)
-        ).all()
-    else:
-        gruppen = db.session.scalars(
-            db.select(GruppenLink)
-        ).all()
-
-    # Gruppen nach Suchbegriffen filtern
     suchbegriff = request.args.get('q', '').strip()
 
-    if suchbegriff:
-        suchwoerter = suchbegriff.lower().split()
-
-        gruppen = [
-            gruppe for gruppe in gruppen
-            if all(wort in gruppe.name.lower() for wort in suchwoerter)
-        ]
+    # Gruppen filtern
+    gruppen = filter_gruppenlinks(kategorie_id, suchbegriff)
 
     kategorien = db.session.scalars(
         db.select(Kategorie)
@@ -447,6 +457,8 @@ def gruppenLink_loeschen(id):
         flash('Der Gruppenlink konnte nicht gelöscht werden.', 'warning')
 
     return redirect(url_for('konto.profil'))
+
+
 
 #======
 # WhatsApp-Gruppen-Favoriten -- Gizem
