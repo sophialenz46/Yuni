@@ -2,6 +2,7 @@ main {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 15px;
+    overflow: auto; /* umschließt die beiden Spalten (float) */
 }
 
 
@@ -19,9 +20,11 @@ main {
     --width-left: 280px;
 }
 
-/* Das Formular umschließt beide Spalten. */
+/* Das Formular enthält nur noch die Filterbox
+   und steht deshalb als linke Spalte links. */
 main form {
-    overflow: auto;
+    float: left;
+    width: var(--width-left);
 }
 
 /* Linke Spalte */
@@ -37,14 +40,9 @@ main form {
     width: calc(100% - var(--width-left) - 30px);
 }
 
-/* Außerhalb der Filterbox ist der Hintergrund weiß,
-   deshalb braucht die Beschriftung hier dunkle Schrift. */
-.Ergebnisspalte label {
-    color: var(--color-text);
-}
-
 /* Abstand unter den Feldern der Filterbox */
-.Filterbox select {
+.Filterbox select ,
+.Filterbox input {
     margin-bottom: 15px;
 }
 

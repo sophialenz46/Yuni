@@ -26,7 +26,11 @@
             <form action="{{ url_for('nachhilfe.nachhilfe_suchen') }}" method="get">
             {# Filterbox #}
             <div class="Filterbox">
-              
+            
+                {# Freie Suche nach einem Begriff #}
+                    <label for="site-search">Suchbegriff:</label>
+                    <input type="search" id="site-search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Suchbegriff eingeben...">
+
                 {# Fachbereich #}
                 <label for="Fachbereich">Fachbereich:</label>
                 <select name="Fachbereich" id="Fachbereich">
@@ -88,13 +92,10 @@
                 <button class="suchen" type="submit">Suchen</button>
             </div>
             </div>
+            </form>
 
-            {# Rechte Spalte: Suchleiste und Ergebnisse #}
+            {# Rechte Spalte: Suchergebnisse #}
                 <div class="Ergebnisspalte">
-
-                    {# Freie Suche nach einem Begriff #}
-                    <label for="site-search">Suchbegriff:</label>
-                    <input type="search" id="site-search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Suchbegriff eingeben...">
 
                     {# Gefundene Angebote aus der Datenbank #}
                     <div class="Suchergebnisse">
@@ -137,7 +138,7 @@
                         </ul>
                     </div>
                 </div>
-            </form>
+            
 
         </main>
 
