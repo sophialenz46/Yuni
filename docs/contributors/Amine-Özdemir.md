@@ -4,11 +4,11 @@
 
 ### Target grade
 
-Meine angestrebte Note liegt zwischen 1,0 und 1,3.
+My target grade is between 1.0 and 1.3.
 
 ### Personal goals
 
-Im Rahmen dieses Moduls möchte ich meine bisherigen Kenntnisse in Python vertiefen und lernen, diese bei der Entwicklung von Webanwendungen praktisch anzuwenden. Darüber hinaus möchte ich ein besseres Verständnis für die Frontend- und Backend-Entwicklung sowie deren Zusammenspiel gewinnen. Ein weiteres Ziel ist es, meine Fähigkeiten im Umgang mit Git und GitHub auszubauen, um die Versionsverwaltung sicherer zu beherrschen und die Zusammenarbeit an gemeinsamen Projekten zu verbessern. Diese Kenntnisse möchte ich sowohl in zukünftigen Studienprojekten als auch im späteren Berufsleben nutzen, um effektiv in Entwicklungsteams mitarbeiten zu können.
+In this module, I want to deepen my existing knowledge of Python and learn how to apply it in practice when developing web applications. I also want to gain a better understanding of frontend and backend development and of how the two work together. Another goal is to improve my skills with Git and GitHub, so that I can handle version control more confidently and collaborate better on shared projects. I intend to apply this knowledge both in future academic projects and in my professional career, enabling me to contribute effectively to development teams.
 
 ---
 
