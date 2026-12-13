@@ -78,8 +78,24 @@ paths:
       # ----- Forum (Sophia) -----------------------------------------------
       # /forum/: hier eintragen
 
-      # ----- Profil (Amine) -----------------------------------------------
-      # /profil: hier eintragen
+  # ----- Profil (Amine) -----------------------------------------------
+  /profil:
+    get:
+      operationId: getProfil
+      summary: Profil der angemeldeten Person abrufen
+      description: >
+        Liefert dieselben Angaben wie der Kopf der Profilseite.
+        Das Passwort (passwort_hash) wird nie ausgegeben.
+      responses:
+        '200':
+          description: Profil der angemeldeten Person
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profil'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
 
 components:
 
@@ -179,3 +195,28 @@ components:
         erstellt_am:
           type: string
           format: date-time
+
+
+    # ----- Profil (Amine) -----------------------------------------------
+    Profil:
+      type: object
+      required: [id, benutzername, vorname, nachname, email, hochschule, studiengang]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        benutzername:
+          type: string
+        vorname:
+          type: string
+        nachname:
+          type: string
+        email:
+          type: string
+          format: email
+        hochschule:
+          type: string
+          examples: ['HWR Berlin']
+        studiengang:
+          type: string          
