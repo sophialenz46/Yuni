@@ -100,6 +100,52 @@ def community_forum():
         aktueller_benutzer=aktueller_benutzer() 
         )
 
+
+# API: Forum-Beiträge als JSON abrufen
+@bp.route('/api/forum', methods=['GET'])
+@api_login_required
+def api_forum():
+
+    # Filterparameter abrufen
+    kategorie = request.args.get('kategorie')
+    suchbegriff = request.args.get('q', '').strip()
+
+    kategorie_id = None
+
+    # Kategorieparameter überprüfen
+    if kategorie is not None:
+        try:
+            kategorie_id = int(kategorie)
+            if kategorie_id < 1:
+                raise ValueError
+        except ValueError:
+            return api_error(
+                'Ungültiger Parameter', 400,
+                'Die Kategorie muss eine positive Ganzzahl sein.'
+            )
+
+    # Beiträge filtern
+    beitraege = filter_beitraege(kategorie_id, suchbegriff)
+
+    # Beiträge für die JSON-Ausgabe aufbereiten
+    eintraege = [
+        {
+            'id': beitrag.id,
+            'text': beitrag.text,
+            'kategorie': beitrag.kategorie.name,
+            'benutzername': beitrag.benutzer.benutzername,
+            'erstellt_am': beitrag.erstellt_am.isoformat(),
+            'anzahl_antworten': len(beitrag.antworten)
+        }
+        for beitrag in beitraege
+    ]
+
+    return {
+        'anzahl': len(eintraege),
+        'eintraege': eintraege
+    }, 200
+
+
 # Forum-Frage erstellen
 @bp.route('/community/forum/frage', methods=['GET', 'POST'])
 @login_required
