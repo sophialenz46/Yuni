@@ -156,6 +156,11 @@
     line-height: 1.5;
 }
 
+.faq form {
+    float: right;
+    margin: 0;
+}
+
 /* Community-Navigation */
 .community-nav {
     display: flex;
