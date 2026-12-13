@@ -1,6 +1,4 @@
-<p align="left">
-  <img src="static/images/yuni_logo.png" alt="Yuni Logo" width="300">
-</p>
+
 
 Yuni ist eine Webplattform für Studierende, die den
 Studienalltag erleichtert und den Austausch zwischen
