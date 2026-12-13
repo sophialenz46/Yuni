@@ -13,7 +13,7 @@ Yuni bietet eine JSON-API für Programme, die die Daten der Plattform nutzen mö
 | `GET /api/angebote/` | Seynabou Mbaye | Eine mobile Yuni-App oder eine Moodle-Erweiterung, die passende Nachhilfeangebote direkt im Kurs eines Moduls anzeigt. |
 | `GET /api/guides/` | Gizem Söylemez | *in progress* |
 | `GET /api/forum/` | Sophia Lenz | *in progress* |
-| `GET /api/profil` | Amine Özdemir | *in progress* |
+| `GET /api/profil` | Amine Özdemir | Eine mobile Yuni-App, die nach dem Login Namen, Benutzernamen, Hochschule und Studiengang der angemeldeten Person im Kopfbereich anzeigt, ohne die HTML-Profilseite zu laden. |
 
 ## Gemeinsame Regeln
 
@@ -35,3 +35,10 @@ Die API nutzt die Session von Yuni. Für Aufrufe mit `curl` braucht man deshalb 
 | Erfolg | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/angebote/?Lernformat=online&Preis=20"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "titel": "…", "preis": 15.0, …}]}` |
 | Ungültiger Parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/angebote/?Preis=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Der Wert für \"Preis\" ist ungültig."}` |
 | Nicht angemeldet | `curl.exe -i "http://127.0.0.1:5000/api/angebote/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
+
+### `GET /api/profil`
+
+| Fall | Aufruf | Antwort |
+|---|---|---|
+| Erfolg | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/profil"` | `200` · `{"id": 1, "benutzername": "demo", "vorname": "Max", "nachname": "Mustermann", "email": "demo@stud.hwr-berlin.de", "hochschule": "HWR Berlin", "studiengang": "Wirtschaftsinformatik"}` |
+| Nicht angemeldet | `curl.exe -i "http://127.0.0.1:5000/api/profil"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
