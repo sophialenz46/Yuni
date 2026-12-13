@@ -4,11 +4,12 @@
 
 ### Target grade
 
-Meine angestrebte Note liegt im Bereich von 1,0 bis 1,3.
+My target grade is between 1.0 and 1.3.
 
-### Personal goals
+### Personal Goals
 
-In diesem Modul möchte ich meine bisherigen Kenntnisse in Python weiterentwickeln und lernen, diese gezielt bei der Entwicklung von Webanwendungen anzuwenden. Zusätzlich möchte ich meine Fähigkeiten im Umgang mit Git und GitHub verbessern, um die Versionsverwaltung und die Zusammenarbeit an gemeinsamen Projekten sicherer zu beherrschen. Diese Erfahrungen sollen mir helfen, sowohl bei zukünftigen Studienprojekten als auch im späteren Berufsleben effektiv in Entwicklungsteams mitzuarbeiten.
+In this module, I would like to build on my existing knowledge of Python and learn how to apply it specifically to the development of web applications. In addition, I would like to improve my skills in using Git and GitHub so that I can more confidently manage version control and collaborate on joint projects. This experience should help me work effectively in development teams, both on future academic projects and in my future career.
+
 
 ---
 
