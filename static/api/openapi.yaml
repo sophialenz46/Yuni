@@ -13,6 +13,14 @@ security:
   - sessionAuth: []
 
 paths:
+  # ----- Guides (Gizem) -----------------------------------------------
+  # /guides/: hier eintragen
+
+
+
+
+
+
 
   # ----- Nachhilfe (Seynabou) -----------------------------------------
     
@@ -72,6 +80,8 @@ paths:
             $ref: '#/components/responses/BadRequest'
 
 
+
+
   # ----- Forum (Sophia) -----------------------------------------------
   /forum:
     get:
@@ -105,38 +115,39 @@ paths:
         '400':
           $ref: '#/components/responses/BadRequest'
 
+  # ----- WhatsApp-Gruppenlinks (Sophia) -------------------------------
+  /gruppenlinks:
+    get:
+      operationId: listGruppenlinks
+      summary: WhatsApp-Gruppenlinks auflisten
+      description: >
+        Liefert dieselben Gruppenlinks wie die Gruppenlinks-Seite.
+        Die Filter entsprechen den Filtern der Gruppenlinks-Seite
+        (gemeinsame Funktion filter_gruppenlinks()).
+      parameters:
+        - name: q
+          in: query
+          description: Freitextsuche im Gruppennamen
+          schema:
+            type: string
+        - name: kategorie
+          in: query
+          description: ID der Kategorie
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Liste der passenden WhatsApp-Gruppenlinks
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GruppenlinkListe'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '400':
+          $ref: '#/components/responses/BadRequest'
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  # ----- Guides (Gizem) -----------------------------------------------
-  # /guides/: hier eintragen
 
 
   # ----- Profil (Amine) -----------------------------------------------
@@ -281,3 +292,68 @@ components:
           examples: ['HWR Berlin']
         studiengang:
           type: string          
+
+
+    # ----- Forum (Sophia) -----------------------------------------------
+    BeitragListe:
+      type: object
+      required: [anzahl, eintraege]
+      properties:
+        anzahl:
+          type: integer
+          minimum: 0
+        eintraege:
+          type: array
+          items:
+            $ref: '#/components/schemas/Beitrag'
+
+    Beitrag:
+      type: object
+      required: [id, text, kategorie, benutzername, erstellt_am, anzahl_antworten]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        text:
+          type: string
+        kategorie:
+          type: string
+        benutzername:
+          type: string
+        erstellt_am:
+          type: string
+          description: Erstellungszeitpunkt im ISO-8601-Format
+        anzahl_antworten:
+          type: integer
+          minimum: 0
+
+
+    # WhatsApp-Gruppenlinks-Schemas (Sophia)
+    GruppenlinkListe:
+      type: object
+      required: [anzahl, eintraege]
+      properties:
+        anzahl:
+          type: integer
+          minimum: 0
+        eintraege:
+          type: array
+          items:
+            $ref: '#/components/schemas/Gruppenlink'
+
+    Gruppenlink:
+      type: object
+      required: [id, name, link, kategorie]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        name:
+          type: string
+        link:
+          type: string
+          format: uri
+        kategorie:
+          type: string
