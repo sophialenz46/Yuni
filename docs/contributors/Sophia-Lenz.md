@@ -65,7 +65,7 @@ On the backend, I managed the related database tables (`beitrag`, `antwort`, `gr
 2. Search using one or multiple keywords in "Gruppen suchen..." or filter the groups by category.
 3. Click "Gruppe beitreten" to open the invitation link outside of Yuni.
 4. Under "WhatsApp-Gruppe teilen", enter a group name, provide an invitation link, select a category and click "Gruppe teilen". The new group appears in the overview.
-   - Invalid or duplicate WhatsApp invitation links are rejected with an error message.
+5. Invalid or duplicate WhatsApp invitation links are rejected with an error message.
 
 **3. Manage own contributions**
 
