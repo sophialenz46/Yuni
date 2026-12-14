@@ -14,9 +14,9 @@ Yuni provides a JSON API for programs that want to use the platform's data. All 
 |---|---|---|
 | `GET /api/angebote/` | Seynabou Mbaye | A mobile Yuni app or a Moodle extension that shows matching tutoring offers directly in the course of a module. |
 | `GET /api/guides/` | Gizem Söylemez | *in progress* |
-| `GET /api/forum` | Sophia Lenz | A mobile Yuni app that retrieves forum posts and displays questions and discussions without loading the HTML forum page. |
-| `GET /api/gruppenlinks` | Sophia Lenz | A mobile Yuni app or a university portal that retrieves and displays relevant WhatsApp group invitation links for students. |
-| `GET /api/profil` | Amine Özdemir | A mobile Yuni app that shows the name, username, university and study program of the logged-in person in its header after login, without loading the HTML profile page. |
+| `GET /api/forum/` | Sophia Lenz | A mobile Yuni app that retrieves forum posts and displays questions and discussions without loading the HTML forum page. |
+| `GET /api/gruppenlinks/` | Sophia Lenz | A mobile Yuni app or a university portal that retrieves and displays relevant WhatsApp group invitation links for students. |
+| `GET /api/profil/` | Amine Özdemir | A mobile Yuni app that shows the name, username, university and study program of the logged-in person in its header after login, without loading the HTML profile page. |
 
 ## Shared rules
 
