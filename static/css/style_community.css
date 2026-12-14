@@ -135,7 +135,7 @@
     position: absolute;
     right: 55px;
     top: 15px;
-    background-color: var(--color-accent1);
+    background-color: rgb(235, 130, 126) ;
     color: var(--color-background);
     padding: 4px 10px;
     border-radius: 10px;
@@ -180,7 +180,7 @@
 
 .community-nav a:hover,
 .community-nav a.active {
-    background: var(--color-accent1);
+    background: rgb(235, 130, 126) ;
 }
 
 .community-nav a.active {
@@ -212,7 +212,7 @@
 }
 
 .beitrag-detail > .kategorie {
-    background-color: var(--color-accent1);
+    background-color: rgb(235, 130, 126) ;
     color: var(--color-background);
     padding: 5px 10px;
     border-radius: 10px;
