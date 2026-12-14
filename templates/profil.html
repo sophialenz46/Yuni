@@ -176,8 +176,8 @@
 <div class="angebot-buttons">
     <details>
         <summary class="button-loeschen">Löschen</summary>
-        <p>Möchtest du diesen Beitrag wirklich löschen?</p>
-        <form method="post" action="{{ url_for('community.beitrag_loeschen', id=beitrag.id) }}">
+        <p>Möchtest du diese Antwort wirklich löschen?</p>
+        <form method="post" action="{{ url_for('community.antwort_loeschen', id=antwort.id) }}">
             {{ community_loeschen_form.hidden_tag() }}
             <input type="submit" value="Endgültig löschen" class="button-loeschen">
         </form>
