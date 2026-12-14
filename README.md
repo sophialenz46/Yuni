@@ -3,7 +3,7 @@
 
 # Test-Branch: DD-06 – Management and deletion of user-generated content
 
-This branch is used to investigate the different options of the Design Decision [DD-06: Management and deletion of user-generated content](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-06.md).
+This branch is maintained by [Sophia Lenz](https://github.com/sophialenz46/Yuni/blob/main/docs/contributors/Sophia-Lenz.md) and is used to investigate the different options of the Design Decision [DD-06: Management and deletion of user-generated content](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-06.md).
 
 The experiments were conducted without modifying the main branch or the original project database.
 
