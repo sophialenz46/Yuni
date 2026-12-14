@@ -3,7 +3,12 @@
 Yuni is a web platform for students that simplifies everyday academic life and promotes interaction between students.
 The platform provides a community area, tutoring offers and study guides for students.
 
-## Contributers
+## Contributors
+
+- [Amine Özdemir](./docs/contributors/Amine-Özdemir.md)
+- [Gizem Söylemez](./docs/contributors/Gizem-Söylemez.md)
+- [Seynabou Mbaye](./docs/contributors/Seynabou-Mbaye.md)
+- [Sophia Lenz](./docs/contributors/Sophia-Lenz.md)
 
 ## Installation and Launch of the Web Application
 
