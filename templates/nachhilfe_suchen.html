@@ -104,6 +104,20 @@
                             {% for angebot, tutor in angebote %}
                             <li>
                                 {# Angebotskarte #}
+                                {# Gizem - Stern zum favorisieren #}
+                                {%if angebot.benutzer_id != aktueller_benutzer.id%}
+                                {%if aktueller_benutzer.hat_angebot_favorisiert(angebot)%}
+                                 <form action="{{url_for('nachhilfe.angebot_entfavorisieren', id=angebot.id)}}" method="post">
+                                 {{favorit_form.csrf_token}}
+                                 <input type="submit" value="star" class="button-stern-voll">
+                                 </form>
+                                 {%else%}
+                                 <form action="{{url_for('nachhilfe.angebot_favorisieren', id = angebot.id)}}" method="post">
+                                 {{favorit_form.csrf_token}}
+                                 <input type="submit" value="star" class="button-stern">
+                                  </form>
+                                  {%endif%}
+                                  {%endif%}
                                 <h4>{{ angebot.titel }}</h4>
                                 {# Name und (falls nicht ausgeblendet) Studiengang #}
                                 <p class="tutor">{{ tutor.vorname }} {{ tutor.nachname }}{% if angebot.studiengang_anzeigen and angebot.studiengang %} · {{ angebot.studiengang.name }}{% endif %}</p>
