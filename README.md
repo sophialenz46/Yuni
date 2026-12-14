@@ -1,72 +1,72 @@
 > [!WARNING]
-> Test-Branch – dient ausschließlich als Nachweis für DD-12.
+> Test branch – serves exclusively as proof for DD-12.
 
-# Test-Branch: DD-12 – Account deactivation in addition to account deletion
+# Test branch: DD-12 – Account deactivation in addition to account deletion
 
-Dieser Branch dient zur Untersuchung der Option „Löschen und Deaktivieren“ der Design Decision [DD-12: Account deactivation in addition to account deletion](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-12.md).
+This branch was used to examine the option "Deletion and deactivation" of the design decision [DD-12: Account deactivation in addition to account deletion](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-12.md).
 
-Das Experiment wurde durchgeführt, ohne den Main-Branch zu verändern. Die Option „Nur Löschen“ ist auf dem Main-Branch umgesetzt.
+The experiment was carried out without changing the main branch. The option "Only deletion" is implemented on the main branch.
 
-## Umsetzung im Experiment
+## Implementation in the experiment
 
-- Spalte `aktiv` (Boolean) in der Tabelle `Benutzer` ergänzt
-- Neue Route `/einstellungen/deaktivieren`: Passwort prüfen, `aktiv = False` setzen, abmelden
-- Neuer Kasten „Konto deaktivieren“ auf der Einstellungsseite, „Konto löschen“ bleibt unverändert
-- Beim Anmelden wird ein deaktiviertes Konto wieder aktiviert
-- Im letzten Schritt werden beim Deaktivieren auch die eigenen Nachhilfeangebote ausgeblendet (`Angebot.aktiv = False`)
+- Added the column `aktiv` (Boolean) to the table `Benutzer`
+- New route `/einstellungen/deaktivieren`: check the password, set `aktiv = False`, log out
+- New box „Konto deaktivieren“ (deactivate account) on the settings page; „Konto löschen“ (delete account) stays unchanged
+- When logging in, a deactivated account is reactivated
+- In the last step, deactivating also hides the person's own tutoring offers (`Angebot.aktiv = False`)
 
-## Vorbereitung der Testumgebung
+## Preparing the test environment
 
-- Datenbank neu erstellt mit `flask init-db` und Beispieldaten geladen über `/insert/sample`
-- Mit dem Demo-Konto ein Nachhilfeangebot erstellt (die Beispieldaten enthalten für das Demo-Konto nur Forumsbeiträge, eine Antwort und einen Gruppenlink, aber kein Angebot)
-- Ein zweites Konto registriert, um die Seiten aus Sicht einer anderen Person zu prüfen
+- Recreated the database with `flask init-db` and loaded the sample data via `/insert/sample`
+- Created a tutoring offer with the demo account (the sample data only contains forum posts, a reply and a group link for the demo account, but no offer)
+- Registered a second account to check the pages from the perspective of another person
 
-## Test 1: Deaktivieren und Wieder-Aktivieren
+## Test 1: Deactivating and reactivating
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Konto auf der Einstellungsseite deaktivieren | Erfolgreich, Person wird abgemeldet |
-| Mit dem deaktivierten Konto erneut anmelden | Erfolgreich, Konto wird wieder aktiviert („Willkommen zurück“) |
+| Deactivate the account on the settings page | Successful, the person is logged out |
+| Log in again with the deactivated account | Successful, the account is reactivated („Willkommen zurück“ – welcome back) |
 
 
-## Test 2: Sichtbarkeit der Inhalte (ohne Ausblenden der Angebote)
+## Test 2: Visibility of content (without hiding the offers)
 
-Stand bis Commit `3fac203`. Die zweite Person öffnet nach dem Deaktivieren die Seiten.
+State up to commit `3fac203`. After the deactivation, the second person opens the pages.
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Nachhilfeangebote des deaktivierten Kontos in der Nachhilfe-Suche | Weiterhin sichtbar |
-| Forumsbeiträge des deaktivierten Kontos | Weiterhin sichtbar |
+| Tutoring offers of the deactivated account in the tutoring search | Still visible |
+| Forum posts of the deactivated account | Still visible |
 
 
-## Test 3: Angebote beim Deaktivieren mit ausblenden
+## Test 3: Hiding the offers on deactivation
 
-Stand ab Commit `6ec68e1`.
+State from commit `6ec68e1`.
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Nachhilfeangebote des deaktivierten Kontos in der Nachhilfe-Suche | Ausgeblendet, da die Suche nur Angebote mit `aktiv = True` zeigt |
-| Forumsbeiträge des deaktivierten Kontos | Weiterhin sichtbar |
-| Nach dem Wieder-Aktivieren durch Anmelden | Angebote bleiben ausgeblendet |
+| Tutoring offers of the deactivated account in the tutoring search | Hidden, since the search only shows offers with `aktiv = True` |
+| Forum posts of the deactivated account | Still visible |
+| After reactivating by logging in | Offers stay hidden |
 
-Alle Angebote beim Wieder-Aktivieren automatisch einzublenden wäre nicht korrekt: Auch Angebote, die die Person vorher selbst auf der Profilseite ausgeblendet hatte, würden dann wieder sichtbar, da beide Fälle dieselbe Spalte `aktiv` verwenden.
-
-
-## Forumsbeiträge, Antworten und Gruppenlinks
-
-Die Nachhilfeangebote dienten als stellvertretender Fall und haben gezeigt, dass das Ausblenden technisch funktioniert. Für Forumsbeiträge, Antworten und Gruppenlinks wurden stattdessen im Code die Stellen ermittelt, die denselben Filter auf den Status der erstellenden Person bräuchten:
-
-- mindestens 5 Abfragen in `community.py` (Forumübersicht, einzelner Beitrag, Antwort schreiben, Gruppenlinks)
-- Antwortlisten und Antwortzahlen in den Forum-Templates
+Automatically showing all offers again on reactivation would not be correct: offers that the person had hidden on the profile page before would then become visible again as well, since both cases use the same column `aktiv`.
 
 
-## Quellen
+## Forum posts, replies and group links
+
+The tutoring offers served as a representative case and showed that hiding works technically. For forum posts, replies and group links, the places in the code that would need the same filter on the status of the author were identified instead:
+
+- at least 5 queries in `community.py` (forum overview, single post, writing a reply, group links)
+- reply lists and reply counts in the forum templates
+
+
+## Sources
 
 - [Full-Stack Web Development – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html)
-- [Dozenten-Repository fswd-app](https://github.com/hwrberlin/fswd-app)
+- [Lecturer repository fswd-app](https://github.com/hwrberlin/fswd-app)
 
 ---
 
-Die Auswertung und der Vergleich der Optionen sowie die endgültige Entscheidung befinden sich in DD-12 auf dem Main-Branch.
+The evaluation and comparison of the options as well as the final decision are in DD-12 on the main branch.
 
-Dieser Branch bleibt ausschließlich als Nachweis (Proof) bestehen und wird nicht in `main` übernommen.
+This branch remains exclusively as proof and will not be merged into `main`.
