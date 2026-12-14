@@ -3,6 +3,8 @@
 Yuni is a web platform for students that simplifies everyday academic life and promotes interaction between students.
 The platform provides a community area, tutoring offers and study guides for students.
 
+## Contributers
+
 ## Installation and Launch of the Web Application
 
 
@@ -20,6 +22,7 @@ Yuni/
 ├── beispieldaten.py  # Sample data for the database
 ├── community.py      # Community area
 ├── db.py             # Database integration
+├── forms.py          # Form definitions and validation
 ├── guides.py         # Study guides area
 ├── konto.py          # User account management
 ├── nachhilfe.py      # Tutoring area
