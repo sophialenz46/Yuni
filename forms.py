@@ -19,17 +19,21 @@ class FavoritForm(FlaskForm):
 # Sophia
 # Formular zum Teilen von WhatsApp-Gruppen
 class GruppenTeilenForm(FlaskForm):
-    gruppenname = StringField(validators=[InputRequired()])
+    gruppenname = StringField(
+        validators=[InputRequired()]
+    )
     kategorie = SelectField(coerce=int, choices=[])
-    
-#Fehlermeldung bei inkorrekten Gruppenlinks
-    gruppenlink = StringField(validators=[
-        InputRequired(),
-        Regexp(
-            r'^https://chat\.whatsapp\.com/[A-Za-z0-9]+$',
-            message='Bitte gib einen gültigen WhatsApp-Einladungslink ein.'
-        )
-    ])
+
+    gruppenlink = StringField(
+        filters=[lambda x: x.strip() if x else x],
+        validators=[
+            InputRequired(),
+            Regexp(
+                r'^https://chat\.whatsapp\.com/[A-Za-z0-9]+/?(?:\?[^\s#]*)?$',
+                message='Bitte gib einen gültigen WhatsApp-Einladungslink ein.'
+            )
+        ]
+    )
 
 # Formular zum Erstellen von Forum-Fragen
 class FrageErstellenForm(FlaskForm):

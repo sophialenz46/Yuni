@@ -471,10 +471,12 @@ def gruppe_teilen():
 
         flash('Die Gruppe wurde erfolgreich geteilt.', 'success')
     elif request.method == 'POST':
-        for fehler in form.gruppenlink.errors:
-            flash(fehler, 'warning')
+        for feld, fehlerliste in form.errors.items():
+            for fehler in fehlerliste:
+                flash(f'{feld}: {fehler}', 'warning')
 
     return redirect(url_for('community.community_links'))
+
 
 # Eigenen WhatsApp-Gruppenlink löschen
 @bp.route('/community/gruppen/<int:id>/loeschen', methods=['POST'])
