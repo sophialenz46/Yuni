@@ -4,7 +4,7 @@
 
 Yuni provides a JSON API for programs that want to use the platform's data. All endpoints are only accessible to registered students of HWR Berlin.
 
-**Speciafication:** The complete description of all endpoints, parameters, and responses can be found in the OpenAPI file [`static/api/openapi.yaml`](../static/api/openapi.yaml). The running app serves it at `/static/api/openapi.yaml`. To view it in a readable form, paste its content into the [Swagger Editor](https://editor.swagger.io).
+**Specification:** The complete description of all endpoints, parameters, and responses can be found in the OpenAPI file [`static/api/openapi.yaml`](../static/api/openapi.yaml). The running app serves it at `/static/api/openapi.yaml`. To view it in a readable form, paste its content into the [Swagger Editor](https://editor.swagger.io).
 
 **Language:** Like the rest of Yuni, the API uses German field names, parameters and messages (e.g. `anzahl`, `Preis`, `"Nicht angemeldet"`). They are kept in German below so that the examples match the actual responses.
 
@@ -20,12 +20,13 @@ Yuni provides a JSON API for programs that want to use the platform's data. All 
 
 ## Shared rules
 
-- **Paths:** `/api/<ressource>/` for lists, `/api/<ressource>/<id>` for single entries; resources in plural and lower case.
+- **Paths:** `/api/<ressource>/` for lists, `/api/<ressource>/<id>` for single entries; resources in plural and lower case. Exception: `/api/profil` returns the single profile of the logged-in person and therefore has no trailing slash.
 - **Lists:** always `{"anzahl": …, "eintraege": [ … ]}`, for empty results `{"anzahl": 0, "eintraege": []}`.
 - **Errors:** always `{"title": …, "status": …, "detail": …}`, created with `api_error()` in [`api.py`](../api.py).
 - **Status codes:** 200 success · 400 invalid parameter · 401 not logged in · 404 not found.
 - **Authentication:** via the Yuni session. Protected endpoints use `@api_login_required` from [`api.py`](../api.py) and return 401 as JSON to guests instead of redirecting them to the login page.
 - **Field names:** German and in snake_case, as in the database (`titel`, `preis`, `erstellt_am`).
+- **Query parameters:** lower case (`q`, `kategorie`). Exception: `/api/angebote/` uses the same parameter names as the filter form of the search page (`Fachbereich`, `Studiengang`, `Modul`, `Lernformat`, `Preis`), because the HTML search and the API share the filter function `filter_angebote()` and therefore always return the same offers.
 
 ## Example requests
 
