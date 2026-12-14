@@ -9,7 +9,7 @@ This page lists the product rules that apply across all features of Yuni. All fe
 ## Access and Roles
 
 - Yuni has two roles: guests and logged-in students. There is no admin role ([DD-08](design-decisions/dd-08.md)).
-- Guests can only access the start page and the pages for login and registration. All other pages require login ([DD-08](design-decisions/dd-08.md)).
+- Guests can only access the start page, the pages for login and registration, and the imprint (Impressum). All other pages require login ([DD-08](design-decisions/dd-08.md)).
 - Only students with an HWR student email address (`@stud.hwr-berlin.de`) can register.
 - The university is fixed to HWR Berlin.
 
