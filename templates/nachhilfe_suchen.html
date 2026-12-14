@@ -68,9 +68,8 @@
                 <label for="Lernformat">Lernformat:</label>
                 <select name="Lernformat" id="Lernformat">
                     <option value="">Alle Formate</option>
-                    <option value="online"{% if request.args.get('Lernformat') == 'online' %}selected{% endif %}>Online</option>
-                    <option value="praesenz"{% if request.args.get('Lernformat') == 'praesenz' %}selected{% endif %}>In Präsenz</option>
-                    <option value="both"{% if request.args.get('Lernformat') == 'both' %}selected{% endif %}>Beide</option>
+                    <option value="online" {% if request.args.get('Lernformat') == 'online' %}selected{% endif %}>Online</option>
+                    <option value="praesenz" {% if request.args.get('Lernformat') == 'praesenz' %}selected{% endif %}>In Präsenz</option>
                 </select>
 
                 {# Preis #}
@@ -106,7 +105,8 @@
                             <li>
                                 {# Angebotskarte #}
                                 <h4>{{ angebot.titel }}</h4>
-                                <p>{{ tutor.vorname }} {{ tutor.nachname }}</p>
+                                {# Name und (falls nicht ausgeblendet) Studiengang #}
+                                <p class="tutor">{{ tutor.vorname }} {{ tutor.nachname }}{% if angebot.studiengang_anzeigen and angebot.studiengang %} · {{ angebot.studiengang.name }}{% endif %}</p>
                                 {% set fachbereich = angebot.fachbereich or (angebot.modul.fachbereich if angebot.modul else none) %}
                                 <ul class="eckdaten">
                                     <li>{{ '%.2f'|format(angebot.preis)|replace('.', ',') }} € / Std.</li>
