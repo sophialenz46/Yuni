@@ -128,7 +128,7 @@ def community_forum():
 
 
 # API: Forum-Beiträge als JSON abrufen
-@bp.route('/api/forum', methods=['GET'])
+@bp.route('/api/forum/', methods=['GET'])
 @api_login_required
 def api_forum():
 
@@ -356,7 +356,7 @@ def beitrag_entfavorisieren(id):
 # ===========
 
 # API für WhatsApp-Gruppenlinks
-@bp.route('/api/gruppenlinks', methods=['GET'])
+@bp.route('/api/gruppenlinks/', methods=['GET'])
 @api_login_required
 def api_gruppenlinks():
 

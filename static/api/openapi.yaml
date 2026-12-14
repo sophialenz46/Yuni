@@ -83,7 +83,7 @@ paths:
 
 
   # ----- Forum (Sophia) -----------------------------------------------
-  /forum:
+  /forum/:
     get:
       operationId: listForumBeitraege
       summary: Forum-Beiträge auflisten
@@ -116,7 +116,7 @@ paths:
           $ref: '#/components/responses/BadRequest'
 
   # ----- WhatsApp-Gruppenlinks (Sophia) -------------------------------
-  /gruppenlinks:
+  /gruppenlinks/:
     get:
       operationId: listGruppenlinks
       summary: WhatsApp-Gruppenlinks auflisten
