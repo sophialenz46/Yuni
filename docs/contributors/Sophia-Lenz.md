@@ -4,11 +4,11 @@
 
 ### Target grade
 
-Meine angestrebte Note liegt zwischen 1,0 und 1,3.
+My target grade is between 1.0 and 1.3.
 
 ### Personal goals
 
-Im Rahmen dieses Moduls möchte ich meine Kenntnisse in der Programmiersprache Python aufbauen und erweitern. Außerdem möchte ich lernen, Designentscheidungen fundiert und zielgerichtet zu treffen. Ein weiteres Ziel ist es, den sicheren Umgang mit GitHub zu erlernen, um das Tool später im Berufsalltag selbstständig und selbstbewusst einsetzen zu können. Darüber hinaus möchte ich ein besseres Verständnis für die Backend-Entwicklung von Websites gewinnen und nachvollziehen können, wie die technischen Prozesse im Hintergrund funktionieren.
+As part of this module, I aim to develop and expand my knowledge of the Python programming language. I also want to learn how to make well-informed and goal-oriented design decisions. Another objective is to become proficient in using GitHub so that I can use it independently and confidently in my future professional career. Furthermore, I would like to gain a deeper understanding of website backend development and learn how the underlying technical processes work.
 
 ---
 
@@ -37,13 +37,49 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-I owned the **Community feature (Forum + WhatsApp Groups)**.
+I was responsible for the design and implementation of the **Community feature (Forum + WhatsApp Groups)** in Yuni.
 
-My responsibilities included implementing the Community navigation, displaying and sharing WhatsApp groups, creating and answering forum questions, managing the related database tables (`beitrag`, `antwort`, `gruppe`), and providing the forum API.
+My responsibilities included developing the Community navigation, implementing functionality for browsing and sharing WhatsApp group links, and enabling students to create forum posts and reply to existing discussions. I also implemented search and category filtering to help students find relevant content.
 
-**Step-by-step walkthrough:**
+On the backend, I managed the related database tables (`beitrag`, `antwort`, `gruppe`) and developed two authenticated REST API endpoints for retrieving forum posts and WhatsApp group links. This included implementing JSON responses, query parameters, input validation, and consistent error handling.
 
-In progress 
+### Step-by-step walkthrough
+
+**Preparation**
+
+1. Start the app with `flask run` and open `http://127.0.0.1:5000/insert/sample` to load the sample data.
+2. Log in with the demo account: `demo@stud.hwr-berlin.de` / `demo1234`.
+3. Click "Community" in the navigation to access "Forum" and "WhatsApp-Gruppen".
+
+**1. Create and answer forum questions**
+
+1. Click "Forum". Under "Aktuelle Beiträge", posts are displayed newest first, including their category, reply count and relative creation time.
+2. Search for posts using "Beiträge suchen..." or filter them using "Nach Kategorie filtern:".
+3. Under "Stelle deine Frage", enter a question, select a category and click "Frage stellen". The new post appears in the overview.
+4. Click on a question to open its detail page, which displays the author, category and existing replies.
+5. Enter a reply under "Deine Antwort" and click "Antworten". Return via "Zurück zum Forum" and verify that the reply count has increased.
+
+**2. Search and share WhatsApp groups**
+
+1. Click "WhatsApp-Gruppen". Each group displays its name, category and invitation link.
+2. Search using one or multiple keywords in "Gruppen suchen..." or filter the groups by category.
+3. Click "Gruppe beitreten" to open the invitation link outside of Yuni.
+4. Under "WhatsApp-Gruppe teilen", enter a group name, provide an invitation link, select a category and click "Gruppe teilen". The new group appears in the overview.
+5. Invalid or duplicate WhatsApp invitation links are rejected with an error message.
+
+**3. Manage own contributions**
+
+1. Click "Mein Profil" to view your own forum posts ("Meine Beiträge"), replies ("Meine Antworten") and shared WhatsApp groups.
+2. Click "Beitrag ansehen" to open the corresponding forum discussion.
+3. Click "Löschen" on one of your contributions and confirm the deletion. Users can only delete their own contributions.
+
+**4. Community APIs (`GET /api/forum/` and `GET /api/gruppenlinks/`)**
+
+1. While logged in, open `http://127.0.0.1:5000/api/forum/` or `http://127.0.0.1:5000/api/gruppenlinks/`. Both endpoints return JSON in the form `{"anzahl": …, "eintraege": [ … ]}`.
+2. Test keyword search and category filtering, e.g., `/api/forum/?q=Prüfungen` or `/api/gruppenlinks/?kategorie=1`.
+3. An invalid category (`?kategorie=abc`) returns status `400`; without login (e.g., in a private window), both endpoints return status `401` in the shared error format `{"title": …, "status": …, "detail": …}`.
+
+Both endpoints are described in [`static/api/openapi.yaml`](../../static/api/openapi.yaml) and the [API documentation](../05-api.md).
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
@@ -65,6 +101,7 @@ In progress
 | Implement deletion of own forum posts, replies and WhatsApp group links, including ownership checks and confirmation dialogs | [7fcd99f](https://github.com/sophialenz46/Yuni/commit/7fcd99fd315df191bf2539b34b977c7a6fc1f2a4) | HWR – Flask Notebook, HWR – SQLAlchemy Notebook, [MDN – Window confirm()](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) |
 | Implement Forum API (`GET /api/forum`) with JSON responses and authentication | [9a7b0c3](https://github.com/sophialenz46/Yuni/commit/9a7b0c39e9f55d8202ae4bcbee27f4c1dc1570c9), [488e8f9](https://github.com/sophialenz46/Yuni/commit/488e8f944dac422050b68b9d8cd277297ec3710d), [1b67fa2](https://github.com/sophialenz46/Yuni/commit/1b67fa2837827af52d3ddd5ac546f8aad386718a) | Flask Documentation |
 | Implement WhatsApp group links API (`GET /api/gruppenlinks`) with JSON responses and authentication | [ab96a55](https://github.com/sophialenz46/Yuni/commit/ab96a5574b3561268acf8c2162285856a9b516c5), [4e94939](https://github.com/sophialenz46/Yuni/commit/4e9493933cc9cfb3c70a34e22e8bf56b4949e628), [51bf283](https://github.com/sophialenz46/Yuni/commit/51bf283145058496003bedca890875dcaf18be79) | Flask Documentation |
+| Document Forum and WhatsApp group links APIs, including OpenAPI specifications, example requests and error responses | [f4b2231](https://github.com/sophialenz46/Yuni/commit/f4b22319c82da304dd2e7c1e249ceceeb69a038f), [bf309a8](https://github.com/sophialenz46/Yuni/commit/bf309a8cd5e912c34ffd7f66f519d256361ed5b9), [9ee7215](https://github.com/sophialenz46/Yuni/commit/9ee7215ce2427e371c03bb543075103eda4d63db) , [d249321](https://github.com/sophialenz46/Yuni/commit/d2493218701cd173f869c909f80712953bc98037), [ba54846](https://github.com/sophialenz46/Yuni/commit/ba5484681be0f1087172e7e127f8a5c80eaf9423)| Flask Documentation |
 
 ---
 
@@ -104,3 +141,4 @@ I owned Portfolio **B** in our **4-person** team.
 | 02 | ChatGPT | Image Generation | `docs/product-discovery/`, `docs/assets/images/` | Used AI to generate two images for the product discovery documentation. [ChatGPT conversation](https://chatgpt.com/share/6b131ef9-88b0-83ed-9112-95d1be7d0322)<br><br>**Prompt:** Erstelle zwei Bilder anhand der vorgegebenen Vorlagen: eine Value Proposition Canvas basierend auf den Sticky Notes und ein Persona-Profil der Zielgruppe anhand der Yuni-Umfrage. Verwende ausschließlich die bereitgestellten Informationen und gestalte beide Bilder möglichst simpel und inhaltlich korrekt. |
 | 03 | ChatGPT | Comparing the latest version of the `db.py` file with the existing Entity-Relationship Diagram (ERD) | `02-data-model.md`| Used AI to assist with comparing the latest version of the `db.py` file with the existing Entity-Relationship Diagram (ERD), identifying changes made by team members, and determining which changes were not yet reflected in the ERD, without requesting code suggestions or modifications. [ChatGPT conversation](https://chatgpt.com/share/6b1d4a8a-4814-83eb-8852-a9cf2e3bca6c) <br><br>**Prompt:** Das ist die aktuellste Version meiner db.py, dadurch das meine Kommilitonen vieles verändert haben nach meinem letzten ERD stand weiss ich nicht mehr was alles verändert wurde. Kannst du für mich einmal überprüfen, welche Veränderungen in der aktuellen db.py noch nicht im ERD vorhanden sind. Aber bitte nur die Veränderungen nennen zwischen dem db.py und meinem aktuellen ERD, keinen Code Vorschlage oder ähnliches.|
 | 04 | ChatGPT | Used AI to create a table and and formatting links in markdown format | `dd-11.md`| Used AI to assist with creating a table and formatting links in Markdown for the project documentation. [ChatGPT conversation](https://chatgpt.com/share/6b1f1b7b-658c-83eb-b39e-4f765eebaa1c) <br><br>**Prompt:** Can you convert my notes on the advantages and disadvantages of different CSS organization approaches into a Markdown table and format the provided GitHub commit links and references as Markdown links?|
+| 05 | ChatGPT | Used AI to generate the Persona and Value Proposition Canvas picture in English | `Target Users + Problems`, `Solution Elements`| Used AI to translate the text in the picture Persona and Value Proposition Canvas to match the documentation language. [ChatGPT conversation](https://chatgpt.com/share/6b1fd1f1-2838-83eb-9577-b67c894ff177) <br><br>**Prompt:** Übersetze mir diese beiden Bilder einmal auf Englisch. Das Design der Bilder sowie der Inhalt sollen dabei identisch bleiben.|

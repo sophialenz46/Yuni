@@ -1,9 +1,4 @@
-> [!IMPORTANT]
-> Any text enclosed by `[ ]` are **placeholders**, including the opening and closing brackets.
->
-> You may delete this `!IMPORTANT` box.
-
-# Yuni
+<img src="../static/images/yuni_banner.jpg" alt="Yuni Logo" width="350">
 
 **Yuni** is a web app developed by students for students at HWR Berlin. It connects students seeking academic support with other students who want to share their knowledge and experiences.
 

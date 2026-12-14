@@ -3,18 +3,18 @@ info:
   title: Yuni API
   version: 1.0.0
   description: >
-    Maschinenlesbare Schnittstelle von Yuni, der Plattform für Studierende der HWR Berlin.
-    Alle Endpunkte liefern JSON und sind nur für angemeldete Studierende nutzbar.
+    Machine-readable interface of Yuni, the platform for students of HWR Berlin.
+    All endpoints return JSON and can only be used by logged-in students.
 servers:
   - url: /api
 
-# Gilt für alle Endpunkte: Anmeldung über die Session von Yuni
+#Applies to all endpoints: authentication via the Yuni session
 security:
   - sessionAuth: []
 
 paths:
   # ----- Guides (Gizem) -----------------------------------------------
-  # /guides/: hier eintragen
+  # /guides/: add here
 
 
 
@@ -22,54 +22,54 @@ paths:
 
 
 
-  # ----- Nachhilfe (Seynabou) -----------------------------------------
+  # ----- Tutoring (Seynabou) -----------------------------------------
     
   /angebote/:
     get:
         operationId: listAngebote
-        summary: Aktive Nachhilfeangebote auflisten
+        summary: List active tutoring offers
         description: >
-          Liefert dieselben aktiven Angebote wie die Seite "Nachhilfe suchen".
-          Die Filter entsprechen den Filtern der Suchseite (gemeinsame Funktion filter_angebote()).
+          Returns the same active offers as the page "Nachhilfe suchen" (search tutoring).
+          The filters are the same as on the search page (shared function filter_angebote()).
         parameters:
           - name: q
             in: query
-            description: Freitextsuche in Titel, Beschreibung und Modulname
+            description: Free-text search in title, description and module name
             schema:
               type: string
           - name: Fachbereich
             in: query
-            description: ID des Fachbereichs (auch über den Fachbereich des Moduls)
+            description: ID of the department (also matched via the department of the module)
             schema:
               type: integer
               minimum: 1
           - name: Studiengang
             in: query
-            description: ID des Studiengangs
+            description: ID of the study program
             schema:
               type: integer
               minimum: 1
           - name: Modul
             in: query
-            description: ID des Moduls
+            description: ID of the module
             schema:
               type: integer
               minimum: 1
           - name: Lernformat
             in: query
-            description: Angebote mit "both" werden bei beiden Werten mit ausgegeben
+            description: Offers with "both" are included for both values
             schema:
               type: string
               enum: [online, praesenz]
           - name: Preis
             in: query
-            description: Höchstpreis pro Stunde in Euro
+            description: Maximum price per hour in euros
             schema:
               type: number
               minimum: 0
         responses:
           '200':
-            description: Liste der passenden aktiven Angebote (neueste zuerst)
+            description: List of matching active offers (newest first)
             content:
               application/json:
                 schema:
@@ -83,29 +83,29 @@ paths:
 
 
   # ----- Forum (Sophia) -----------------------------------------------
-  /forum:
+  /forum/:
     get:
       operationId: listForumBeitraege
-      summary: Forum-Beiträge auflisten
+      summary: List forum posts
       description: >
-        Liefert dieselben Beiträge wie die Forum-Seite.
-        Die Filter entsprechen den Filtern der Forum-Seite
-        (gemeinsame Funktion filter_beitraege()).
+        Returns the same posts as the forum page.
+        The filters are the same as on the forum page
+        (shared function filter_beitraege()).
       parameters:
         - name: q
           in: query
-          description: Freitextsuche im Beitragstext
+          description: Free-text search in the post text
           schema:
             type: string
         - name: kategorie
           in: query
-          description: ID der Kategorie
+          description: ID of the category
           schema:
             type: integer
             minimum: 1
       responses:
         '200':
-          description: Liste der passenden Forum-Beiträge (neueste zuerst)
+          description: List of matching forum posts (newest first)
           content:
             application/json:
               schema:
@@ -115,30 +115,30 @@ paths:
         '400':
           $ref: '#/components/responses/BadRequest'
 
-  # ----- WhatsApp-Gruppenlinks (Sophia) -------------------------------
-  /gruppenlinks:
+  # ----- WhatsApp group links (Sophia) -------------------------------
+  /gruppenlinks/:
     get:
       operationId: listGruppenlinks
-      summary: WhatsApp-Gruppenlinks auflisten
+      summary: List WhatsApp group links
       description: >
-        Liefert dieselben Gruppenlinks wie die Gruppenlinks-Seite.
-        Die Filter entsprechen den Filtern der Gruppenlinks-Seite
-        (gemeinsame Funktion filter_gruppenlinks()).
+        Returns the same group links as the group links page.
+        The filters are the same as on the group links page
+        (shared function filter_gruppenlinks()).
       parameters:
         - name: q
           in: query
-          description: Freitextsuche im Gruppennamen
+          description: Free-text search in the group name
           schema:
             type: string
         - name: kategorie
           in: query
-          description: ID der Kategorie
+          description: ID of the category
           schema:
             type: integer
             minimum: 1
       responses:
         '200':
-          description: Liste der passenden WhatsApp-Gruppenlinks
+          description: List of matching WhatsApp group links
           content:
             application/json:
               schema:
@@ -150,17 +150,17 @@ paths:
 
 
 
-  # ----- Profil (Amine) -----------------------------------------------
+  # ----- Profile (Amine) -----------------------------------------------
   /profil:
     get:
       operationId: getProfil
-      summary: Profil der angemeldeten Person abrufen
+      summary: Get the profile of the logged-in person
       description: >
-        Liefert dieselben Angaben wie der Kopf der Profilseite.
-        Das Passwort (passwort_hash) wird nie ausgegeben.
+        Returns the same information as the header of the profile page.
+        The password (passwort_hash) is never returned.
       responses:
         '200':
-          description: Profil der angemeldeten Person
+          description: Profile of the logged-in person
           content:
             application/json:
               schema:
@@ -176,46 +176,46 @@ components:
       type: apiKey
       in: cookie
       name: session
-      description: Session-Cookie, das Flask nach dem Login auf der Website setzt
+      description: Session cookie that Flask sets after logging in on the website
 
   responses:
     BadRequest:
-      description: Ungültige Anfrage, z. B. ein Parameter mit falschem Wert
+      description: Invalid request, e.g. a parameter with an invalid value
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
     Unauthorized:
-      description: Nicht angemeldet
+      description: Not logged in
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
     NotFound:
-      description: Die angefragte Ressource existiert nicht
+      description: The requested resource does not exist
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
 
   schemas:
-    # Fehlerformat für alle Endpunkte
+    #Error format for all endpoints
     ErrorResponse:
       type: object
       required: [title, status]
       properties:
         title:
           type: string
-          examples: ['Unauthorized']
+          examples: ['Nicht angemeldet']
         status:
           type: integer
           examples: [401]
         detail:
           type: string
-          examples: ['Bitte melde dich an, um die API zu nutzen.']
+          examples: ['Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich.']
 
 
-    # ----- Nachhilfe (Seynabou) ---------------------------------------
+    # ----- Tutoring (Seynabou) ---------------------------------------
     AngebotListe:
       type: object
       required: [anzahl, eintraege]
@@ -245,14 +245,14 @@ components:
           enum: [online, praesenz, both]
         preis:
           type: number
-          description: Preis pro Stunde in Euro
+          description: Price per hour in euros
         modul:
           type: [string, 'null']
         fachbereich:
           type: [string, 'null']
         studiengang:
           type: [string, 'null']
-          description: null, wenn die anbietende Person ihren Studiengang ausgeblendet hat
+          description: null if the person offering has hidden their study program
         tutor:
           type: object
           required: [vorname, nachname, email]
@@ -269,7 +269,7 @@ components:
           format: date-time
 
 
-    # ----- Profil (Amine) -----------------------------------------------
+    # ----- Profile (Amine) -----------------------------------------------
     Profil:
       type: object
       required: [id, benutzername, vorname, nachname, email, hochschule, studiengang]
@@ -291,7 +291,7 @@ components:
           type: string
           examples: ['HWR Berlin']
         studiengang:
-          type: string          
+          type: string
 
 
     # ----- Forum (Sophia) -----------------------------------------------
@@ -323,13 +323,13 @@ components:
           type: string
         erstellt_am:
           type: string
-          description: Erstellungszeitpunkt im ISO-8601-Format
+          description: Creation time in ISO 8601 format
         anzahl_antworten:
           type: integer
           minimum: 0
 
 
-    # WhatsApp-Gruppenlinks-Schemas (Sophia)
+    #WhatsApp group links (Sophia)
     GruppenlinkListe:
       type: object
       required: [anzahl, eintraege]

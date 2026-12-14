@@ -1,27 +1,20 @@
 # Design Challenge
 
-## Ideenfindung
+## Ideation
 
-Im Rahmen der Vorlesung wurden verschiedene Projektideen
-für eine zweiseitige Plattform gesammelt und diskutiert:
+As part of the course, various project ideas for a two-sided platform were collected and discussed:
 
-- Study Match – gegenseitige Lernunterstützung
-- Austausch von Lernnotizen
-- CampusMarket – Marktplatz für Studierende
-- ProjectPartner – Teampartner für Studienprojekte
-- Vermittlung von Sprachpartnern
+- Study Match – peer-to-peer learning support
+- Sharing study notes
+- CampusMarket – marketplace for students
+- ProjectPartner – finding teammates for academic projects
+- Language partner matching
 
-Aufgrund eigener Erfahrungen im Studienalltag entschieden
-wir uns für die Idee „Study Match“. Im weiteren Verlauf
-erweiterten wir das Konzept um studentische Vernetzung
-und Orientierung im Studium. Daraus entstand Yuni.
+Based on our own experiences in everyday student life, we decided to pursue the “Study Match” idea. As the project progressed, we expanded the concept to include student networking and academic guidance. This led to the creation of Yuni.
 
 ## Design Challenge
 
-**Wie können wir Studierenden der HWR Berlin den Zugang
-zu Lernunterstützung, studienrelevanten Informationen
-und studentischer Vernetzung erleichtern?**
+**How might we make it easier for students at HWR Berlin to access learning support, study-related information, and opportunities to connect with fellow students?**
 
-Zur Untersuchung der ursprünglichen Problemannahmen
-wurde eine Online-Umfrage durchgeführt, die unter
-[Tests](04-tests.md) dokumentiert ist.
+To investigate the initial problem assumptions, an online survey was conducted, which is documented under
+[Tests](04-tests.md).

@@ -4,13 +4,13 @@
 
 ## Overview
 
-Das Datenmodell von Yuni bildet die Grundlage für den Informationsaustausch und die Vernetzung von Studierenden. In der relationalen Datenbank werden Benutzerkonten, Studiengänge, Module, Fachbereiche, Kategorien, Beiträge, Antworten, Gruppenlinks, Nachhilfeangebote, Studienguides und Favoriten gespeichert. Die einzelnen Tabellen werden über Primär- und Fremdschlüssel miteinander verknüpft.
+Yuni’s data model provides the foundation for information sharing and student networking. The relational database stores user accounts, degree programs, modules, departments, categories, posts, replies, group links, tutoring offers, study guides, and favorites. The individual tables are linked through primary and foreign keys.
 
-Die Entwicklung des Datenmodells erfolgte entsprechend dem Prinzip des Vertical Feature Ownership. Jedes Gruppenmitglied war für die Modellierung und Implementierung der für sein jeweiliges Feature erforderlichen Tabellen verantwortlich. Diese wurden anschließend zu einem gemeinsamen Datenmodell zusammengeführt.
+The data model was developed according to the principle of Vertical Feature Ownership. Each team member was responsible for modeling and implementing the tables required for their respective feature. These tables were subsequently integrated into a shared data model.
 
 ## Entity-Relationship Diagram
 
-Das folgende Entity-Relationship-Diagramm (ERD) visualisiert die Struktur der Datenbank und stellt die Entitäten, ihre Attribute, Primär- und Fremdschlüssel sowie die Beziehungen zwischen den Entitäten dar.
+The following Entity-Relationship Diagram (ERD) visualizes the database structure and illustrates the entities, their attributes, primary and foreign keys, as well as the relationships between the entities.
 
 ```mermaid 
 
@@ -159,24 +159,23 @@ direction TB
 
 
 ## Entities and Relationships
+The **Benutzer (User) entity** represents registered students. Since students can both seek and offer support, the data model does not distinguish between two fixed user roles. Instead, the same users can participate on both the supply side and the demand side.
 
-Die **Entität Benutzer** repräsentiert die registrierten Studierenden. Da Studierende sowohl Unterstützung suchen als auch selbst anbieten können, wird im Datenmodell nicht zwischen zwei festen Benutzerrollen unterschieden. Stattdessen können dieselben Benutzer sowohl auf der Angebots- als auch auf der Nachfrageseite agieren.
+The **Beitrag (Post) and Antwort (Reply) entities** facilitate peer-to-peer information sharing within the community forum. Students can ask questions, share their knowledge with others, and support each other with study-related matters.
 
-Die **Entitäten Beitrag und Antwort** ermöglichen den gegenseitigen Informationsaustausch im Fragenforum. Studierende können Fragen stellen, ihr Wissen mit anderen teilen und sich gegenseitig bei studienbezogenen Anliegen unterstützen.
+The **Kategorie (Category) entity** is used to classify posts and group links by topic. The shared use of categories across different functional areas makes it easier to find relevant content.
 
-Die **Entität Kategorie** dient der thematischen Zuordnung von Beiträgen und Gruppenlinks. Durch die gemeinsame Verwendung von Kategorien in verschiedenen Funktionsbereichen wird das Auffinden relevanter Inhalte erleichtert.
+The **GruppenLink (Group Link) entity** allows students to share links to external WhatsApp groups, thereby promoting student networking. The actual communication within these groups takes place outside Yuni. The uniqueness constraint on group links prevents identical links from being stored multiple times.
 
-Über die **Entität GruppenLink** können Studierende Links zu externen WhatsApp-Gruppen bereitstellen und dadurch die Vernetzung untereinander fördern. Die eigentliche Kommunikation innerhalb dieser Gruppen findet außerhalb von Yuni statt. Die Eindeutigkeit der Gruppenlinks verhindert das mehrfache Speichern identischer Links.
+The **Studiengang (Degree Program) and Modul (Module) entities** enable the academic classification of tutoring offers and support students in finding suitable offers through targeted searches. The degree program also serves to associate users with their respective degree programs.
 
-Die **Entitäten Studiengang und Modul** ermöglichen die fachliche Einordnung von Nachhilfeangeboten und unterstützen Studierende bei der gezielten Suche nach passenden Angeboten. Der Studiengang dient zusätzlich der Zuordnung von Benutzern zu ihrem jeweiligen Studiengang.
+The **Fachbereich (Department) entity** is used to group modules and tutoring offers by academic subject area. The optional association of a module or tutoring offer with a department enables structured classification according to academic focus areas. This allows tutoring offers to be assigned to a broader subject area independently of a specific degree program or module.
 
-Die **Entität Fachbereich** dient der fachlichen Gruppierung von Modulen und Nachhilfeangeboten. Durch die optionale Zuordnung eines Moduls oder eines Nachhilfeangebots zu einem Fachbereich wird eine strukturierte Einteilung nach fachlichen Schwerpunkten ermöglicht. Dadurch können Nachhilfeangebote auch unabhängig von einem konkreten Studiengang oder Modul einem übergeordneten Fachbereich zugeordnet werden.
+The **Angebot (Offer) entity** represents tutoring offers provided by students. The supply side is represented by the creation of tutoring offers, while the demand side is addressed through searching, filtering, and saving existing offers as favorites. No separate entity for tutoring requests is included. The optional association with a module, degree program, and department also enables interdisciplinary tutoring offers.
 
-Die **Entität Angebot** repräsentiert die von Studierenden bereitgestellten Nachhilfeangebote. Die Angebotsseite wird durch das Erstellen von Nachhilfeangeboten abgebildet, während die Nachfrageseite durch das Suchen, Filtern und Favorisieren bestehender Angebote berücksichtigt wird. Auf eine separate Entität für Nachhilfegesuche wird verzichtet. Die optionale Zuordnung zu einem Modul, einem Studiengang und einem Fachbereich ermöglicht auch fachübergreifende Angebote.
+The **Guide (Guide), GuideAbschnitt (Guide Section), and GuidePunkt (Guide Item) entities** provide structured information for different stages of academic studies. By dividing a study guide into sections and individual bullet points, content can be organized clearly and maintained independently. Additionally, PDF files are available for download.
 
-Die **Entitäten Guide, GuideAbschnitt und GuidePunkt** dienen der Bereitstellung strukturierter Informationen zu verschiedenen Studienphasen. Durch die Unterteilung eines Studienguides in Abschnitte und einzelne Stichpunkte können Inhalte übersichtlich organisiert und unabhängig voneinander gepflegt werden. Ergänzend stehen PDF-Dateien zum Download zur Verfügung.
-
-Die **assoziativen Entitäten benutzer_gruppenLink, benutzer_angebot und benutzer_beitrag** ermöglichen das Speichern von Favoriten. Dadurch können Studierende relevante Inhalte für einen späteren Zugriff vormerken. Die Verwendung separater Verbindungstabellen ermöglicht eine benutzerbezogene Verwaltung der Favoriten. Zusammengesetzte Primärschlüssel verhindern, dass derselbe Inhalt von einem Benutzer mehrfach als Favorit gespeichert wird. 
+The **associative entities benutzer_gruppenLink, benutzer_angebot, and benutzer_beitrag** enable users to save favorites. This allows students to bookmark relevant content for later access. The use of separate junction tables enables user-specific management of favorites. Composite primary keys prevent the same content from being saved as a favorite multiple times by the same user.
 
 
 ## Related Design Decisions
