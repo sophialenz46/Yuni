@@ -205,26 +205,24 @@
     {% endif %}
 
     {% for gruppe in aktueller_benutzer.gruppenLinks %}
-    <div class="community-eintrag">
-        <h3>{{ gruppe.name }}</h3>
-        <p>{{ gruppe.kategorie.name }}</p>
+    <div class="angebot-eintrag">
 
-        <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
-            Gruppe öffnen
-        </a>
-<details>
-    <summary class="button-loeschen">Löschen</summary>
+        <div class="angebot-infos">
+            <h3>{{ gruppe.name }}</h3>
+            <p>{{ gruppe.kategorie.name }}</p>
 
-    <p>Möchtest du diesen Gruppenlink wirklich dauerhaft löschen?</p>
+            <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
+                Gruppe öffnen
+            </a>
+        </div>
 
-    <form method="post"
-          action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}">
-        {{ community_loeschen_form.hidden_tag() }}
-        <button type="submit" class="button-loeschen">
-            Endgültig löschen
-        </button>
-    </form>
-</details>
+        <div class="angebot-buttons">
+            <form method="post" action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}">
+                {{ community_loeschen_form.hidden_tag() }}
+                <input type="submit" value="Löschen" class="button-loeschen">
+            </form>
+        </div>
+
     </div>
     {% endfor %}
 
