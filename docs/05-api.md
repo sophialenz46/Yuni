@@ -13,7 +13,7 @@ Yuni provides a JSON API for programs that want to use the platform's data. All 
 | Endpoint | Responsible | Who uses it as a machine client? |
 |---|---|---|
 | `GET /api/angebote/` | Seynabou Mbaye | A mobile Yuni app or a Moodle extension that shows matching tutoring offers directly in the course of a module. |
-| `GET /api/guides/` | Gizem Söylemez | *in progress* |
+| `GET /api/guides/` | Gizem Söylemez | A mobile Yuni app or a website of the university that shows the study guides by phase without loading the HTML pages. |
 | `GET /api/forum/` | Sophia Lenz | A mobile Yuni app that retrieves forum posts and displays questions and discussions without loading the HTML forum page. |
 | `GET /api/gruppenlinks/` | Sophia Lenz | A mobile Yuni app or a university portal that retrieves and displays relevant WhatsApp group invitation links for students. |
 | `GET /api/profil` | Amine Özdemir | A mobile Yuni app that shows the name, username, university and study program of the logged-in person in its header after login, without loading the HTML profile page. |
@@ -62,16 +62,11 @@ The API uses the Yuni session. For requests with `curl`, you therefore need the 
 | Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/gruppenlinks/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
+### `GET /api/guides/`
 
-
-
-
-
-
-
-
-
-
-
+| Case | Request | Response |
+|---|---|---|
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/guides/"` | `200` · `{"anzahl": 4, "eintraege": [{"id": 1, "phase": "Studienstart", "titel": "Ersti-Guide, …"}]}` |
+| Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/guides/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
 On macOS and Linux, the command is `curl` instead of `curl.exe`.
