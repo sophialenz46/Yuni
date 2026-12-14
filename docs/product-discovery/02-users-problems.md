@@ -1,25 +1,22 @@
 # Target Users + Problems
 
-## Zielgruppe
+## Target Audience
 
-Die primäre Zielgruppe von Yuni sind Studierende der Hochschule für Wirtschaft und Recht Berlin (HWR Berlin) aller Semester.
+Yuni’s primary target audience consists of students of all semesters at the Berlin School of Economics and Law (HWR Berlin).
 
-## Kernprobleme
+## Key Problems
+The Product Discovery identified three key problem areas:
 
-Aus der Product Discovery ergeben sich drei zentrale Problembereiche:
+- Difficulties in finding suitable and affordable learning support
+- Lack of an overview of student groups and available opportunities
+- Lack of guidance on study-related topics
 
-- Schwierigkeiten bei der Suche nach passender und 
-  bezahlbarer Lernunterstützung
-- Fehlender Überblick über studentische Gruppen 
-  und Angebote
-- Fehlende Orientierung bei studienrelevanten Themen
-
-Die zugrunde liegenden Umfrageergebnisse sind unter [Tests](04-tests.md) dokumentiert.
+The underlying survey results are documented under [Tests](04-tests.md).
 
 ## Persona
 
-Die folgende Persona veranschaulicht typische Ziele und Herausforderungen der Zielgruppe.
+The following persona illustrates typical goals and challenges of the target audience.
 
 ![Yuni Persona](../assets/images/Yuni_Persona.png)
 
-*Abbildung: Fiktive Persona auf Grundlage der Discovery-Erkenntnisse. Die persönlichen Angaben dienen der Veranschaulichung.*
+*Figure: Fictional persona based on the Product Discovery findings. Personal details are provided for illustrative purposes.*
