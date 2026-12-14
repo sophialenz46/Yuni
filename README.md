@@ -52,8 +52,17 @@ This option is based on the Hard Delete and Soft Delete experiments. The combina
 - [Full-Stack Web Development – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html)
 - [SQLAlchemy Documentation – Cascade Delete](https://docs.sqlalchemy.org/en/20/orm/cascades.html#delete)
 
+## Commit References
+
+- [Define the problem statement for DD-06](https://github.com/sophialenz46/Yuni/commit/38ff58dbc466af0903eebf4aa62eb8d839499d31)
+- [Remove irrelevant sample data for DD-06](https://github.com/sophialenz46/Yuni/commit/f07f78e9c386ca1c788e2448f2b937c6a81232a6)
+- [Configure a separate test database for DD-06](https://github.com/sophialenz46/Yuni/commit/60488764131f4a563a0b3431833dccee06acd204)
+- [Add relevant test data for DD-06](https://github.com/sophialenz46/Yuni/commit/870f6be9d3f55f589acaa19da301ee958afab20f)
+- [Test cascade deletion of forum posts and replies](https://github.com/sophialenz46/Yuni/commit/cc164ea61e7946ab93de8319146666ab7015442a)
+- [Implement and test soft deletion](https://github.com/sophialenz46/Yuni/commit/4cd05cdbddceb853daa39c5c1212eaf0cd778353)
+- [Document the DD-06 test branch](https://github.com/sophialenz46/Yuni/commit/6769e73a74f88fd90346d61adb3321357d99a5f8)
+  
 ---
 
 The evaluation and comparison of the options, as well as the final decision, are documented in DD-06 on the main branch.
-
 This branch is retained exclusively as evidence (Proof) and will not be merged into`main`.
