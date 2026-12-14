@@ -173,15 +173,16 @@
     {% for antwort in aktueller_benutzer.antworten %}
     <div class="angebot-eintrag">
 
-        <div class="angebot-infos">
-            <h3>{{ antwort.text }}</h3>
-            <p>Antwort auf: {{ antwort.beitrag.text }}</p>
-            <p>{{ antwort.erstellt_am.strftime('%d.%m.%Y') }}</p>
-
-            <a href="{{ url_for('community.forum_beitrag', id=antwort.beitrag_id) }}">
-                Beitrag ansehen
-            </a>
-        </div>
+<div class="angebot-buttons">
+    <details>
+        <summary class="button-loeschen">Löschen</summary>
+        <p>Möchtest du diesen Beitrag wirklich löschen?</p>
+        <form method="post" action="{{ url_for('community.beitrag_loeschen', id=beitrag.id) }}">
+            {{ community_loeschen_form.hidden_tag() }}
+            <input type="submit" value="Endgültig löschen" class="button-loeschen">
+        </form>
+    </details>
+</div>
 
         <div class="angebot-buttons">
             <form method="post" action="{{ url_for('community.antwort_loeschen', id=antwort.id) }}">
