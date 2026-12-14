@@ -158,7 +158,6 @@
 
 .faq form {
     float: right;
-    margin: 0;
 }
 
 /* Community-Navigation */
@@ -217,4 +216,8 @@
     color: var(--color-background);
     padding: 5px 10px;
     border-radius: 10px;
+}
+
+.gruppe form {
+    float: right;
 }
