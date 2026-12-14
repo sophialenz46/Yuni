@@ -30,12 +30,12 @@
 <!-- Gizem -->
 <!-- Meine Favoriten-->
 <div class="profil-box">
-    <h2> <span class="herzsymbol">&hearts;</span> Meine Favoriten &amp; gemerkte Einträge</h2>
+    <h2>Meine Favoriten &amp; gemerkte Einträge</h2>
     {% if not aktueller_benutzer.favoriten_angebote
     and not aktueller_benutzer.favoriten_beitraege
     and not aktueller_benutzer.favoriten_gruppenLinks %}
     <p class="leerzustand">Noch keine Favoriten hinzugefügt. Klicke bei Angeboten, Community-Beiträgen oder Gruppen auf
-        das Herz-Symbol, um sie hier zu speichern.
+        das Stern-Symbol, um sie hier zu speichern.
     </p>
     {%endif%}
 <!--Schleife für Angebote-->
@@ -43,6 +43,9 @@
     <div class="angebot-eintrag">
     <div class="angebot-infos">
     <h3>{{angebot.titel}}</h3>
+    <a href="{{ url_for('nachhilfe.nachhilfe_suchen') }}">
+        Zur Nachhilfesuche
+    </a>
     </div>
     <form action="{{url_for('nachhilfe.angebot_entfavorisieren', id=angebot.id )}}" method="post">
         {{favorit_form.csrf_token}}
