@@ -60,8 +60,9 @@ def nachhilfe_suchen():
     fachbereiche = db.session.execute(db.select(Fachbereich).order_by(Fachbereich.name)).scalars().all()
     studiengaenge = db.session.execute(db.select(Studiengang).order_by(Studiengang.name)).scalars().all()
     module = db.session.execute(db.select(Modul).order_by(Modul.name)).scalars().all()
+    favorit_form=FavoritForm()
     return render_template('nachhilfe_suchen.html', angebote=angebote, anzahl=len(angebote),
-                           fachbereiche=fachbereiche, studiengaenge=studiengaenge, module=module, aktueller_benutzer=aktueller_benutzer())
+                           fachbereiche=fachbereiche, studiengaenge=studiengaenge, module=module, favorit_form = favorit_form, aktueller_benutzer=aktueller_benutzer())
 
 
 # ----- NACHHILFE SUCHEN -----------------------------
