@@ -4,12 +4,13 @@
 
 ### Target grade
 
-Meine angestrebte Note liegt zwischen 1,0 und 1,3. 
+My target grade is between 1.0 and 1.3.
 
 ### Personal goals
 
-Meine persönlichen Lernziele im Rahmen dieses Moduls umfassen insbesondere die Vertiefung meiner bisherigen Python-Kenntnisse sowie den Ausbau meines Verständnisses für Backend-Prozesse bei der Entwicklung von Webanwendungen. 
-Darüber hinaus möchte ich mein Verständnis für das Zusammenspiel zwischen Frontend und Backend erweitern. Ebenso möchte ich meine Kenntnisse im Umgang mit Git und GitHub vertiefen, um mehr Sicherheit bei der gemeinsamen Programmierarbeit in Teams zu gewinnen und mich besser auf die Zusammenarbeit in Entwicklungsteams im späteren Berufsleben vorzubereiten.
+My personal lerning goals for this module include, in particular, deepening my existing knowledge of Python and expanding my understanding of backend processes in web application development. 
+
+In addition, I would like to broaden my understanding of the interaction between front-end and back-end systems. I also want to deepen my knowledge of Git and GitHub to gain more confidence when collaborating on programming projects in teams and to better prepare myself for working in development teams later in my career.
 
 ---
 
@@ -70,3 +71,14 @@ I owned Portfolio **C** in our **4-person** team.
 |Monitor code integration|Keep main runnable while all members commit directly to main; detect and resolve any (merge-) conflicts.|_**18.11.:**_ I proposed working rules for committing directly to main in our team meeting: 1. pull before starting work, 2. announce changes to shared files (app.py, db.py, requirements.txt, base.html, style.css) beforehand and confirm once pushed, 3. start the app and check that all pages load before every push, 4. always keep commit messages clear and understandable.|
 
 ---
+
+## Design Decisions that I led
+
+- [07: Language of application](../design-decisions/dd-07.md)
+- [13: Shared design rules - central variables and rules or values per page](../design-decisions/dd-13.md)
+
+---
+
+## AI Directory
+| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+| :-- | :-- | :-- | :-- | :-- |
