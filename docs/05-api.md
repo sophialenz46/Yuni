@@ -46,22 +46,21 @@ The API uses the Yuni session. For requests with `curl`, you therefore need the 
 | Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/profil"` | `200` · `{"id": 1, "benutzername": "demo", "vorname": "Max", "nachname": "Mustermann", "email": "demo@stud.hwr-berlin.de", "hochschule": "HWR Berlin", "studiengang": "Wirtschaftsinformatik"}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/profil"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
-### `GET /api/forum`
+### `GET /api/forum/`
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum?q=Klausur"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "text": "Wie bereitet ihr euch auf die Klausur vor?", "kategorie": "Studium", "benutzername": "demo", "erstellt_am": "2026-12-14T10:00:00", "anzahl_antworten": 2}]}` |
-| Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Der Wert für \"kategorie\" ist ungültig."}` |
-| Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/forum"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum/?q=Klausur"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "text": "Wie bereitet ihr euch auf die Klausur vor?", "kategorie": "Studium", "benutzername": "demo", "erstellt_am": "2026-12-14T10:00:00", "anzahl_antworten": 2}]}` |
+| Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum/?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
+| Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/forum/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
-### `GET /api/gruppenlinks`
+### `GET /api/gruppenlinks/`
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik", "link": "https://chat.whatsapp.com/BEISPIEL", "kategorie": "Studiengang"}]}` |
-| Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
-| Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/gruppenlinks"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
-
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik", "link": "https://chat.whatsapp.com/BEISPIEL", "kategorie": "Studiengang"}]}` |
+| Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
+| Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/gruppenlinks/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
 
 
