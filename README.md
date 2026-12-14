@@ -1,4 +1,4 @@
-<img src="static/images/yuni_banner.jpg" alt="Yuni Logo" width="350">
+<img src="static/images/yuni_banner.jpg" alt="Yuni Logo" width="250">
 
 Yuni is a web platform for students that simplifies everyday academic life and promotes interaction between students.
 The platform provides a community area, tutoring offers and study guides for students.
