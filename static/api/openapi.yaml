@@ -14,14 +14,23 @@ security:
 
 paths:
   # ----- Guides (Gizem) -----------------------------------------------
-  # /guides/: add here
 
-
-
-
-
-
-
+  /guides/:
+    get:
+      operationId: listGuides
+      summary: List study guides
+      description: >
+        Returns all study guides, sorted by ID. 
+      responses:
+        '200':
+          description: List of all guides
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuideListe'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      
   # ----- Tutoring (Seynabou) -----------------------------------------
     
   /angebote/:
@@ -356,4 +365,36 @@ components:
           type: string
           format: uri
         kategorie:
+          type: string
+
+    #Study guides (Gizem)
+    GuideListe:
+      type: object
+      required: [anzahl, eintraege]
+      properties:
+        anzahl:
+          type: integer
+          minimum: 0
+        eintraege:
+          type: array
+          items:
+            $ref: '#/components/schemas/Guide'
+
+    Guide:
+      type: object
+      required: [id, phase, titel, beschreibung, text, pdf_datei]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          readOnly: true
+        phase:
+          type: string
+        titel:
+          type: string
+        beschreibung:
+          type: string
+        text: 
+          type: string
+        pdf_datei:
           type: string
