@@ -1,16 +1,16 @@
 > [!WARNING]
-> **Veralteter Test-Branch**
+> **Outdated test branch**
 
-# Test-Branch: DD-02 – Kontakt über Microsoft Teams (Option 4)
+# Test-Branch: DD-02 – Contact via Microsoft Teams (Option 4)
 
-Dieser Branch diente als Test für **Option 4 „Link to an external chat (Microsoft Teams)“**
-der Design Decision
+This branch served as a test for **Option 4 "Link to an external chat (Microsoft Teams)"**
+of Design Decision
 [DD-02: How to contact tutors](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-02.md).
 
-Der Chat bezieht sich auf die Kontaktaufnahme von Studierenden an die Tutoren. Es sollte geprüft werden, ob Studierende chatten können, **ohne dass wir selbst einen Chat programmieren**. Da die HWR Berlin allen Studierenden Microsoft Teams bereitstellt, wurde ein Link getestet, der direkt einen Teams-Chat mit der anbietenden Person öffnen soll.
+The chat refers to students contacting tutors. The goal was to test whether students can chat **without us having to program a chat ourselves**. Since HWR Berlin provides Microsoft Teams to all students, a link was tested that is intended to directly open a Teams chat with the person offering tutoring.
 
-Die Option sollte ausprobiert werden, **ohne `main` zu verändern**. Testdaten und der
-Teams-Link sollten nicht im eigentlichen Projekt landen, solange nicht klar ist, ob die
-Option übernommen wird.
+The option was meant to be tried out **without modifying `main`**. Test data and the
+Teams link should not end up in the actual project until it is clear whether the
+option will be adopted.
 
-Der Branch bleibt nur als **Nachweis (Proof)** für DD-02 bestehen.
+This branch remains solely as **proof** for DD-02.
