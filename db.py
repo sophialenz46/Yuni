@@ -5,7 +5,6 @@ from sqlalchemy import orm
 from datetime import datetime
 from flask.cli import with_appcontext
 
-
 db = SQLAlchemy()
 
 #Tabelle Beitrag 
@@ -243,7 +242,7 @@ def init():
 
 def insert_sample():
 
-    from beispieldaten import insert_base_data, insert_community, insert_guides
+    from beispieldaten import insert_base_data, insert_community, insert_guides, insert_nachhilfe
 
     #Verbindungstabellen löschen
     db.session.execute(db.delete(benutzer_gruppenLink))
@@ -272,6 +271,6 @@ def insert_sample():
     insert_base_data()
     insert_community()
     insert_guides()
-    
+    insert_nachhilfe()   
     #Alle Änderungen speichern
     db.session.commit()
