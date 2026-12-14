@@ -140,12 +140,20 @@
     <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
         Beitrag ansehen
     </a>
+    <details>
+    <summary class="button-loeschen">Löschen</summary>
+
+    <p>Möchtest du diesen Beitrag und alle zugehörigen
+       Antworten wirklich dauerhaft löschen?</p>
+
     <form method="post"
-      action="{{ url_for('community.beitrag_loeschen', id=beitrag.id) }}"
-      onsubmit="return confirm('Möchtest du diesen Beitrag und alle zugehörigen Antworten wirklich dauerhaft löschen?');">
-    {{ community_loeschen_form.hidden_tag() }}
-    <button type="submit" class="button-loeschen">Löschen</button>
-</form>
+          action="{{ url_for('community.beitrag_loeschen', id=beitrag.id) }}">
+        {{ community_loeschen_form.hidden_tag() }}
+        <button type="submit" class="button-loeschen">
+            Endgültig löschen
+        </button>
+    </form>
+</details>
 </div>
     {% endfor %}
 </div>
@@ -169,12 +177,19 @@
         <a href="{{ url_for('community.forum_beitrag', id=antwort.beitrag_id) }}">
             Beitrag ansehen
         </a>
-<form method="post"
-      action="{{ url_for('community.antwort_loeschen', id=antwort.id) }}"
-      onsubmit="return confirm('Möchtest du diese Antwort wirklich dauerhaft löschen?');">
-    {{ community_loeschen_form.hidden_tag() }}
-    <button type="submit" class="button-loeschen">Löschen</button>
-</form>
+<details>
+    <summary class="button-loeschen">Löschen</summary>
+
+    <p>Möchtest du diese Antwort wirklich dauerhaft löschen?</p>
+
+    <form method="post"
+          action="{{ url_for('community.antwort_loeschen', id=antwort.id) }}">
+        {{ community_loeschen_form.hidden_tag() }}
+        <button type="submit" class="button-loeschen">
+            Endgültig löschen
+        </button>
+    </form>
+</details>
     </div>
     {% endfor %}
 
@@ -201,12 +216,19 @@
         <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
             Gruppe öffnen
         </a>
-<form method="post"
-      action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}"
-      onsubmit="return confirm('Möchtest du diesen Gruppenlink wirklich dauerhaft löschen?');">
-    {{ community_loeschen_form.hidden_tag() }}
-    <button type="submit" class="button-loeschen">Löschen</button>
-</form>
+<details>
+    <summary class="button-loeschen">Löschen</summary>
+
+    <p>Möchtest du diesen Gruppenlink wirklich dauerhaft löschen?</p>
+
+    <form method="post"
+          action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}">
+        {{ community_loeschen_form.hidden_tag() }}
+        <button type="submit" class="button-loeschen">
+            Endgültig löschen
+        </button>
+    </form>
+</details>
     </div>
     {% endfor %}
 

@@ -31,8 +31,7 @@
     <div class="Filtern">
         <label for="Kategorie">Nach Kategorie filtern:</label>
 
-        <select name="kategorie" id="Kategorie"
-                onchange="this.form.submit()">
+       <select name="kategorie" id="Kategorie">
 
             <option value="">Alle Kategorien</option>
 
@@ -43,10 +42,12 @@
                 </option>
             {% endfor %}
 
-        </select>
+               </select>
+        <button class="suchen" type="submit">Filtern</button>
     </div>
 
 </form>
+
 
 <div class="Frage-stellen">
     <h3>Stelle deine Frage</h3>
