@@ -1,64 +1,65 @@
 > [!WARNING]
-> Test-Branch – dient ausschließlich als Nachweis für DD-05.
+> Test branch – serves exclusively as evidence for DD-05.
 
 # Test-Branch: DD-05 – Community communication – internal forum or real-time chat
 
-Dieser Branch dient zur Untersuchung der verschiedenen Optionen der Design Decision [DD-05: Community communication – internal forum or real-time chat](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-05.md).
+This branch is used to investigate the different options of the Design Decision [DD-05: Community communication – internal forum or real-time chat](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-05.md).
 
-Die Experimente wurden durchgeführt, ohne den Main-Branch und die ursprüngliche Projektdatenbank zu verändern.
+The experiments were conducted without modifying the main branch or the original project database.
 
-## Vorbereitung der Testumgebung
+## Test Environment Setup
 
-- Separate SQLite-Datenbank (`yuni_dd05_test.sqlite`) eingerichtet
-- Nicht relevante Beispieldaten entfernt
-- Zweiten Demo-Benutzer ergänzt
-- Beispieldaten und deren Beziehungen überprüft
+- Set up a separate SQLite database (yuni_dd05_test.sqlite)
+- Removed irrelevant sample data
+- Added a second demo user
+- Verified sample data and their relationships
 
-Die Experimente wurden mithilfe von Flask, SQLAlchemy und HTML-Templates durchgeführt.
+The experiments were conducted using Flask, SQLAlchemy, and HTML templates.
 
 ## Option 1: Internal Forum
 
-Ein Forum-Prototyp wurde mithilfe der bestehenden Datenmodelle und des Templates `test_forum.html` implementiert.
+A forum prototype was implemented using the existing data models and the `test_forum.html template.
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Vorhandene Beiträge und Antworten anzeigen | Erfolgreich |
-| Beiträge erstellen und speichern | Erfolgreich |
-| Antworten erstellen und speichern | Erfolgreich |
-| Antworten den entsprechenden Beiträgen zuordnen | Erfolgreich |
-| Kategorien, Autoren und Zeitstempel anzeigen | Erfolgreich |
+| Display existing posts and replies | Successful |
+| Create and save posts | Successful |
+| Create and save replies | Successful |
+| Associate replies with their corresponding posts | Successful |
+| Display categories, authors, and timestamps | Successful |
 
 ## Option 2: Real-time Chat
 
-Das Datenmodell wurde um die Tabelle `Chatnachricht` erweitert und das Template `test_chat.html` erstellt.
+The data model was extended with the `Chatnachricht` erweitert The data model was extended with the `test_chat.html` template was created.
 
-Die automatische Aktualisierung der Seite wurde mithilfe von HTML Meta Refresh in einem Intervall von 20 Sekunden implementiert.
+Automatic page refresh was implemented using HTML Meta Refresh at 20-second intervals.
 
 ```html
 <meta http-equiv="refresh" content="20">
 ```
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Nachrichten erstellen und speichern | Erfolgreich |
-| Nachrichten chronologisch anzeigen | Erfolgreich |
-| Seite automatisch aktualisieren | Erfolgreich |
-| Nachrichten zwischen zwei Browserfenstern austauschen | Erfolgreich |
-| Noch nicht abgesendete Nachrichten bei der Aktualisierung beibehalten | Fehlgeschlagen |
+| Create and save messages | Successful |
+| Display messages in chronological order | Successful |
+| Automatically refresh the page | Successful |
+| Exchange messages between two browser windows | Successful |
+| Preserve unsent messages during page refresh | Failed |
 
-Noch nicht abgesendete Nachrichten gingen bei der automatischen Aktualisierung der Seite verloren. Die getestete Implementierung ermöglicht eine annähernde Echtzeitkommunikation, jedoch keine tatsächliche Echtzeitkommunikation.
+Unsent messages were lost when the page refreshed automatically. The tested implementation enables near-real-time communication but does not provide true real-time communication.
 
-## Zusätzliche Quelle
+## Additional Source
 
 - [MDN Web Docs – HTML Meta Refresh](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta)
-## Commit-Nachweise
 
-- [DD-05 überarbeiten](https://github.com/sophialenz46/Yuni/commit/5547be2ff51d577fdaba2f0c2bb753d980a24519)
-- [Separate Testdatenbank für DD-05 konfigurieren](https://github.com/sophialenz46/Yuni/commit/e57e1017eaba1ad7a7bd8833f43457a9905b3dd6)
-- [Nicht relevante Beispieldaten für DD-05 entfernen](https://github.com/sophialenz46/Yuni/commit/e242535da23b564fe1bf8ca5c894a966d2e4156b)
-- [Relevante Testdaten für DD-05 ergänzen](https://github.com/sophialenz46/Yuni/commit/2218f95e0feea61234e7f5aeae85625b7892a76a)
-- [DD-05: Testforum mit Datenbankanbindung implementieren](https://github.com/sophialenz46/Yuni/commit/213a29b2f0bc7600569da28a56b27df5dfcbad4f)
-- [DD-05: Internal Forum testen](https://github.com/sophialenz46/Yuni/commit/b33ac28c0551337be5815e9bd9666287d7fe6d86)
-- [Datenmodell für Chatnachrichten ergänzen](https://github.com/sophialenz46/Yuni/commit/351a6bee94f67e41f0d30510a97c416a03e9e65d)
-- [Real-time Chat implementieren und testen](https://github.com/sophialenz46/Yuni/commit/41198e4c665295b4d762b50daea1c9a05bb54124)
-- [Durchführung und Testergebnisse dokumentieren](https://github.com/sophialenz46/Yuni/commit/09e31da733211a60293b5afdcf0aeda6795a639e)
+## Commit References
+
+- [Revise DD-05](https://github.com/sophialenz46/Yuni/commit/5547be2ff51d577fdaba2f0c2bb753d980a24519)
+- [Configure a separate test database for DD-05](https://github.com/sophialenz46/Yuni/commit/e57e1017eaba1ad7a7bd8833f43457a9905b3dd6)
+- [Remove irrelevant sample data for DD-05](https://github.com/sophialenz46/Yuni/commit/e242535da23b564fe1bf8ca5c894a966d2e4156b)
+- [Add relevant test data for DD-05](https://github.com/sophialenz46/Yuni/commit/2218f95e0feea61234e7f5aeae85625b7892a76a)
+- [DD-05: Implement test forum with database integration](https://github.com/sophialenz46/Yuni/commit/213a29b2f0bc7600569da28a56b27df5dfcbad4f)
+- [DD-05: Test internal forum](https://github.com/sophialenz46/Yuni/commit/b33ac28c0551337be5815e9bd9666287d7fe6d86)
+- [Extend data model to include chat messages](https://github.com/sophialenz46/Yuni/commit/351a6bee94f67e41f0d30510a97c416a03e9e65d)
+- [Implement and test real-time chat](https://github.com/sophialenz46/Yuni/commit/41198e4c665295b4d762b50daea1c9a05bb54124)
+- [Document test procedure and results](https://github.com/sophialenz46/Yuni/commit/09e31da733211a60293b5afdcf0aeda6795a639e)
