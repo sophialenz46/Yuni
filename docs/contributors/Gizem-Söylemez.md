@@ -35,9 +35,9 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 ---
 ## Vertical Feature Ownership
 
-I owned the __Study Guides and Personal Area feature__ (study guides, profile page, favorites, my offers)
+I owned the **Study Guides and Personal Area feature (study guides, profile page, favorites, my offers)**.
 
-My responsibilities included the tables __guide__ and __favorit__, the study guides page with guide view, PDF download and checklists, the heart component for saving offers, posts and groups as favorites, the profile page with the favorites list and the "My offers" section (hide, show and delete own offers only) and the guides API. 
+My responsibilities included the tables `Guide`, `GuideAbschnitt`, `GuidePunkt` with example data, the study guides overview and the guide detail pages with PDF download, the favorites feature with the star button for tutoring offers, forum posts and WhatsApp group links and its association tables `benutzer_angebot`, `benutzer_beitrag` and `benutzer_gruppenLink`, the favorites list on the profile page, the section "Meine Angebote" on the profile page (hide, show and delete own offers, restricted to the owner) and the guides API (`/api/guides/`).
 
 ### Step-by-step walkthrough
 will be added once the feature is fully implemented.
