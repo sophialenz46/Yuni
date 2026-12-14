@@ -19,7 +19,7 @@ The supply side includes HWR students who have already gained experience in thei
 ## Our Platform Solution
 We are developing a central web platform by students for students of HWR Berlin. The platform connects students seeking support with students offering tutoring, knowledge, or experience. Our goal is to bring together tutoring matching, community, and study organization on a single platform.
 
-Yuni is intended exclusively for students of HWR Berlin. Registration takes place using an HWR email address (`@stud.hwr-berlin.de`). Without logging in, only the landing page as well as login and registration are accessible; all features are available only after logging in (see [DD-08](design-decisions/dd-08.md)).
+Yuni is intended exclusively for students of HWR Berlin. Registration takes place using an HWR email address (`@stud.hwr-berlin.de`). Without logging in, only the landing page, login and registration as well as the imprint are accessible; all features are available only after logging in (see [DD-08](design-decisions/dd-08.md)).
 
 **Our three core features include:**
 
