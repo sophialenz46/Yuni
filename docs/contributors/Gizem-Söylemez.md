@@ -40,7 +40,14 @@ I owned the **Study Guides and Personal Area feature (study guides, profile page
 My responsibilities included the tables `Guide`, `GuideAbschnitt`, `GuidePunkt` with example data, the study guides overview and the guide detail pages with PDF download, the favorites feature with the star button for tutoring offers, forum posts and WhatsApp group links and its association tables `benutzer_angebot`, `benutzer_beitrag` and `benutzer_gruppenLink`, the favorites list on the profile page, the section "Meine Angebote" on the profile page (hide, show and delete own offers, restricted to the owner) and the guides API (`/api/guides/`).
 
 ### Step-by-step walkthrough
-will be added once the feature is fully implemented.
+
+**Preparation**
+
+1. Start the app with `flask run`and open `http://127.0.0.1:5000/insert/sample`to load the sample data. 
+
+2. Log in with the demo account: `demo@stud.hwr-berlin.de` / `demo1234`.
+
+3. All features of this walkthorugh a reached via the navigation: "Studien-Guides", "Nachhilfe suchen", "Community" (with "Forum" and "WhatsApp-Gruppen) and "Mein Profil".
 
 ### Proof of ownership 
 
