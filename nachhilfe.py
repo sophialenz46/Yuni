@@ -1,6 +1,6 @@
 # Seynabou
 from konto import login_required, aktueller_benutzer 
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
 from api import api_error, api_login_required
 from forms import AngebotForm, AngebotVerwaltenForm, FavoritForm
 # Importiere die Datenbank und Angebot + Benutzer für Kontaktaufnahme
@@ -182,6 +182,8 @@ def angebot(id):
     if angebot is None: 
         flash('Dieses Angebot gibt es nicht.', 'warning')
         return redirect(url_for('konto.profil'))
+    if angebot.benutzer_id != benutzer.id:
+                 abort(403)
 
     if form.method.data == 'PATCH':
         if form.ausblenden.data:
