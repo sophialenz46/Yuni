@@ -1,4 +1,4 @@
-<img src="../static/images/yuni_banner.jpg" alt="Yuni Logo" width="350">
+<img src="../static/images/yuni_banner.jpg" alt="Yuni Logo" width="250">
 
 **Yuni** is a web app developed by students for students at HWR Berlin. It connects students seeking academic support with other students who want to share their knowledge and experiences.
 
@@ -8,9 +8,10 @@ Yuni combines three areas on a single platform:
 - **Study Guides:** Guidance for different stages of academic life (internships, exam periods, bachelor's thesis, etc.).
 - **Community:** A forum for sharing experiences and asking questions, as well as an overview of invitation links to relevant WhatsApp groups.
 
-[Include a short project description. Below, include a representative, attractive screenshot of your final web app.]
 
-![attractive app screenshot](assets/images/fswd-intro_00.png)
+# Application Preview
+
+![Yuni Web Application](assets/images/Finale_WebApp.png)
 
 ---
 
