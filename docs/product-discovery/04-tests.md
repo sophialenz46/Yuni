@@ -13,7 +13,7 @@ The aim of the survey was to validate the initial assumptions about students’ 
 - Voluntary and anonymous participation
 - Data collection date: November 8, 2026
 - Target audience: Students at HWR Berlin
-- The survey was deliberately conducted in German to reach all student groups, in line with our decision to design the Yuni website in German.
+- The survey was deliberately **conducted in German** to reach all student groups, in line with our decision to design the Yuni website in German.
 
 ## Survey Structure
 
