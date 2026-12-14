@@ -1,4 +1,4 @@
-from db import db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt, Fachbereich
+from db import Angebot, db, Studiengang, Modul, Benutzer, Guide, GuideAbschnitt, GuidePunkt, Fachbereich
 from werkzeug.security import generate_password_hash
 from db import Kategorie, Beitrag, Antwort, GruppenLink
 
@@ -110,24 +110,6 @@ def insert_community():
     db.session.add_all([kategorie1, kategorie2, kategorie3,
                         beitrag1, beitrag2, antwort1,
                         gruppenLink1])
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 #Gizem: Guides, Guide Abschnitte und Guide Stichpunkte
@@ -410,3 +392,64 @@ def insert_guides():
                         punkt61, punkt62, punkt63, punkt64, punkt65, punkt66, punkt67, punkt68, punkt69, punkt70,
                         punkt71, punkt72, punkt73, punkt74, punkt75, punkt76, punkt77, punkt78, punkt79, punkt80,
                         punkt81, punkt82, punkt83])
+
+
+
+
+#Seynabou: Beispieldaten für Nachhilfeangebote
+def insert_nachhilfe():
+
+    # Hilfsfunktion: vorhandenen Eintrag über seinen Namen abrufen
+    # (Studiengänge, Module und Fachbereiche legt insert_base_data() an)
+    def nach_name(tabelle, name):
+        return db.session.execute(db.select(tabelle).filter_by(name=name)).scalars().one()
+
+    benutzer2 = Benutzer(
+        benutzername='maxeline.m',
+        vorname='Maxeline',
+        nachname='Musterline',
+        email='maxeline.musterline@stud.hwr-berlin.de',
+        passwort_hash=generate_password_hash('maxeline1234'),
+        studiengang=nach_name(Studiengang, 'Informatik'),
+    )
+
+    # Angebot mit Modul, online, Studiengang sichtbar
+    angebot1 = Angebot(
+        benutzer=benutzer2,
+        titel='Python für Anfänger',
+        beschreibung='Ich erkläre dir die Grundlagen von Python: Variablen, Schleifen, Funktionen und Listen. '
+                     'Wir üben gemeinsam an Aufgaben aus der Vorlesung.',
+        lernformat='online',
+        preis=15.0,
+        modul=nach_name(Modul, 'Programmierung'),
+        studiengang=benutzer2.studiengang,
+        studiengang_anzeigen=True,
+    )
+
+    # Angebot mit Modul, in Präsenz, Studiengang ausgeblendet
+    angebot2 = Angebot(
+        benutzer=benutzer2,
+        titel='BGB-Klausurvorbereitung mit Fallbearbeitung',
+        beschreibung='Wir lösen typische Klausurfälle im Gutachtenstil und wiederholen die wichtigsten '
+                     'Anspruchsgrundlagen. Treffen in der Bibliothek am Campus Schöneberg.',
+        lernformat='praesenz',
+        preis=20.0,
+        modul=nach_name(Modul, 'Bürgerliches Recht (BGB)'),
+        studiengang=benutzer2.studiengang,
+        studiengang_anzeigen=False,
+    )
+
+    # Angebot ohne Modul, nur mit Fachbereich, online und in Präsenz
+    angebot3 = Angebot(
+        benutzer=benutzer2,
+        titel='Mathe-Grundlagen für Wirtschaftsstudiengänge',
+        beschreibung='Prozentrechnung, Funktionen und Ableitungen verständlich erklärt, '
+                     'mit Übungsaufgaben zur Vorbereitung auf Statistik und Mikroökonomie.',
+        lernformat='both',
+        preis=12.5,
+        fachbereich=nach_name(Fachbereich, 'Wirtschaft und Finanzen'),
+        studiengang=benutzer2.studiengang,
+        studiengang_anzeigen=True,
+    )
+
+    db.session.add_all([benutzer2, angebot1, angebot2, angebot3])
