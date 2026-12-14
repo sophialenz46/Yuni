@@ -50,6 +50,12 @@ def willkommen():
     return render_template('willkommensseite.html', aktueller_benutzer=aktueller_benutzer())
 
 
+@bp.route('/impressum')
+def impressum():
+    #Das Impressum ist für alle sichtbar, auch für Gäste (deshalb ohne @login_required)
+    return render_template('impressum.html')
+
+
 @bp.route('/profil')
 @login_required
 def profil():
