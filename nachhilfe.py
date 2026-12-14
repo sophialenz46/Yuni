@@ -63,13 +63,6 @@ def nachhilfe_suchen():
     return render_template('nachhilfe_suchen.html', angebote=angebote, anzahl=len(angebote),
                            fachbereiche=fachbereiche, studiengaenge=studiengaenge, module=module, aktueller_benutzer=aktueller_benutzer())
 
-# ----- ANGEBOTSKARTE ----------------------------------------------
-# TODO: 
-# - Initialen, Name, „HWR Berlin – Studiengang“ (Benutzer.hochschule + Studiengang.name),
-#   Beschreibung, Tags/Kategorie, Preis, Lernformat
-
-
-
 
 # ----- NACHHILFE SUCHEN -----------------------------
 
