@@ -182,3 +182,12 @@ button:hover {
     color: var(--color-text-body);
     white-space: pre-line;
 }
+/* Stern zum Merken steht oben rechts in der Angebotskarte */
+.Suchergebnisse form {
+    float: right;
+    width: auto;
+}
+
+.Suchergebnisse input {
+    padding: 0;
+}
