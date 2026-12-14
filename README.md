@@ -3,7 +3,7 @@
 
 # Test-Branch: DD-05 – Community communication – internal forum or real-time chat
 
-This branch is used to investigate the different options of the Design Decision [DD-05: Community communication – internal forum or real-time chat](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-05.md).
+This branch is maintained by [Sophia Lenz](https://github.com/sophialenz46/Yuni/blob/main/docs/contributors/Sophia-Lenz.md) and used to investigate the different options of the Design Decision [DD-05: Community communication – internal forum or real-time chat](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-05.md).
 
 The experiments were conducted without modifying the main branch or the original project database.
 
@@ -18,7 +18,7 @@ The experiments were conducted using Flask, SQLAlchemy, and HTML templates.
 
 ## Option 1: Internal Forum
 
-A forum prototype was implemented using the existing data models and the `test_forum.html template.
+A forum prototype was implemented using the existing data models and the `test_forum.html` template.
 
 | Test | Result |
 |---|---|
@@ -30,7 +30,7 @@ A forum prototype was implemented using the existing data models and the `test_f
 
 ## Option 2: Real-time Chat
 
-The data model was extended with the `Chatnachricht` erweitert The data model was extended with the `test_chat.html` template was created.
+The data model was extended with the `Chatnachricht` model, and a new `test_chat.html` template was created.
 
 Automatic page refresh was implemented using HTML Meta Refresh at 20-second intervals.
 
@@ -48,9 +48,12 @@ Automatic page refresh was implemented using HTML Meta Refresh at 20-second inte
 
 Unsent messages were lost when the page refreshed automatically. The tested implementation enables near-real-time communication but does not provide true real-time communication.
 
-## Additional Source
+## Sources
 
-- [MDN Web Docs – HTML Meta Refresh](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta)
+- [HWR – Full-stack web development (Sections 2.1 and 4.1–4.4)](https://hwrberlin.github.io/fswd/fswd-intro.html) – Flask routing and Jinja templates.
+- [HWR – SQLAlchemy Notebook (Sections 4–7)](https://hwrberlin.github.io/fswd/sqlalchemy.html) – Database configuration, data models, relationships, sample data and CRUD operations.
+- [HWR – User Interfaces Notebook (Sections 2.1–2.2)](https://hwrberlin.github.io/fswd/user-interfaces.html) – Form handling and input validation.
+- [MDN Web Docs – HTML Meta Refresh](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta) – Automatic page refresh for the chat prototype.
 
 ## Commit References
 
