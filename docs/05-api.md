@@ -4,7 +4,7 @@
 
 Yuni provides a JSON API for programs that want to use the platform's data. All endpoints are only accessible to registered students of HWR Berlin.
 
-**Specification:** The complete description of all endpoints, parameters, and responses can be found in the OpenAPI file [`static/api/openapi.yaml`](../static/api/openapi.yaml). The running app serves it at `/static/api/openapi.yaml`. To view it in a readable form, paste its content into the [Swagger Editor](https://editor.swagger.io).
+**Speciafication:** The complete description of all endpoints, parameters, and responses can be found in the OpenAPI file [`static/api/openapi.yaml`](../static/api/openapi.yaml). The running app serves it at `/static/api/openapi.yaml`. To view it in a readable form, paste its content into the [Swagger Editor](https://editor.swagger.io).
 
 **Language:** Like the rest of Yuni, the API uses German field names, parameters and messages (e.g. `anzahl`, `Preis`, `"Nicht angemeldet"`). They are kept in German below so that the examples match the actual responses.
 
@@ -66,7 +66,7 @@ The API uses the Yuni session. For requests with `curl`, you therefore need the 
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/guides/"` | `200` · `{"anzahl": 4, "eintraege": [{"id": 1, "phase": "Studienstart", "titel": "Ersti-Guide, …"}]}` |
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/guides/"` | `200` · `{"anzahl": 4, "eintraege": [{"id": 1, "phase": "Studienstart", "titel": "Ersti-Guide", …}]}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/guides/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
 On macOS and Linux, the command is `curl` instead of `curl.exe`.
