@@ -1,59 +1,59 @@
 > [!WARNING]
-> Test-Branch – dient ausschließlich als Nachweis für DD-06.
+> Test-Branch – serves exclusively as evidence for DD-06.
 
 # Test-Branch: DD-06 – Management and deletion of user-generated content
 
-Dieser Branch dient zur Untersuchung der verschiedenen Optionen der Design Decision [DD-06: Management and deletion of user-generated content](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-06.md).
+This branch is used to investigate the different options of the Design Decision [DD-06: Management and deletion of user-generated content](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-06.md).
 
-Die Experimente wurden durchgeführt, ohne den Main-Branch und die ursprüngliche Projektdatenbank zu verändern.
+The experiments were conducted without modifying the main branch or the original project database.
 
-## Vorbereitung der Testumgebung
+## Test Environment Setup
 
-- Separate SQLite-Datenbank (`yuni_dd06_test.sqlite`) eingerichtet
-- Nicht relevante Beispieldaten entfernt
-- Zusätzliche Testdaten für Beiträge, Antworten, Gruppenlinks, Nachhilfeangebote und Favoriten ergänzt
-- Beispieldaten und deren Beziehungen überprüft
+- Set up a separate SQLite database (yuni_dd06_test.sqlite)
+- Removed irrelevant sample data
+- Added additional test data for posts, replies, group links, tutoring offers, and favorites
+- Verified sample data and their relationships
 
-Die Experimente wurden mithilfe der Flask Shell und SQLAlchemy durchgeführt.
+The experiments were conducted using the Flask Shell and SQLAlchemy.
 
 ## Option 1: Permanent Deletion (Hard Delete)
 
-Das dauerhafte Löschen von Inhalten wurde mit `db.session.delete()` und `db.session.commit()` getestet.
+The permanent deletion of content was tested using `db.session.delete()` and `db.session.commit()`.
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Beitrag mit vorhandener Antwort löschen | Fehlgeschlagen (IntegrityError) |
-| Einzelne Antwort löschen | Erfolgreich |
-| WhatsApp-Gruppenlink löschen | Erfolgreich |
-| Nachhilfeangebot löschen | Erfolgreich |
-| Beitrag ohne Antwort löschen | Erfolgreich |
-| Beitrag mit Cascade Delete löschen | Erfolgreich, zugehörige Antwort ebenfalls gelöscht |
+| Delete a post with an existing reply | Failed (IntegrityError) |
+| Delete an individual reply | Successful |
+| Delete a WhatsApp group link | Successful |
+| Delete a tutoring offer | Successful |
+| Delete a post without replies | Successful |
+| Delete a post using Cascade Delete | Successful, associated reply also deleted |
 
-Für das Cascade-Delete-Experiment wurde die Beziehung zwischen Beitrag und Antwort um `cascade='all, delete'` erweitert.
+For the Cascade Delete experiment, the relationship between posts and replies was extended with `cascade='all, delete'.
 
 ## Option 2: Soft Deletion (Soft Delete)
 
-Das Datenmodell wurde um das Boolean-Attribut `geloescht` erweitert. Die Funktionsweise wurde exemplarisch anhand eines Beitrags getestet.
+The data model was extended with the Boolean attribute `geloescht`. The functionality was tested using a post as an example.
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| Beitrag als gelöscht markieren | Erfolgreich |
-| Zugehörige Antworten erhalten | Erfolgreich |
-| Gelöschten Beitrag herausfiltern | Erfolgreich |
-| Gelöschten Beitrag wiederherstellen | Erfolgreich |
-| Favoritenbeziehungen überprüfen | Weiterhin vorhanden |
+| Mark a post as deleted | Successful |
+| Preserve associated replies | Successful |
+| Filter out the deleted post| Successful |
+| Restore the deleted post | Successful |
+| Verify favorite relationships | Still present |
 
 ## Option 3: Content-specific Approach
 
-Diese Option basiert auf den Experimenten zu Hard Delete und Soft Delete. Die Kombination der beiden Strategien wurde aus den bisherigen Testergebnissen abgeleitet und nicht separat getestet.
+This option is based on the Hard Delete and Soft Delete experiments. The combination of both strategies was derived from the existing test results and was not tested separately.
 
-## Quellen
+## Sources
 
 - [Full-Stack Web Development – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html)
 - [SQLAlchemy Documentation – Cascade Delete](https://docs.sqlalchemy.org/en/20/orm/cascades.html#delete)
 
 ---
 
-Die Auswertung und der Vergleich der Optionen sowie die endgültige Entscheidung befinden sich in DD-06 auf dem Main-Branch.
+The evaluation and comparison of the options, as well as the final decision, are documented in DD-06 on the main branch.
 
-Dieser Branch bleibt ausschließlich als Nachweis (Proof) bestehen und wird nicht in `main` übernommen.
+This branch is retained exclusively as evidence (Proof) and will not be merged into`main`.
