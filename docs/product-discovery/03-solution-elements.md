@@ -2,29 +2,29 @@
 
 ## Value Proposition Canvas
 
-Im Rahmen der Vorlesung wurde ein Value Proposition Canvas erarbeitet, um die Bedürfnisse der Zielgruppe mit möglichen Lösungselementen zu verbinden.
+As part of the course, a Value Proposition Canvas was developed to connect the needs of the target audience with potential solution elements.
 
 ![Value Proposition Canvas](../assets/images/Value%20Proposition%20Canvas.png)
 
-*Abbildung: Digitalisierte Fassung unserer ursprünglichen Überlegungen aus der Vorlesung.*
+*Figure: Digitized version of our initial considerations from the course.*
 
 ## Value Proposition
 
-Yuni ist eine zentrale Plattform von Studierenden für Studierende der HWR Berlin, die den Zugang zu Lernunterstützung, studentischem Austausch und studienrelevanten Informationen erleichtert.
+Yuni is a centralized platform created by students for students at HWR Berlin that facilitates access to learning support, peer-to-peer exchange, and study-related information.
 
 ## Demand Side und Supply Side
 
-- **Demand Side:** Studierende, die Unterstützung, Informationen oder Orientierung suchen.
-- **Supply Side:** Studierende, die Lernunterstützung anbieten oder ihr Wissen und ihre Erfahrungen teilen.
+- **Demand Side:** Students seeking support, information, or guidance.
+- **Supply Side:** Students offering learning support or sharing their knowledge and experiences.
 
-Studierende können sowohl die Rolle der Angebotsseite als auch die der Nachfrageseite einnehmen.
+Students can participate on both the supply side and the demand side of the platform.
 
-## Kernfunktionen
+## Core Features
 
-Auf Grundlage der Discovery-Erkenntnisse wurden drei zentrale Funktionsbereiche für Yuni abgeleitet:
+Based on the Product Discovery findings, three core functional areas were identified for Yuni:
 
-| Kernfunktion | Beschreibung |
+| Core Feature | Description |
 | --- | --- |
-| Lernunterstützung | Nachhilfe suchen und anbieten. |
-| Community-Forum | Fragen stellen, beantworten und Erfahrungen austauschen. |
-| Studien-Guides | Zugang zu studienrelevanten Informationen, Orientierungshilfen und studentischen Gruppenlinks. |
+| Learning Support | Find and offer tutoring. |
+| Community-Forum | Ask and answer questions and share experiences. |
+| Study Guides | Access study-related information, academic guidance, and links to student groups. |
