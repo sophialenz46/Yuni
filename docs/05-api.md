@@ -59,7 +59,7 @@ The API uses the Yuni session. For requests with `curl`, you therefore need the 
 | Case | Request | Response |
 |---|---|---|
 | Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik", "link": "https://chat.whatsapp.com/BEISPIEL", "kategorie": "Studiengang"}]}` |
-| Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Der Wert für \"kategorie\" ist ungültig."}` |
+| Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/gruppenlinks"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
 
