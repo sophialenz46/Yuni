@@ -5,9 +5,6 @@ from sqlalchemy import orm
 from datetime import datetime
 from flask.cli import with_appcontext
 
-from beispieldaten import insert_nachhilfe
-
-
 db = SQLAlchemy()
 
 #Tabelle Beitrag 
