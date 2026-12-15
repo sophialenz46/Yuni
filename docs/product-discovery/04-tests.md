@@ -56,7 +56,14 @@ This structure was designed to validate the initial assumptions about the target
 
 The insights gained served as the foundation for the conceptual design and development of Yuni and informed the elaboration of **Target Users + Problems** and the **Value Proposition.**
 
-Due to the limited project timeframe, no additional prototype testing could be conducted.
+## Final Application Testing and Feedback
+
+Once Yuni was finished, we tested the different features ourselves. We also showed the application to some of our fellow students at HWR Berlin and asked them what they thought about it.
+
+They liked the idea of having a platform specifically for HWR students where they could find tutoring, connect with other students, and access helpful information about their studies. In particular, they found the option to search for tutoring in specific modules and the overview of WhatsApp groups useful.
+
+While we did not carry out a formal user test, it was helpful to hear what other students thought of our application.
+
 
 ## Discovery Gaps
 
@@ -72,7 +79,7 @@ Based on the Value Proposition and the intended Happy Paths, the following quest
 | Study Guides | Does the provided content meet students’ information needs? |
 | Happy Paths | Can students complete the intended user flows independently and without difficulties? |
 
-These open questions can be investigated through further user testing and user surveys once the application has been completed.
+These open questions can be investigated through further user testing and user surveys in the future.
 
 ## Raw Material
 The results of the online survey are available as a tabular evaluation in PDF format.
