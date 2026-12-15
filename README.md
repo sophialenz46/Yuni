@@ -1,111 +1,77 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/images/yuni-logo-white.png">
-  <source media="(prefers-color-scheme: light)" srcset="static/images/yuni-logo-black.png">
-  <img src="static/images/yuni-logo-black.png" alt="Yuni Logo" width="250">
-</picture>
+> [!WARNING]
+> Test-Branch – serves exclusively as evidence for DD-07.
 
-Yuni is a web platform for students that simplifies everyday academic life and promotes interaction between students.
-The platform provides a community area, tutoring offers and study guides for students.
+# Test-Branch: DD-07 – Language of the application
 
-## Features
+This branch is maintained by [Gizem Söylemez](https://github.com/sophialenz46/Yuni/blob/main/docs/contributors/Gizem-Söylemez.md) and uses a test on one page to estimate the effort for the Design Decision [DD-07: Language of the application](https://github.com/sophialenz46/Yuni/blob/main/docs/design-decisions/dd-07.md). The team decided early to keep Yuni in German only; this test supports that decision with concrete numbers.
 
-- Registration only with an HWR student email address, login and logout, settings (name, username, password) and account deletion
-- Tutoring: create, search and filter tutoring offers, contact tutors by email, hide or delete own offers
-- Study guides for the phases of academic life
-- Community: forum with questions and answers, shared WhatsApp group links
-- Profile with own offers, posts, answers, group links and favorites
-- JSON API for tutoring offers, forum posts, group links, study guides and the own profile
+The test was carried out on this branch only; `main` and the project database were not changed. 
 
-## Tech Stack
+## Test Setup
 
-- **Frontend:** Jinja2 templates, HTML, CSS
-- **Backend:** Python, Flask 3.1, Flask-WTF / WTForms, Werkzeug (password hashing)
-- **Database:** SQLite with Flask-SQLAlchemy
+- Chose the study guides overview (`studienguides.html`) as test page
+- Stored its 5 fixed texts with their English translation in a Python dictionary (German text -> English text)
+- Added a function `uebersetzen(text, sprache)` that returns the English text if English is selected, otherwise the German text
+- Added a language selection as a GET form, the route reads the language with `request.args.get('lang', 'de')`
+- Passed the language and the function to the template with `render_template`
 
-## Contributors
+## Tested option: Translation with a Python dictionary
 
-- [Amine Özdemir](./docs/contributors/Amine-Özdemir.md)
-- [Gizem Söylemez](./docs/contributors/Gizem-Söylemez.md)
-- [Seynabou Mbaye](./docs/contributors/Seynabou-Mbaye.md)
-- [Sophia Lenz](./docs/contributors/Sophia-Lenz.md)
+The translations are stored as key-value pairs in a Python dictionary. If no translation exists, the original text is shown.
 
-## Installation and Launch of the Web Application
+| Test | Result |
+|---|---|
+| German page (`/guides`) | All texts German |
+| English selected (`/guides?lang=en`) | The 5 fixed texts are English | 
+| Unknown language (`/guides?lang=xy`) | All texts German | 
+| Guide cards (phase, title, description) | Stay German because they come from the database | 
 
-**Requirements:** Python 3.9 or newer and Git.
+## Effort for the whole application 
 
-1. Clone the repository and open the project folder:
-   ```bash
-   git clone https://github.com/sophialenz46/Yuni.git
-   cd Yuni
-   ```
-2. Create and activate a virtual environment:
+| | Count |
+|---|---|
+| Fixed texts on the test page | 5 |
+| Templates in Yuni | 15 |
+| Flash messages in the Python files | about 59 |
 
-   | macOS | Windows (CMD) | Windows (PowerShell) |
-   | :-- | :-- | :-- |
-   | `python3 -m venv venv` | `python -m venv venv` | `python -m venv venv` |
-   | `source venv/bin/activate` | `venv\Scripts\activate` | `venv\Scripts\Activate.ps1` |
+The test page alone has 5 fixed texts. With 15 templates and about 59 flash messages, a second language would mean translating and maintaining a multiple of these texts. A complete solution would also need a language switch in the navigation (`base.html`) and the language stored in the `session`, so that it is kept on every page.
 
-   The terminal now shows `(venv)` at the beginning of the line.
-3. Install the required packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Initialize the database:
-   ```bash
-   flask init-db
-   ```
-5. Start the app:
-   ```bash
-   flask run
-   ```
-6. Open http://127.0.0.1:5000/insert/sample in the browser to load the sample data. The page shows "Database flushed and populated with some sample data."
-7. Open http://127.0.0.1:5000/ to use Yuni.
+The dictionary covers texts that are fixed in the code. Content stored in the database needs a different approach: user-generated content (forum posts, replies, tutoring offers, group names) is only created at runtime and fixed content such as the guides would need changes to the data model. This would be possible but a large additional effort for Yuni. 
 
-To stop the app, press `Ctrl + C` in the terminal.
+## Options not tested 
 
-### Demo accounts
+| Option | Reason |
+|---|---|
+| Flask-Babel (gettext) | Extension for Flask but it needs an additional package (`pip install Flask-Babel`). Like the dictionary, it only translates texts marked in the code, so content in the database would still stay German |
+| One template per language | Every page would exist once per language. The number of templates grows with every language (languages x templates) and the maintenance effort is high. A change to one version outdates the other language version. For Yuni, this would mean 15 additional templates for English. |
+| Automatic translation (e.g. Google Translate widget) | Needs JavaScript, which is prohibited in this module | 
 
-| Name | Email | Password |
-| :-- | :-- | :-- |
-| Max Mustermann | `demo@stud.hwr-berlin.de` | `demo1234` |
-| Maxeline Musterline | `maxeline.musterline@stud.hwr-berlin.de` | `maxeline1234` |
+## Sources
 
-## Usage (Happy Path)
+**Tested Option**
+- [easy_i18n](https://github.com/ALawating-Rex/easy_i18n/blob/master/easy_i18n/i18n/en.json)
+- [Python dictionaries](https://docs.python.org/3/tutorial/datastructures.html)
+- [Python built in types](https://docs.python.org/3/builtins/stdtypes.html)
+- [Python - Json (conversion table)](https://docs.python.org/3/library/json.html)
+- [Flask - Quickstart (Request Object, Rendering Templates)](https://flask.palletsprojects.com/en/stable/quickstart/)
+- [Centus - Python i18n Internationalization and Localization Tutorial](https://centus.com/blog/python-localization)
+- [SimpleLocalize - What is a translation key?](https://simplelocalize.io/blog/posts/what-is-translation-key/)
 
-The happy path follows the demand-side and supply-side happy paths from the [value proposition](docs/01-value-proposition.md#happy-paths) and also shows the study guides and the community. It takes about 5 to 7 minutes.
+**Research for options not tested**
+***One template per language***
+- [USENIX - Internationalizing Mailman (Templates)](https://www.usenix.org/legacy/event/usenix03/tech/freenix03/full_papers/warsaw/warsaw_html/node9.html)
+- [CodeNote.net - Disadvantages and advantages of template files for language](https://codenote.net/en/posts/i18n-language-files-vs-template-files-tradeoffs/)
 
-1. **Start page:** Open http://127.0.0.1:5000/ without being logged in. The start page shows "Uni for you. With Yuni." Click "Schon registriert? Anmelden".
-2. **Log in:** Log in with the demo account `demo@stud.hwr-berlin.de` / `demo1234` and click "ANMELDEN". The welcome page greets you with "Willkommen, Max". (To try the registration instead, click "Registrieren" on the start page and use any email address ending with `@stud.hwr-berlin.de`.)
-3. **Find tutoring:** Click "Nachhilfe suchen". Choose "Informatik" under "Studiengang" and "Programmierung" under "Modul" and click "Suchen". The offer "Python für Anfänger" by Maxeline Musterline is shown. Open "Kontakt": the tutor's email address and the link "E-Mail senden" appear.
-4. **Offer tutoring:** Click "Nachhilfe anbieten". Enter a title, choose a module (e.g. "Datenbanken"), a learning format and a price per hour (e.g. 15), add a description and click "Angebot erstellen". You are redirected to the search page and see "Dein Nachhilfeangebot wurde erstellt." Your offer is shown at the top.
-5. **Study guides:** Click "Studien-Guides" and then "Guide ansehen →" on the "Ersti-Guide". The guide is shown with its sections.
-6. **Community:** Click "Community". Under "Stelle deine Frage", enter a question, choose a category and click "Frage stellen". You see "Deine Frage wurde erfolgreich erstellt." and the question appears under "Aktuelle Beiträge". Click "WhatsApp-Gruppen" to see the shared group links.
-7. **Profile:** Click "Mein Profil". Your offer is listed under "Meine Angebote" and your question under "Meine Beiträge". Click "Ausblenden" on your offer: you see "Dein Angebot wurde ausgeblendet." When you open "Nachhilfe suchen" again, the offer is no longer listed.
-8. **Log out:** Click "Mein Profil" and then "Abmelden". You are back on the start page and see "Du wurdest abgemeldet."
+***Database content***
+- [Lokalise - A developer's guide to translating dynamic content](https://lokalise.com/blog/a-developers-guide-to-translating-dynamic-content/)
+- [Redgate - Best practices for Multi-Language Database Design](https://www.red-gate.com/blog/multi-language-database-design/)
+- [SQLite User Forum](https://sqlite.org/forum/info/547d889f77238a36da02651ccc6d84f4be2aa7d888216a5deeedcbe5858ed766)
 
-## Project Structure
+***Flask-Babel***
+- [Flask-Babel](https://python-babel.github.io/flask-babel/)
+- [Babel Command-Line Interface](https://babel.pocoo.org/en/latest/cmdline.html)
 
-```
-Yuni/
-├── docs/             # Project documentation
-├── instance/         # SQLite database
-├── static/           # CSS files, images, guide PDFs and the OpenAPI file
-├── templates/        # HTML templates
-├── app.py            # Main application
-├── api.py            # API helper functions
-├── beispieldaten.py  # Sample data for the database
-├── community.py      # Community area
-├── db.py             # Database integration
-├── forms.py          # Form definitions and validation
-├── guides.py         # Study guides area
-├── konto.py          # User account management
-├── nachhilfe.py      # Tutoring area
-├── requirements.txt  # Required Python packages
-├── .gitignore        # Files excluded from Git
-├── LICENSE           # MIT license
-└── README.md         # Project overview and setup instructions
-```
+## Commit References
 
-## Documentation
-
-The detailed project documentation is available in the [docs](./docs) directory.
+- [Add a dictionary and translation function for the guides overview](67e027ba262ca67a1e0c90c2c5cc6e98efdb2987)
+- [Add language selection and translated texts to the guide oveerview](d1324d87a8b9a7fa157b30994fc4054c0679a07b)
