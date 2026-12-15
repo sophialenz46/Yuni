@@ -176,7 +176,7 @@ def konto_loeschen():
         form = forms.KontoLoeschenForm()
         passwort = form.passwort_bestaetigung.data
 
-        #Zur Sicherheit Passwort eingegeben werden und stimmen
+        #Zur Sicherheit muss das Passwort eingegeben werden und stimmen
         if not form.validate():
             flash('Bitte gib zur Bestätigung dein Passwort ein.', 'warning')
             return redirect(url_for('konto.einstellungen'))
