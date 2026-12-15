@@ -72,16 +72,64 @@ To stop the app, press `Ctrl + C` in the terminal.
 
 ## Usage (Happy Path)
 
-The happy path follows the demand-side and supply-side happy paths from the [value proposition](docs/01-value-proposition.md#happy-paths) and also shows the study guides and the community. It takes about 5 to 7 minutes.
+The happy path follows the demand-side and supply-side happy paths from the [value proposition](docs/01-value-proposition.md#happy-paths) and also shows the study guides, the community and the settings. It takes about 7 to 9 minutes.
 
-1. **Start page:** Open http://127.0.0.1:5000/ without being logged in. The start page shows "Uni for you. With Yuni." Click "Schon registriert? Anmelden".
-2. **Log in:** Log in with the demo account `demo@stud.hwr-berlin.de` / `demo1234` and click "ANMELDEN". The welcome page greets you with "Willkommen, Max". (To try the registration instead, click "Registrieren" on the start page and use any email address ending with `@stud.hwr-berlin.de`.)
-3. **Find tutoring:** Click "Nachhilfe suchen". Choose "Informatik" under "Studiengang" and "Programmierung" under "Modul" and click "Suchen". The offer "Python für Anfänger" by Maxeline Musterline is shown. Open "Kontakt": the tutor's email address and the link "E-Mail senden" appear.
-4. **Offer tutoring:** Click "Nachhilfe anbieten". Enter a title, choose a module (e.g. "Datenbanken"), a learning format and a price per hour (e.g. 15), add a description and click "Angebot erstellen". You are redirected to the search page and see "Dein Nachhilfeangebot wurde erstellt." Your offer is shown at the top.
-5. **Study guides:** Click "Studien-Guides" and then "Guide ansehen →" on the "Ersti-Guide". The guide is shown with its sections.
-6. **Community:** Click "Community". Under "Stelle deine Frage", enter a question, choose a category and click "Frage stellen". You see "Deine Frage wurde erfolgreich erstellt." and the question appears under "Aktuelle Beiträge". Click "WhatsApp-Gruppen" to see the shared group links.
-7. **Profile:** Click "Mein Profil". Your offer is listed under "Meine Angebote" and your question under "Meine Beiträge". Click "Ausblenden" on your offer: you see "Dein Angebot wurde ausgeblendet." When you open "Nachhilfe suchen" again, the offer is no longer listed.
-8. **Log out:** Click "Mein Profil" and then "Abmelden". You are back on the start page and see "Du wurdest abgemeldet."
+**1. Start page:** 
+
+1. Open http://127.0.0.1:5000/ without being logged in.
+2. The start page shows "Uni for you. With Yuni."
+3. Click "Schon registriert? Anmelden".
+
+**2. Log in:** 
+
+1. Enter the demo account `demo@stud.hwr-berlin.de` / `demo1234`.
+2. Click "ANMELDEN".
+3. The welcome page greets you with "Willkommen, Max".
+
+To try the registration instead, click "Registrieren" on the start page and use any email address ending with `@stud.hwr-berlin.de`.
+
+**3. Find tutoring:** 
+
+1. Click "Nachhilfe suchen".
+2. Choose "Informatik" under "Studiengang" and "Programmierung" under "Modul".
+3. Click "Suchen". The offer "Python für Anfänger" by Maxeline Musterline is shown.
+4. Open "Kontakt": the tutor's email address and the link "E-Mail senden" appear.
+
+**4. Offer tutoring:** 
+
+1. Click "Nachhilfe anbieten".
+2. Enter a title, choose a module (e.g. "Datenbanken"), a learning format and a price per hour (e.g. 15) and add a description.
+3. Click "Angebot erstellen".
+4. You are redirected to the search page and see "Dein Nachhilfeangebot wurde erstellt." Your offer is shown at the top.
+
+**5. Study guides:** 
+
+1. Click "Studien-Guides".
+2. Click "Guide ansehen →" on the "Ersti-Guide". The guide is shown with its sections.
+
+**6. Community:** 
+
+1. Click "Community".
+2. Under "Stelle deine Frage", enter a question and choose a category.
+3. Click "Frage stellen". You see "Deine Frage wurde erfolgreich erstellt." and the question appears under "Aktuelle Beiträge".
+4. Click "WhatsApp-Gruppen" to see the shared group links.
+
+**7. Profile:** 
+
+1. Click "Mein Profil". Your offer is listed under "Meine Angebote" and your question under "Meine Beiträge".
+2. Click "Ausblenden" on your offer. You see "Dein Angebot wurde ausgeblendet."
+3. Click "Nachhilfe suchen": your offer is no longer listed.
+
+**8. Settings:** 
+
+1. Click "Mein Profil" and then "Einstellungen".
+2. Under "Name ändern", change the last name and click "NAME SPEICHERN".
+3. You see "Dein Name wurde geändert." Click "Mein Profil": the new name is shown in the profile header.
+
+**9. Log out**
+
+1. Click "Abmelden" in the profile header.
+2. You are back on the start page and see "Du wurdest abgemeldet."
 
 ## Project Structure
 
