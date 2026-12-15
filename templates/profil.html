@@ -129,25 +129,28 @@
 
     <h2>Meine Beiträge</h2>
 
+    <!-- Hinweis, wenn noch keine eigenen Beiträge existieren -->
     {% if not aktueller_benutzer.beitraege %}
     <p class="leerzustand">Du hast noch keine Beiträge erstellt.
         Erstelle im <a href="{{ url_for('community.community_forum') }}">Forum</a>
         deinen ersten Beitrag.
     </p>
     {% endif %}
-
+     <!-- Alle eigenen Beiträge durchlaufen -->
     {% for beitrag in aktueller_benutzer.beitraege %}
     <div class="angebot-eintrag">
 
-        <div class="angebot-infos">
-            <h3>{{ beitrag.text }}</h3>
-            <p>{{ beitrag.kategorie.name }} · {{ beitrag.erstellt_am.strftime('%d.%m.%Y') }}</p>
+     <!-- Text, Kategorie und Erstellungsdatum anzeigen -->
+    <div class="angebot-infos">
+     <h3>{{ beitrag.text }}</h3>
+     <p>{{ beitrag.kategorie.name }} · {{ beitrag.erstellt_am.strftime('%d.%m.%Y') }}</p>
 
-            <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
-                Beitrag ansehen
-            </a>
-        </div>
+    <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
+          Beitrag ansehen
+     </a>
+     </div>
 
+  <!-- Eigenen Beitrag über die Löschroute löschen -->
         <div class="angebot-buttons">
             <form method="post" action="{{ url_for('community.beitrag_loeschen', id=beitrag.id) }}">
                 {{ community_loeschen_form.hidden_tag() }}
@@ -165,14 +168,16 @@
 <div class="profil-box">
 
     <h2>Meine Antworten</h2>
-
+  <!-- Hinweis, keine eigenen Antworten existieren -->
     {% if not aktueller_benutzer.antworten %}
     <p class="leerzustand">Du hast noch keine Antworten geschrieben.</p>
     {% endif %}
 
+   <!-- Alle eigenen Antworten durchlaufen -->
     {% for antwort in aktueller_benutzer.antworten %}
     <div class="angebot-eintrag">
-
+   
+   <!-- Antworttext, zugehörigen Beitrag und Datum anzeigen -->
         <div class="angebot-infos">
             <h3>{{ antwort.text }}</h3>
             <p>Antwort auf: {{ antwort.beitrag.text }}</p>
@@ -182,7 +187,7 @@
                 Beitrag ansehen
             </a>
         </div>
-
+    <!-- Eigene Antwort über die Löschroute löschen -->
         <div class="angebot-buttons">
             <form method="post" action="{{ url_for('community.antwort_loeschen', id=antwort.id) }}">
                 {{ community_loeschen_form.hidden_tag() }}
@@ -195,37 +200,42 @@
 
 </div>
 
+
+
 <!-- Meine Gruppenlinks (Sophia) -->
 <div class="profil-box">
 
     <h2>Meine Gruppenlinks</h2>
-
+<!-- Hinweis, keine eigenen Gruppenlinks existieren -->
     {% if not aktueller_benutzer.gruppenLinks %}
     <p class="leerzustand">Du hast noch keine Gruppenlinks geteilt.
         Teile unter <a href="{{ url_for('community.community_links') }}">Community-Links</a>
         deine erste Gruppe.
     </p>
     {% endif %}
-
+<!-- Alle eigenen Gruppenlinks durchlaufen -->
     {% for gruppe in aktueller_benutzer.gruppenLinks %}
     <div class="angebot-eintrag">
-
+ 
+   <!-- Gruppenname und Kategorie anzeigen -->
         <div class="angebot-infos">
             <h3>{{ gruppe.name }}</h3>
             <p>{{ gruppe.kategorie.name }}</p>
 
+   <!-- Externen Gruppenlink in einem neuen Tab öffnen -->
             <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
                 Gruppe öffnen
             </a>
         </div>
 
-<div class="angebot-buttons">
-    <form method="post" action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}">
+ <!-- Eigenen Gruppenlink über Löschroute löschen -->
+   <div class="angebot-buttons">
+     <form method="post" action="{{ url_for('community.gruppenLink_loeschen', id=gruppe.id) }}">
         {{ community_loeschen_form.hidden_tag() }}
         <input type="submit" value="Löschen" class="button-loeschen">
-    </form>
-</div>
-</div>
+     </form>
+   </div>
+  </div>
 
     {% endfor %}
 
