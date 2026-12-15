@@ -18,3 +18,7 @@ Based on our own experiences in everyday student life, we decided to pursue the 
 
 To investigate the initial problem assumptions, an online survey was conducted, which is documented under
 [Tests](04-tests.md).
+
+## Raw Material
+
+- [Initial Project Ideas](material/01-dc/README.md)
