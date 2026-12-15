@@ -1,12 +1,23 @@
 # Sophia
+# Flask-Funktionen für Routing & Verarbeitung von HTTP-Anfragen
 from flask import Blueprint, render_template, redirect, url_for, flash, request, abort
+
+# Datenbankverbindung & benötigte Datenbankmodelle
 from db import db, GruppenLink, Kategorie, Beitrag, Antwort
+
+# Ermittlung des angemeldeten Benutzers & Login-Schutz
 from konto import aktueller_benutzer, login_required
+
+# Formularklassen zur Verarbeitung & Validierung von Eingaben
 from forms import GruppenTeilenForm, FrageErstellenForm, AntwortErstellenForm, FavoritForm, CommunityLoeschenForm
+
+#Zeitangaben
 from datetime import datetime
+
+# Authentifizierung & Fehlerbehandlung für REST API
 from api import api_login_required, api_error
 
-# Blueprint
+# Blueprint für Community-Routen
 bp = Blueprint('community', __name__)
 
 #=====
@@ -16,6 +27,7 @@ def relative_zeit(erstellt_am):
     differenz = datetime.now() - erstellt_am
     minuten = int(differenz.total_seconds() / 60)
 
+    #Zeitangaben zurückgeben 
     if minuten < 1:
         return 'Gerade eben'
     elif minuten < 60:
@@ -36,9 +48,11 @@ def filter_beitraege(kategorie_id=None, suchbegriff=''):
         beitraege = db.session.scalars(
             db.select(Beitrag)
             .filter_by(kategorie_id=kategorie_id)
+            #Neuesten Beiträge zuerst anzeigen
             .order_by(Beitrag.erstellt_am.desc())
         ).all()
     else:
+        #Ohne Kategorie Beiträge abrufen 
         beitraege = db.session.scalars(
             db.select(Beitrag)
             .order_by(Beitrag.erstellt_am.desc())
@@ -47,7 +61,7 @@ def filter_beitraege(kategorie_id=None, suchbegriff=''):
     # Beiträge nach Suchbegriffen filtern
     if suchbegriff:
         suchwoerter = suchbegriff.lower().split()
-
+        # Nur Beiträge mit allen Suchwörtern behalten
         beitraege = [
             beitrag for beitrag in beitraege
             if all(wort in beitrag.text.lower() for wort in suchwoerter)
@@ -67,6 +81,7 @@ def filter_gruppenlinks(kategorie_id=None, suchbegriff=''):
             db.select(GruppenLink).filter_by(kategorie_id=kategorie_id)
         ).all()
     else:
+        # Ohne Kategorie alle Gruppen abrufen
         gruppen = db.session.scalars(
             db.select(GruppenLink)
         ).all()
@@ -74,7 +89,7 @@ def filter_gruppenlinks(kategorie_id=None, suchbegriff=''):
     # Gruppen nach Suchbegriffen filtern
     if suchbegriff:
         suchwoerter = suchbegriff.lower().split()
-
+        # Nur Gruppen mit allen Suchwörtern behalten
         gruppen = [
             gruppe for gruppe in gruppen
             if all(wort in gruppe.name.lower() for wort in suchwoerter)
@@ -105,15 +120,17 @@ def community_forum():
         db.select(Kategorie)
     ).all()
    
-  # Formular erstellen und Kategorien zuordnen
+    # Formular erstellen & Kategorien zuordnen
     form = FrageErstellenForm()
     form.kategorie.choices = [
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
+
     # Gizem - Formular für Favoriten 
     favorit_form = FavoritForm()
 
+    #Daten und Formulare an das HTML-Template übergeben
     return render_template(
         'community_forum.html',
         beitraege=beitraege,
@@ -153,7 +170,7 @@ def api_forum():
     # Beiträge filtern
     beitraege = filter_beitraege(kategorie_id, suchbegriff)
 
-    # Beiträge für die JSON-Ausgabe aufbereiten
+    # Beiträge für die JSON-Ausgabe 
     eintraege = [
         {
             'id': beitrag.id,
@@ -176,23 +193,27 @@ def api_forum():
 @bp.route('/community/forum/frage', methods=['GET', 'POST'])
 @login_required
 def frage_erstellen():
+    #Kategorien aus Datenbank abrufen
     kategorien = db.session.scalars(
         db.select(Kategorie)
     ).all()
 
+    #Formular erstellen & Kategorie zuordnen 
     form = FrageErstellenForm()
     form.kategorie.choices = [
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
-
+    # Formular auf Gültigkeit prüfen
     if request.method == 'POST' and form.validate():
+        #Beitrag Benutzer zuordnen
         beitrag = Beitrag(
             text=form.frage.data,
             kategorie_id=form.kategorie.data,
             benutzer_id=aktueller_benutzer().id
         )
 
+        #Beitrag in Datenbank speichern
         db.session.add(beitrag)
         db.session.commit()
 
@@ -200,19 +221,21 @@ def frage_erstellen():
 
     elif request.method == 'POST':
         flash('Bitte fülle alle Felder korrekt aus.', 'warning')
-
+    #Forum-Übersicht zurückleiten
     return redirect(url_for('community.community_forum'))
 
 
-# Detailansicht eines Forum-Beitrags
+# Detailansicht Forum-Beitrags
 @bp.route('/community/forum/<int:id>')
 @login_required
 def forum_beitrag(id):
+    #Beitrag ID abrufen 
     beitrag = db.session.get(Beitrag, id)
-
+    #Beitrag Prüfen 
     if beitrag is not None:
+        #Antwort-Formular
         form = AntwortErstellenForm()
-
+        # Beitrag & Formular an HTML-Template übergeben
         return render_template(
             'community_beitrag.html',
             beitrag=beitrag,
@@ -220,36 +243,41 @@ def forum_beitrag(id):
             form=form
         )
     else:
+        # Fehler 404: Beitrag nicht gefunden
         abort(404)
 
 
 
-# Antwort auf einen Forum-Beitrag erstellen
+# Antwort auf Forum-Beitrag 
 @bp.route('/community/forum/<int:id>/antwort', methods=['POST'])
 @login_required
 def antwort_erstellen(id):
+    # Beitrag ID abrufen
     beitrag = db.session.get(Beitrag, id)
 
+     # Prüfen, ob Beitrag existiert
     if beitrag is None:
         abort(404)
-
+    # Antwortformular aufrufen
     form = AntwortErstellenForm()
 
     if form.validate():
+         # Antwort dem Beitrag & Benutzer zuordnen
         antwort = Antwort(
             text=form.antwort.data,
             beitrag_id=beitrag.id,
             benutzer_id=aktueller_benutzer().id
         )
-
+        # Antwort in Datenbank speichern
         db.session.add(antwort)
         db.session.commit()
 
         flash('Deine Antwort wurde erfolgreich erstellt.', 'success')
     else:
         flash('Bitte gib eine Antwort ein.', 'warning')
-
+    #Detailansicht Beitrag zurückleiten
     return redirect(url_for('community.forum_beitrag', id=id))
+
 
 # Eigenen Forum-Beitrag löschen
 @bp.route('/community/forum/<int:id>/loeschen', methods=['POST'])
@@ -260,20 +288,24 @@ def beitrag_loeschen(id):
     if beitrag is None:
         abort(404)
 
-    # Prüfen, ob der Beitrag dem angemeldeten Benutzer gehört
+    # Prüfen, ob Beitrag dem angemeldeten Benutzer gehört
     if beitrag.benutzer_id != aktueller_benutzer().id:
         abort(403)
 
+    #Lösch-Formular
     form = CommunityLoeschenForm()
 
+    # Formular validieren & Beitrag löschen
     if form.validate():
         db.session.delete(beitrag)
         db.session.commit()
         flash('Dein Beitrag wurde erfolgreich gelöscht.', 'success')
     else:
         flash('Der Beitrag konnte nicht gelöscht werden.', 'warning')
-
+    
+    #Profil zurückleiten
     return redirect(url_for('konto.profil'))
+
 
 # Eigene Antwort löschen
 @bp.route('/community/antwort/<int:id>/loeschen', methods=['POST'])
@@ -287,23 +319,24 @@ def antwort_loeschen(id):
     # Prüfen, ob die Antwort dem angemeldeten Benutzer gehört
     if antwort.benutzer_id != aktueller_benutzer().id:
         abort(403)
-
+    #Löschformular
     form = CommunityLoeschenForm()
 
+    #Formular validieren & Antwort löschen
     if form.validate():
         db.session.delete(antwort)
         db.session.commit()
         flash('Deine Antwort wurde erfolgreich gelöscht.', 'success')
     else:
         flash('Die Antwort konnte nicht gelöscht werden.', 'warning')
-
+   
     return redirect(url_for('konto.profil'))
 
 #====
 # Forum-Favoriten -- Gizem
 #====
 
-# Route für das Favorisieren von Beiträgen
+# Route für Favorisieren von Beiträgen
 @bp.route('/beitraege/<int:id>/favorisieren', methods=['POST'])
 @login_required
 def beitrag_favorisieren(id):
@@ -324,13 +357,13 @@ def beitrag_favorisieren(id):
     else:
         return redirect(url_for('community.community_forum'))
 
-# Route für das Entfavorisieren von Beiträgen
+# Route für Entfavorisieren von Beiträgen
 @bp.route('/beitraege/<int:id>/entfavorisieren', methods=['POST'])
 @login_required
 def beitrag_entfavorisieren(id):
     benutzer = aktueller_benutzer()
     form = FavoritForm()
-    # Weiterleitung abhängig davon, wo der Favorit entfernt wurde
+    # Weiterleitung davon, wo der Favorit entfernt wurde
     if request.form.get('quelle') == 'profil':
         zielseite = 'konto.profil'
     else:
@@ -397,31 +430,34 @@ def api_gruppenlinks():
     }, 200
 
 
-# WhatsApp-Gruppen und Kategorien aus der Datenbank abrufen
+# WhatsApp-Gruppen & Kategorien aus Datenbank abrufen
 @bp.route('/community/gruppen')
 @login_required
 def community_links():    
     
-    # Ausgewählte Kategorie und Suchbegriff abrufen
+    #Kategorie & Suchbegriff abrufen
     kategorie_id = request.args.get('kategorie', type=int)
     suchbegriff = request.args.get('q', '').strip()
 
-    # Gruppen filtern
+    #Gruppen filtern
     gruppen = filter_gruppenlinks(kategorie_id, suchbegriff)
 
+    #Kategorien Datenbank abrufen
     kategorien = db.session.scalars(
         db.select(Kategorie)
     ).all()
 
-    # Formular erstellen und Kategorien zuordnen
+    # Formular erstellen & Kategorien zuordnen
     form = GruppenTeilenForm()
     form.kategorie.choices = [
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
+
     # Gizem - Formular für Favoriten
     favorit_form = FavoritForm()
-    
+
+    # Daten & Formulare an das HTML-Template übergeben
     return render_template(
         'community_links.html',
         gruppen=gruppen,
@@ -437,19 +473,20 @@ def community_links():
 @bp.route('/community/gruppen/teilen', methods=['GET', 'POST'])
 @login_required
 def gruppe_teilen():
+    #Kategorie aus Datenbank abrufen
     kategorien = db.session.scalars(
         db.select(Kategorie)
     ).all()
-
+    #Formular erstellen & Kategorie zuordnen
     form = GruppenTeilenForm()
     form.kategorie.choices = [
         (kategorie.id, kategorie.name)
         for kategorie in kategorien
     ]
-
+    #Formular Gültigkeit prüfen
     if request.method == 'POST' and form.validate():
 
-        # Prüfen, ob der Gruppenlink bereits vorhanden ist
+        # Prüfen, ob Gruppenlink bereits vorhanden ist
         vorhandene_gruppe = db.session.execute(
             db.select(GruppenLink).filter_by(link=form.gruppenlink.data)
         ).scalar()
@@ -458,19 +495,20 @@ def gruppe_teilen():
             flash('Dieser WhatsApp-Gruppenlink wurde bereits geteilt.', 'warning')
             return redirect(url_for('community.community_links'))
 
-
+        #Neue Gruppe erstellen und Benutzer zurodnen
         gruppe = GruppenLink(
             name=form.gruppenname.data,
             link=form.gruppenlink.data,
             kategorie_id=form.kategorie.data,
             benutzer_id=aktueller_benutzer().id
         )
-
+        #Gruppenlink in Datenbank speichern
         db.session.add(gruppe)
         db.session.commit()
 
         flash('Die Gruppe wurde erfolgreich geteilt.', 'success')
     elif request.method == 'POST':
+        #Fehlermeldung ausgeben
         for feld, fehlerliste in form.errors.items():
             for fehler in fehlerliste:
                 flash(f'{feld}: {fehler}', 'warning')
@@ -478,21 +516,22 @@ def gruppe_teilen():
     return redirect(url_for('community.community_links'))
 
 
-# Eigenen WhatsApp-Gruppenlink löschen
+#WhatsApp-Gruppenlink löschen
 @bp.route('/community/gruppen/<int:id>/loeschen', methods=['POST'])
 @login_required
 def gruppenLink_loeschen(id):
     gruppe = db.session.get(GruppenLink, id)
-
+    #Prüfen ob Link existiert
     if gruppe is None:
         abort(404)
 
-    # Prüfen, ob der Gruppenlink dem angemeldeten Benutzer gehört
+    # Prüfen, ob Gruppenlink angemeldeten Benutzer gehört
     if gruppe.benutzer_id != aktueller_benutzer().id:
         abort(403)
-
+    #Löschformular
     form = CommunityLoeschenForm()
 
+    #Formular validieren & Gruppenlink löschen
     if form.validate():
         db.session.delete(gruppe)
         db.session.commit()
