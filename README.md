@@ -73,5 +73,5 @@ The dictionary covers texts that are fixed in the code. Content stored in the da
 
 ## Commit References
 
-- [Add a dictionary and translation function for the guides overview](67e027ba262ca67a1e0c90c2c5cc6e98efdb2987)
-- [Add language selection and translated texts to the guide oveerview](d1324d87a8b9a7fa157b30994fc4054c0679a07b)
+- [Add a dictionary and translation function for the guides overview](https://github.com/sophialenz46/Yuni/commit/67e027ba262ca67a1e0c90c2c5cc6e98efdb2987)
+- [Add language selection and translated texts to the guide overview](https://github.com/sophialenz46/Yuni/commit/d1324d87a8b9a7fa157b30994fc4054c0679a07b)
