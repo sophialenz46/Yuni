@@ -76,7 +76,7 @@ nav h1 {
 
 /*Links*/
 a {
-    color: var(--color-accent1)  ;
+    color: var(--color-accent1);
     text-decoration: none; 
 }
 
@@ -135,7 +135,7 @@ footer {
 
 .button-stern {
     background-color: transparent;
-    color: var(--color-accent1)  ;
+    color: var(--color-accent1);
     border: none;
     cursor: pointer;
     font-size: 1.2rem;
@@ -145,7 +145,7 @@ footer {
 
 .button-stern-voll {
     background-color: transparent;
-    color: var(--color-accent1)  ;
+    color: var(--color-accent1);
     border: none;
     cursor: pointer;
     font-size: 1.2rem;
