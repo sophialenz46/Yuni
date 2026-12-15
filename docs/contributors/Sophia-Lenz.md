@@ -81,6 +81,8 @@ On the backend, I managed the related database tables (`beitrag`, `antwort`, `gr
 
 Both endpoints are described in [`static/api/openapi.yaml`](../../static/api/openapi.yaml) and the [API documentation](../05-api.md).
 
+### Proof of ownership
+
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
 | Implement Community page and navigation between WhatsApp Groups and Forum |[248de89](https://github.com/sophialenz46/Yuni/commit/248de89e21aa75c22a98c2eb94f63812552732b9), [9ac187f](https://github.com/sophialenz46/Yuni/commit/9ac187fabea8b1f14cef37ec776e6c1f6a29128a), [ae663d3](https://github.com/sophialenz46/Yuni/commit/ae663d38c7d3faa41cec0c3870f13ea422b28057) | HTML & CSS Documentation, [Quackit – CSS Colors](https://www.quackit.com/css/color/), [MDN – Structuring Content](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content), [HWR Berlin – HTML & CSS Notebook](https://hwrberlin.github.io/fswd/html-css.html) |
