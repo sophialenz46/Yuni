@@ -28,3 +28,12 @@ Based on the Product Discovery findings, three core functional areas were identi
 | Learning Support | Find and offer tutoring. |
 | Community-Forum | Ask and answer questions and share experiences. |
 | Study Guides | Access study-related information, academic guidance, and links to student groups. |
+
+## Happy Paths
+
+Based on the Value Proposition, two Happy Paths
+were defined for the demand side and the supply
+side of Yuni.
+
+- [Demand-Side Happy Path](../01-value-proposition.md#demand-side-happy-path)
+- [Supply-Side Happy Path](../01-value-proposition.md#supply-side-happy-path)
