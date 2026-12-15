@@ -2,14 +2,23 @@
 
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_studienguides.css') }}">{% endblock %}
 
-{% block TITLE %}Studien-Guides{% endblock %}
+{% block TITLE %}{{uebersetzen('Studien-Guides', sprache)}}
+{% endblock %}
 
 {% block HEADER %}
-<p>WISSEN FÜR JEDE PHASE</p>
+<form method="get" action="{{ url_for('guides.guides') }}">
+   <label for="Sprache">Sprache:</label>
+   <select name="lang" id="Sprache">
+      <option value="de" {%if sprache == 'de'%}selected{%endif%}>Deutsch</option>
+      <option value="en" {%if sprache == 'en'%}selected{%endif%}>English</option>
+   </select>
+   <button type="submit">Ändern</button>
+</form>
+<p>{{uebersetzen('WISSEN FÜR JEDE PHASE', sprache)}}</p>
 
-<h2>Dein Studium, Schritt für Schritt</h2>
+<h2>{{uebersetzen('Dein Studium, Schritt für Schritt', sprache)}}</h2>
 
-<p>Orientierung, Checklisten und Tipps für alle wichtigen Studienphasen.</p>
+<p>{{uebersetzen('Orientierung, Checklisten und Tipps für alle wichtigen Studienphasen.', sprache)}}</p>
 {% endblock %}
 
 {% block CONTENT %}
@@ -20,7 +29,7 @@
                           <h3>{{guide.titel}}</h3>
                           <p class = "beschreibung">{{guide.beschreibung}}</p>
                           <div class="link-bereich">
-                          <a href="{{ url_for('guides.guide', id=guide.id) }}">Guide ansehen →</a>
+                          <a href="{{ url_for('guides.guide', id=guide.id) }}">{{uebersetzen('Guide ansehen →', sprache)}}</a>
                           </div>
    </div>
 {% endfor %}
