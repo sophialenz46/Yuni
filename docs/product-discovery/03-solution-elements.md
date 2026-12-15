@@ -40,4 +40,4 @@ side of Yuni.
 
 ## Raw Material
 
-- [Solution Elements – Raw Material](../material/03-se/)
+- [Solution Material](../material/03-se/Solution-Material.md)
