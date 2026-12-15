@@ -1,5 +1,5 @@
 # Gizem
-from flask import Blueprint, render_template, redirect, url_for, flash
+from flask import Blueprint, render_template, redirect, url_for, flash, request
 from db import db, Guide, GuideAbschnitt, GuidePunkt
 from konto import login_required
 from api import api_error, api_login_required
@@ -12,7 +12,8 @@ bp = Blueprint('guides', __name__)
 @login_required
 def guides():
     guides = db.session.execute(db.select(Guide).order_by(Guide.id)).scalars()
-    return render_template('studienguides.html', guides=guides) 
+    sprache = request.args.get('lang', 'de')
+    return render_template('studienguides.html', guides=guides, sprache=sprache, uebersetzen=uebersetzen) 
 
 
 @bp.route('/guides/<int:id>')
@@ -46,3 +47,17 @@ def list_guides():
     guides = db.session.execute(db.select(Guide).order_by(Guide.id)).scalars().all()
     eintraege = [guide_to_dict(guide) for guide in guides]
     return {'anzahl':len(eintraege), 'eintraege': eintraege}
+
+# Für Design Decision 07: Übersetzung mit Python Dictionary
+Englisch = {
+    'Studien-Guides' : 'Study guides',
+    'WISSEN FÜR JEDE PHASE' : 'KNOWLEDGE FOR EVERY PHASE',
+    'Dein Studium, Schritt für Schritt' : 'Your studies, step by step',
+    'Orientierung, Checklisten und Tipps für alle wichtigen Studienphasen.' : 'Orientation, checklists, and tips for all important study phases.',
+    'Guide ansehen →' : 'View guide →'
+}
+# Gibt Text in der gewählten Sprache zurück
+def uebersetzen(text, sprache):
+    if sprache == 'en':
+        return Englisch.get(text, text)
+    return text
