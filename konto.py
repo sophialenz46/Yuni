@@ -61,6 +61,7 @@ def impressum():
 def profil():
     form = forms.AngebotVerwaltenForm()
     favorit_form = forms.FavoritForm()
+    #Sophia - Löschformular für eigene Community-Inhalte
     community_loeschen_form = forms.CommunityLoeschenForm()
     return render_template('profil.html', aktueller_benutzer=aktueller_benutzer(), form=form, favorit_form=favorit_form,  community_loeschen_form=community_loeschen_form)
 
@@ -175,7 +176,7 @@ def konto_loeschen():
         form = forms.KontoLoeschenForm()
         passwort = form.passwort_bestaetigung.data
 
-        #Zur Sicherheit muss das Passwort eingegeben werden und stimmen
+        #Zur Sicherheit Passwort eingegeben werden und stimmen
         if not form.validate():
             flash('Bitte gib zur Bestätigung dein Passwort ein.', 'warning')
             return redirect(url_for('konto.einstellungen'))
@@ -187,7 +188,7 @@ def konto_loeschen():
             for antwort in benutzer.antworten:
                 db.session.delete(antwort)
 
-            #Eigene Beiträge löschen (die Antworten darunter löscht cascade in db.py mit)
+            #Eigene Beiträge löschen (die Antworten löscht cascade in db.py mit)
             for beitrag in benutzer.beitraege:
                 db.session.delete(beitrag)
 
@@ -197,7 +198,7 @@ def konto_loeschen():
             for angebot in benutzer.angebote:
                 db.session.delete(angebot)
 
-            #Zum Schluss den Benutzer löschen, speichern und abmelden
+            #Benutzer löschen, speichern und abmelden
             db.session.delete(benutzer)
             db.session.commit()
             session.pop('benutzer_id', None)
