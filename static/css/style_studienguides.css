@@ -19,7 +19,7 @@
     border-radius: 1rem;
     font-size: 0.9rem;
     background: var(--color-accent1-lighter);
-    color: rgb(125, 90, 180)  ;
+    color: var(--color-accent1)  ;
     display: inline;
 }
 
