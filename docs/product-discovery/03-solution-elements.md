@@ -37,3 +37,7 @@ side of Yuni.
 
 - [Demand-Side Happy Path](../01-value-proposition.md#demand-side-happy-path)
 - [Supply-Side Happy Path](../01-value-proposition.md#supply-side-happy-path)
+
+## Raw Material
+
+- [Raw Material](../raw-material/)
