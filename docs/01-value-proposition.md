@@ -6,7 +6,7 @@
 Our platform is aimed at students of the Berlin School of Economics and Law (HWR Berlin). It is intended to connect students with one another and make mutual support in everyday university life easier.
 
 ### Basis of Product Discovery
-To investigate the needs and challenges of our target group, an anonymous online survey was conducted among 40 students at HWR Berlin. The results serve as the basis for the further development of our platform, Yuni.
+To investigate the needs and challenges of our target group, an anonymous online survey was conducted among 47 students at HWR Berlin. The results serve as the basis for the further development of our platform, Yuni.
 
 The survey and its findings are documented in Product Discovery under [Target Users and Their Problems](product-discovery/02-users-problems.md).
 
