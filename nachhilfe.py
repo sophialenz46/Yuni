@@ -183,7 +183,14 @@ def angebot(id):
         flash('Dieses Angebot gibt es nicht.', 'warning')
         return redirect(url_for('konto.profil'))
     if angebot.benutzer_id != benutzer.id:
-                 abort(403)
+        abort(403)
+
+     # CSRF-Token prüfen
+    if not form.validate():
+        flash('Die Aktion konnte nicht ausgeführt werden.', 'warning')
+        return redirect(url_for('konto.profil'))
+
+    if form.method.data == 'PATCH':
 
     if form.method.data == 'PATCH':
         if form.ausblenden.data:
