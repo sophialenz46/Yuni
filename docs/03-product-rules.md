@@ -18,18 +18,20 @@ This page lists the product rules that apply across all features of Yuni. All fe
 - Username and email address must be unique.
 - Every user has a first name and a last name.
 - Passwords must have at least 8 characters.
-- Users can change their first name, last name and password in the settings.
-- Deleting an account removes all data of this person (offers, posts, favorites).
+- Users can change their first name, last name, username and password in the settings.
+- Deleting an account removes all data of this person (offers, posts, replies, group links and favorites).
 
 ## Ownership
 
-- Only the creator of an offer may delete it.
-- Users do not see a contact button on their own offer.
+- Only the creator of an offer may hide or delete it.
+- Only the creator of a post, a reply or a group link may delete it.
+- Users do not see a contact button on their own offer and cannot add their own content to their favorites.
 
 ## Search and Contact
 
-- Tutoring offers can be filtered by degree program and module (still open, see [DD-03](design-decisions/dd-03.md)).
-- Students contact tutors outside of Yuni by email (decided, see [DD-02](design-decisions/dd-02.md)).
+- Only active offers are shown in the search and returned by the API.
+- Tutoring offers can be filtered by degree program and module ([DD-03](design-decisions/dd-03.md)).
+- Students contact tutors outside of Yuni by email ([DD-02](design-decisions/dd-02.md)).
 
 ## Duplicates
 
