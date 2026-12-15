@@ -31,7 +31,7 @@ The platform provides a community area, tutoring offers and study guides for stu
 
 ## Installation and Launch of the Web Application
 
-**Requirements:** Python 3.9 or newer and Git.
+**Requirements:** Python 3.10 or newer and Git.
 
 1. Clone the repository and open the project folder:
    ```bash
