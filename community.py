@@ -37,7 +37,6 @@ def relative_zeit(erstellt_am):
     else:
         return f'vor {differenz.days} T.'
 
-
 #=====
 # Hilfsfunktion: Forum-Beiträge filtern
 #=====
@@ -66,7 +65,6 @@ def filter_beitraege(kategorie_id=None, suchbegriff=''):
             beitrag for beitrag in beitraege
             if all(wort in beitrag.text.lower() for wort in suchwoerter)
         ]
-
     return beitraege
 
 
@@ -94,11 +92,9 @@ def filter_gruppenlinks(kategorie_id=None, suchbegriff=''):
             gruppe for gruppe in gruppen
             if all(wort in gruppe.name.lower() for wort in suchwoerter)
         ]
-
     return gruppen
 
     
-
 #======
 #Forum
 #=====
@@ -182,7 +178,6 @@ def api_forum():
         }
         for beitrag in beitraege
     ]
-
     return {
         'anzahl': len(eintraege),
         'eintraege': eintraege
@@ -245,7 +240,6 @@ def forum_beitrag(id):
     else:
         # Fehler 404: Beitrag nicht gefunden
         abort(404)
-
 
 
 # Antwort auf Forum-Beitrag 
@@ -381,7 +375,6 @@ def beitrag_entfavorisieren(id):
         return redirect(url_for(zielseite))
     else:
         return redirect(url_for(zielseite))
-
 
 
 # ===========
@@ -540,7 +533,6 @@ def gruppenLink_loeschen(id):
         flash('Der Gruppenlink konnte nicht gelöscht werden.', 'warning')
 
     return redirect(url_for('konto.profil'))
-
 
 
 #======
