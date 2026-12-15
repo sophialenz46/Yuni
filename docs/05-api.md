@@ -55,7 +55,7 @@ Flask encodes umlauts in JSON as escape sequences (e.g. `Pr\u00fcfungen`). For r
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum/?q=Klausur"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "text": "Wie bereitet ihr euch auf die Klausur vor?", "kategorie": "Studium", "benutzername": "demo", "erstellt_am": "2026-12-14T10:00:00", "anzahl_antworten": 2}]}` |
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum/?q=Pr%C3%BCfungen"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "text": "Wie melde ich mich für Prüfungen an?", "kategorie": "Prüfungen", "benutzername": "demo", "erstellt_am": "2026-12-15T17:45:54.869008", "anzahl_antworten": 1}]}` |
 | Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/forum/?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/forum/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
@@ -63,7 +63,7 @@ Flask encodes umlauts in JSON as escape sequences (e.g. `Pr\u00fcfungen`). For r
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik", "link": "https://chat.whatsapp.com/KCET4XurBas4MDSX8wrISl", "kategorie": "Studiengang"}]}` |
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik - Lerngruppe", "link": "https://chat.whatsapp.com/KCET4XurBas4MDSX8wrISl", "kategorie": "Studium"}]}` |
 | Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/gruppenlinks/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
