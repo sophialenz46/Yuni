@@ -1,11 +1,14 @@
+{# Grundlayout von base.html übernehmen #}
 {% extends 'base.html' %}
 
 {% block TITLE %}Community-Links{% endblock %}
 
+{# Community CSS-Datei einbinden #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_community.css') }}">{% endblock %}  
 {% block HEADER %}<h2> WhatsApp Gruppen entdecken </h2>{% endblock %} 
 {% block CONTENT %}  
 
+<!-- Navigation zwischen Forum und WhatsApp-Gruppen -->
 <div class="community-nav">
     <a href="{{ url_for('community.community_forum') }}">
         Forum
@@ -16,77 +19,96 @@
 </div>
 
 
-        <main>
-    
+ <main>
+    <!-- GET-Formular für Suche und Filter -->
     <form method="get" action="{{ url_for('community.community_links') }}">
+    <!-- Gruppen suchen --> 
     <div class="Suchbegriff">
         <input type="search" id="site-search" name="q"
                placeholder="Gruppen suchen..."
                aria-label="Gruppen suchen"
                value="{{ suchbegriff }}">
-
         <button class="suchen" type="submit">Suchen</button>
     </div>
 
-    <div class="Filtern">
+<!-- Nach Kategorie filtern -->
+<div class="Filtern">
         <label for="Kategorie">Nach Kategorie filtern:</label>
-
         <select name="kategorie" id="Kategorie">
-
             <option value="">Alle Kategorien</option>
 
+            {# Verfügbare Kategorien anzeigen #}
             {% for kategorie in kategorien %}
+                {# Gewählte Kategorie beibehalten #}
                 <option value="{{ kategorie.id }}"
-                    {% if kategorie.id == kategorie_id %}selected{% endif %}>
-                    {{ kategorie.name }}
+
+                {% if kategorie.id == kategorie_id %}selected{% endif %}>
+                {{ kategorie.name }}
                 </option>
             {% endfor %}
-
        </select>
         <button class="suchen" type="submit">Filtern</button>
     </div>
-
 </form>
-<section class="Links forum-box">
-    {% for gruppe in gruppen %}
-        <div class="gruppe">
- {%if gruppe.benutzer_id != aktueller_benutzer.id%}
- {%if aktueller_benutzer.hat_gruppenLink_favorisiert(gruppe)%}
- <form action="{{url_for('community.gruppenLink_entfavorisieren', id=gruppe.id)}}" method="post">
- {{favorit_form.csrf_token}}
- <input type="submit" value="star" class="button-stern-voll">
- </form>
- {%else%}
- <form action="{{url_for('community.gruppenLink_favorisieren', id = gruppe.id)}}" method="post">
- {{favorit_form.csrf_token}}
- <input type="submit" value="star" class="button-stern">
- </form>
- {%endif%}
-  {%endif%}
-            <h5>{{ gruppe.name }}</h5>
-            <p>Kategorie: {{ gruppe.kategorie.name }}</p>
 
+
+<!-- Übersicht der WhatsApp-Gruppen -->
+<section class="Links forum-box">
+    {# Alle gefundenen Gruppen durchlaufen #}
+    {% for gruppe in gruppen %}
+    <div class="gruppe">
+
+
+<!-- Favoriten-Block (Gizem) -->
+    {%if gruppe.benutzer_id != aktueller_benutzer.id%}
+    {%if aktueller_benutzer.hat_gruppenLink_favorisiert(gruppe)%}
+<form action="{{url_for('community.gruppenLink_entfavorisieren', id=gruppe.id)}}" method="post">
+    {{favorit_form.csrf_token}}
+    <input type="submit" value="star" class="button-stern-voll">
+</form>
+    {%else%}
+
+ <form action="{{url_for('community.gruppenLink_favorisieren', id = gruppe.id)}}" method="post">
+    {{favorit_form.csrf_token}}
+    <input type="submit" value="star" class="button-stern">
+ </form>
+    {%endif%}
+{%endif%}
+
+
+<!-- Gruppenname und Kategorie anzeigen -->
+    <h5>{{ gruppe.name }}</h5>
+        <p>Kategorie: {{ gruppe.kategorie.name }}</p>
+    
+    <!-- WhatsApp-Link in neuem Tab öffnen -->
             Link zur Gruppe:
             <a href="{{ gruppe.link }}" target="_blank" rel="noopener noreferrer">
                 Gruppe beitreten
             </a>
         </div>
     {% else %}
+    <!-- Hinweis, wenn keine Gruppen gefunden wurden -->
         <p>Es sind noch keine Gruppen vorhanden.</p>
     {% endfor %}
 </section>
 
+
+<!-- Formular zum Teilen einer WhatsApp-Gruppe -->
 <form class="Gruppe-teilen Frage-stellen" method="post"
       action="{{ url_for('community.gruppe_teilen') }}">
 
+    {# CSRF-Schutz einbinden #}
     {{ form.csrf_token }}
 
     <h3>WhatsApp-Gruppe teilen</h3>
 
+    {# Gruppenname eingeben #}
     {{ form.gruppenname(placeholder="Name der Gruppe", aria_label="Gruppenname") }}
 
+    {# WhatsApp-Einladungslink eingeben #}
     {{ form.gruppenlink(placeholder="WhatsApp-Einladungslink einfügen...", type="url", aria_label="Gruppenlink") }}
 
+<!-- Kategorie auswählen und Gruppe teilen -->
     <div class="Frage-optionen">
         <label for="kategorie">Kategorie:</label>
         {{ form.kategorie() }}
