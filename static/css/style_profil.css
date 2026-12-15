@@ -44,12 +44,15 @@
     text-align: center;
     line-height: 5rem;
     margin-right: 1.5rem;
+    flex-shrink: 0;
 }
 
 /*Textbereich in der Mitte*/
 .profil-daten {
     flex: auto;
     color: var(--color-background);
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .profil-daten h2 {
@@ -70,6 +73,11 @@
     color: var(--color-accent2);
     padding: 0.3rem 0.8rem;
     border-radius: 1.6rem;
+}
+
+/*Buttons bleiben nebeneinander, auch bei langem Text in der Mitte*/
+.profil-buttons {
+    flex-shrink: 0;
 }
 
 /*Form der Buttons rechts*/
