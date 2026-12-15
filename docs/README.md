@@ -33,5 +33,3 @@ Yuni combines three areas on a single platform:
 ---
 
 ## Refinements since Submission
-
-[List (a) which refinements or improvements you have promised during Oral Examination and (b) to which extent you managed to implement them with the Refined Submission (and reasons for deviations, if any).]
