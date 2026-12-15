@@ -20,3 +20,7 @@ The following persona illustrates typical goals and challenges of the target aud
 ![Yuni Persona](../assets/images/Yuni_Persona.png)
 
 *Figure: Fictional persona based on the Product Discovery findings. Personal details are provided for illustrative purposes.*
+
+## Raw Material
+
+- [Persona Material](material/02-up/Persona.md)
