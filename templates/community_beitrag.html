@@ -1,7 +1,9 @@
+{# Grundlayout von base.html übernehmen #}
 {% extends 'base.html' %}
 
 {% block TITLE %}Forum-Beitrag{% endblock %}
 
+{# Community CSS-Datei einbinden #}
 {% block CSS %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style_community.css') }}">
 {% endblock %}
@@ -12,37 +14,45 @@
 
 {% block CONTENT %}
 <main>
-
+    <!-- Navigation zurück zur Forum-Übersicht -->
     <a href="{{ url_for('community.community_forum') }}">
         Zurück zum Forum
     </a>
 
+    <!-- Detailansicht des ausgewählten Beitrags -->
     <div class="forum-box beitrag-detail">
         <h2>{{ beitrag.text }}</h2>
 
+    <!-- Kategorie des Beitrags anzeigen -->
         <span class="kategorie">{{ beitrag.kategorie.name }}</span>
 
+    <!-- Benutzername des Autors und relative Erstellungszeit anzeigen -->
         <p>{{ beitrag.benutzer.benutzername }}
             · {{ relative_zeit(beitrag.erstellt_am) }}
         </p>
 
         <h2>Antworten</h2>
-
+        {# Alle Antworten des ausgewählten Beitrags durchlaufen #}
         {% for antwort in beitrag.antworten %}
+        <!-- Benutzername, Antworttext und Erstellungszeit anzeigen -->
             <div class="faq">
                 <h3>{{ antwort.benutzer.benutzername }}</h3>
                 <p>{{ antwort.text }}</p>
                 <p>{{ relative_zeit(antwort.erstellt_am) }}</p>
             </div>
         {% else %}
+        <!-- Hinweis -->
             <p>Es sind noch keine Antworten vorhanden.</p>
         {% endfor %}
+        <!-- Formular zum Erstellen einer Antwort auf den Beitrag -->
         <form method="post" action="{{ url_for('community.antwort_erstellen', id=beitrag.id) }}">
     {{ form.hidden_tag() }}
 
+    <!-- Eingabefeld für Antworttext -->
     <label for="antwort">Deine Antwort:</label>
     {{ form.antwort(placeholder="Schreibe deine Antwort...") }}
-
+    
+    {# Button zum Absenden der Antwort #}
     {{ form.absenden() }}
     </form>
     </div>
