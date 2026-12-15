@@ -191,8 +191,6 @@ def angebot(id):
         return redirect(url_for('konto.profil'))
 
     if form.method.data == 'PATCH':
-
-    if form.method.data == 'PATCH':
         if form.ausblenden.data:
             angebot.aktiv = False
             flash ('Dein Angebot wurde ausgeblendet.', 'success')
