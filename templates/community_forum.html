@@ -1,13 +1,16 @@
+{# Grundlayout von base.html übernehmen #}
 {% extends 'base.html' %}
 
 {% block TITLE %}Community-Forum{% endblock %}
 
+{# Community CSS-Datei einbinden #}
 {% block CSS %}<link rel="stylesheet" href="{{ url_for('static', filename='css/style_community.css') }}">{% endblock %}  
 {% block HEADER %}<h2> Aktuelle Diskussionen </h2>{% endblock %} 
 {% block CONTENT %}
         <main>
             <p>Stelle Fragen und tausche dich mit Kommilitonen aus</p>
 
+<!-- Navigation zwischen Forum und WhatsApp-Gruppen -->
 <div class="community-nav">
     <a href="{{ url_for('community.community_forum') }}">
         Forum
@@ -17,8 +20,11 @@
     </a>
 </div>
 
+
+<!-- GET-Formular für Suche und Kategoriefilter -->
 <form method="get" action="{{ url_for('community.community_forum') }}">
 
+<!-- Beiträge nach einem Suchbegriff durchsuchen -->
     <div class="Suchbegriff">
         <input type="search" id="site-search" name="q"
                placeholder="Beiträge suchen..."
@@ -28,14 +34,19 @@
         <button class="suchen" type="submit">Suchen</button>
     </div>
 
+
+   <!-- Beiträge nach Kategorie filtern -->
     <div class="Filtern">
         <label for="Kategorie">Nach Kategorie filtern:</label>
 
        <select name="kategorie" id="Kategorie">
 
-            <option value="">Alle Kategorien</option>
-
+        <option value="">Alle Kategorien</option>
+            
+            {# Alle verfügbaren Kategorien als Auswahl anzeigen #}
             {% for kategorie in kategorien %}
+          
+            {# Gewählte Kategorie nach dem Filtern weiterhin anzeigen #}
                 <option value="{{ kategorie.id }}"
                     {% if kategorie_id == kategorie.id %}selected{% endif %}>
                     {{ kategorie.name }}
@@ -49,14 +60,19 @@
 </form>
 
 
+<!-- Formular zum Erstellen eines neuen Forum-Beitrags -->
 <div class="Frage-stellen">
     <h3>Stelle deine Frage</h3>
 
     <form method="post" action="{{ url_for('community.frage_erstellen') }}">
+        
+        {# Versteckte Formularfelder inklusive CSRF-Token einbinden #}
         {{ form.hidden_tag() }}
 
+        {# Eingabefeld für den Beitragstext #}
         {{ form.frage(placeholder="Was möchtest du wissen?", aria_label="Deine Frage") }}
 
+        <!-- Kategorie auswählen und Beitrag absenden -->
         <div class="Frage-optionen">
             <label for="kategorie">Kategorie:</label>
             {{ form.kategorie() }}
@@ -66,46 +82,60 @@
     </form>
 </div>
             
+
+<!-- Übersicht der aktuellen Forum-Beiträge -->
 <div class="forum-box">
     <h2>Aktuelle Beiträge</h2>
 
+    {# Alle gefundenen Beiträge durchlaufen #}
     {% for beitrag in beitraege %}
-        <div class="faq">
-        {%if beitrag.benutzer_id != aktueller_benutzer.id%}
+
+ <!-- Favoriten-Block (Gizem) -->
+ <div class="faq">
+ {%if beitrag.benutzer_id != aktueller_benutzer.id%}
  {%if aktueller_benutzer.hat_beitrag_favorisiert(beitrag)%}
- <form action="{{url_for('community.beitrag_entfavorisieren', id=beitrag.id)}}" method="post">
+    <form action="{{url_for('community.beitrag_entfavorisieren', id=beitrag.id)}}" method="post">
  {{favorit_form.csrf_token}}
- <input type="submit" value="star" class="button-stern-voll">
+    <input type="submit" value="star" class="button-stern-voll">
  </form>
- {%else%}
- <form action="{{url_for('community.beitrag_favorisieren', id = beitrag.id)}}" method="post">
- {{favorit_form.csrf_token}}
- <input type="submit" value="star" class="button-stern">
+    {%else%}
+    <form action="{{url_for('community.beitrag_favorisieren', id = beitrag.id)}}" method="post">
+    {{favorit_form.csrf_token}}
+    <input type="submit" value="star" class="button-stern">
  </form>
  {%endif%}
-  {%endif%}
-            <h3>
+    {%endif%}
+
+
+<!-- Beitragstext anzeigen und zur Detailseite verlinken -->
+ <h3>
     <a href="{{ url_for('community.forum_beitrag', id=beitrag.id) }}">
         {{ beitrag.text }}
     </a>
 </h3>
-            <p class="beitrag-info">
+
+<!-- Anzahl der Antworten und relative Erstellungszeit anzeigen -->
+<p class="beitrag-info">
     {{ beitrag.antworten | length }}
+
+    {# Zwischen Einzahl und Mehrzahl unterscheiden #}
     {% if beitrag.antworten | length == 1 %}
-        Antwort
+    Antwort
     {% else %}
-        Antworten
+    Antworten
     {% endif %}
     · Erstellt {{ relative_zeit(beitrag.erstellt_am) }}
 </p>
 
-            {% for kategorie in kategorien %}
+        {# Passende Kategorie des Beitrags anzeigen #}
+        {% for kategorie in kategorien %}
                 {% if kategorie.id == beitrag.kategorie_id %}
                     <span class="kategorie">{{ kategorie.name }}</span>
                 {% endif %}
             {% endfor %}
         </div>
     {% else %}
+    <!-- Hinweis, wenn keine Beiträge gefunden wurden -->
         <p>Es sind noch keine Beiträge vorhanden.</p>
     {% endfor %}
 </div>
