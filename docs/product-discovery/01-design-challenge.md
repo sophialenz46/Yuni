@@ -21,4 +21,4 @@ To investigate the initial problem assumptions, an online survey was conducted, 
 
 ## Raw Material
 
-- [Initial Project Ideas](material/01-dc/README.md)
+- [Initial Project Ideas](material/01-dc/Design-Challenge.md)
