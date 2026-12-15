@@ -41,7 +41,7 @@ header hr {
 
 /*Links in den Karten in Lachsrosa*/
 .karte a {
-    color: rgb(235, 130, 126) ;
+    color: rgb(125, 90, 180)  ;
     font-weight: bold;
     text-decoration: none;
 }

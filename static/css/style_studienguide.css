@@ -21,12 +21,12 @@
     line-height: 1.6;
 }
 .guide-abschnitt li::marker {
-   color: rgb(235, 130, 126) ;
+   color: rgb(125, 90, 180)  ;
 }
 
 .pdf-button { 
 color: var(--color-background);
-background: rgb(235, 130, 126) ;
+background: rgb(125, 90, 180)  ;
 padding: 0.7rem 1.2rem;
 border-radius: 0.5rem; 
 }

@@ -76,7 +76,7 @@ nav h1 {
 
 /*Links*/
 a {
-    color: rgb(235, 130, 126) ;
+    color: rgb(125, 90, 180)  ;
     text-decoration: none; 
 }
 
@@ -135,7 +135,7 @@ footer {
 
 .button-stern {
     background-color: transparent;
-    color: rgb(235, 130, 126) ;
+    color: rgb(125, 90, 180)  ;
     border: none;
     cursor: pointer;
     font-size: 1.2rem;
@@ -145,7 +145,7 @@ footer {
 
 .button-stern-voll {
     background-color: transparent;
-    color: rgb(235, 130, 126) ;
+    color: rgb(125, 90, 180)  ;
     border: none;
     cursor: pointer;
     font-size: 1.2rem;
