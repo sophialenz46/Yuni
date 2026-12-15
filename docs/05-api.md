@@ -31,12 +31,16 @@ Yuni provides a JSON API for programs that want to use the platform's data. All 
 ## Example requests
 
 The API uses the Yuni session. For requests with `curl`, you therefore need the session cookie: after logging in in the browser, open the developer tools (**F12**, on macOS **Cmd + Option + I**) → *Application/Storage* → *Cookies* → copy the value of `session`.
+All requests below were tested on 15.12.2026 with the sample data (`/insert/sample`).
+
+Flask encodes umlauts in JSON as escape sequences (e.g. `Pr\u00fcfungen`). For readability, the responses below show them as normal characters and are shortened with `…`.
+
 
 ### `GET /api/angebote/`
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/angebote/?Lernformat=online&Preis=20"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "titel": "…", "preis": 15.0, …}]}` |
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/angebote/?Lernformat=online&Preis=20"` | `200` · `{"anzahl": 2, "eintraege": [{"id": 3, "titel": "Mathe-Grundlagen für Wirtschaftsstudiengänge", "lernformat": "both", "preis": 12.5, "modul": null, "fachbereich": "Wirtschaft und Finanzen", "studiengang": "Informatik", "tutor": {"vorname": "Maxeline", "nachname": "Musterline", "email": "maxeline.musterline@stud.hwr-berlin.de"}, …}, {"id": 1, "titel": "Python für Anfänger", "lernformat": "online", "preis": 15.0, "modul": "Programmierung", "fachbereich": "Informatik und Wirtschaftsinformatik",}]}` |
 | Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/angebote/?Preis=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Der Wert für \"Preis\" ist ungültig."}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/angebote/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
@@ -59,7 +63,7 @@ The API uses the Yuni session. For requests with `curl`, you therefore need the 
 
 | Case | Request | Response |
 |---|---|---|
-| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik", "link": "https://chat.whatsapp.com/BEISPIEL", "kategorie": "Studiengang"}]}` |
+| Success | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?q=Wirtschaftsinformatik"` | `200` · `{"anzahl": 1, "eintraege": [{"id": 1, "name": "Wirtschaftsinformatik", "link": "https://chat.whatsapp.com/KCET4XurBas4MDSX8wrISl", "kategorie": "Studiengang"}]}` |
 | Invalid parameter | `curl.exe -i -b "session=<wert>" "http://127.0.0.1:5000/api/gruppenlinks/?kategorie=abc"` | `400` · `{"title": "Ungültiger Parameter", "status": 400, "detail": "Die Kategorie muss eine positive Ganzzahl sein."}` |
 | Not logged in | `curl.exe -i "http://127.0.0.1:5000/api/gruppenlinks/"` | `401` · `{"title": "Nicht angemeldet", "status": 401, "detail": "Für diesen API-Endpunkt ist eine gültige Anmeldung erforderlich."}` |
 
